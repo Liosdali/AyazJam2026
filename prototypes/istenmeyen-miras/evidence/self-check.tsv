@@ -1,0 +1,53 @@
+time	2026-12-05 00:31:08
+keep	lines	0	pinned	0
+checklist	L1	unlisted	-	Look: Karanlık orta çağ zindanı, piksel art. Kemik beyazı iskelet (oyuncu, okunaklı ve parlak), soğuk taş grisi zemin ve duvarlar; lanet ve rün efektleri mor, zehir/asit/ruh sisi yeşili, tehlike ve can kızılı. İmza detay: aktif lanetler iskeletin kemiklerinde yanan mor rün çizgileri olarak görünür. Every figure drawn, no emoji, no plain circles. *(provisional)*	
+checklist	L2	unlisted	-	References: Planın kendisi; Dead Cells (yandan aksiyon-roguelite akıcılığı) *(guessed)*	
+checklist	L3	unlisted	-	View: 2D · Camera: yandan takip, gidilen yöne biraz önden bakar, sıradan zıplamalarda sabit	
+checklist	F1	unlisted	-	Başlangıç Lanetli Mirası (rastgele 1 miras: küçük buff + belirgin debuff)	
+checklist	F2	unlisted	-	Hareket: koşma, değişken zıplama, wall jump, gizli kalıntıyla açılan double jump, affedici zıplama	
+checklist	F3	unlisted	-	Dövüş: fare yönüne Ters C yay vuruşu + knockback, fare yönüne büyü mermisi	
+checklist	F4	unlisted	-	6 Kemik Laneti (plandaki bedel, mekanik ve şartlarla) ve Kemik Sunakları	
+checklist	F5	unlisted	-	Vasiyet Ruleti: N renkli dilimli çark, sonuç RNG ile önceden seçilir, ease-out ile seçilen dilimde durur	
+checklist	F6	unlisted	-	4 enemy kinds, each attacking differently: Veba Gulyabanisi, Lanetli Gargoyle, Dread Knight, Nekromanser Totemi	
+checklist	F7	unlisted	-	Level 1 ve tuzaklar (rün bariyeri, basınç plakası + ok, sarkaç balta, dikenli çark; hasar + knockback), Tab envanter + tooltip, HUD	
+checklist	F8	unlisted	-	Ek debuff havuzu çarka katılır (thin stand-in)	
+checklist	F9	unlisted	-	Mana (thin stand-in)	
+checklist	S1	unlisted	-	Başlangıç Lanetli Mirası · in the slice	
+checklist	S2	unlisted	-	Vasiyet Ruleti · in the slice	
+checklist	S3	unlisted	-	Kemik Lanetleri · in the slice	
+checklist	S4	unlisted	-	Ek Debuff Havuzu · thin stand-in *(guessed)*	
+checklist	S5	unlisted	-	Double Jump kalıntısı · in the slice	
+checklist	S6	unlisted	-	Tuzaklar · in the slice	
+checklist	S7	unlisted	-	Tab envanter ve tooltip · in the slice	
+checklist	S8	unlisted	-	Mana · thin stand-in *(guessed)*	
+checklist	M1	unlisted	-	Başlangıç Lanetli Mirası kartı açılır (ör.	
+checklist	M2	unlisted	-	"Kırık Zırhın Mirası: hasar +%10, hız -%20"), tek tuşla kabul edilir.	
+checklist	M3	unlisted	-	İskelet bir mezardan doğar.	
+checklist	M4	unlisted	-	İlk koridorda yürüme ve zıplama, sonra bir duvar çifti: wall jump yaparak öğrenilir.	
+checklist	M5	unlisted	-	Bir Veba Gulyabanisi koşarak gelir; Ters C vuruşu onu knockback ile savurur.	
+checklist	M6	unlisted	-	İlk Kemik Sunağı iki lanet sunar; seçilen lanet kemiklerde mor rün olarak yanar ve yeni mekanik hemen hissedilir (ör. mermi duvardan sekip arkadaki düşmanı vurur).	
+checklist	M7	unlisted	-	Kanca burada karşılığını verir.	
+checklist	C1	unlisted	-	İlk tehlike 30–60. saniyede: Gulyabani ve sarkaç balta birlikte.	
+checklist	C2	unlisted	-	İlk ölüm ~2. dakika.	
+checklist	C3	unlisted	-	Her ölüm temel statları %10 düşürür; N>1 lanet varsa Vasiyet Ruleti döner, tek lanet kalır ve iskelet son sunak/kontrol noktasında doğar.	
+checklist	C4	unlisted	-	Lanet ölüm şartları (asit çukuru, 3+ lanet) ve 5. iskeletin ölümü soyu bitirir.	
+checklist	C5	unlisted	-	Adalet Kuralı: rulet tek başına Game Over tetiklemez.	
+checklist	C6	unlisted	-	Bölümün ikinci yarısında Dread Knight + Gargoyle çapraz ateşi ve basınç plakalı tuzaklar.	
+checklist	C7	unlisted	-	*(provisional)*	
+browser	HeadlessChrome/152.0.0.0
+scene	play	0	title
+scene	play	1	inherit
+scene	play	23	play
+digits	log	17px "Trebuchet MS", Verdana, sans-serif	tabular	0
+digits	log	18px "Trebuchet MS", Verdana, sans-serif	tabular	0
+measure	step-time	play	0.180	37.000	308
+lane	play	stop	5.1	749
+uncaught	play	0
+text	play	canvas	34,27,140,39	22.5	19.46	inside	Can 100 / 100
+text	play	canvas	275,50,314,61	21.0	8.95	inside	Mana
+text	play	canvas	204,76,348,93	25.5	15.16	inside	Soy: 1. iskelet / 5
+text	play	canvas	1097,71,1257,86	21.0	11.61	inside	Lanet yok · Tab: miras
+text	play	canvas	24,686,156,700	22.5	13.90	inside	Kırık Zırhın Mirası
+screen	play	drawn
+shot	play	prototypes/istenmeyen-miras/evidence/play.png
+responds	changed	86

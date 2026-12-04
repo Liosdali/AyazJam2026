@@ -1,0 +1,34 @@
+L1	pass	evidence/play.png	pixel-art bone-white skeleton, cold grey stone bricks, torch light; purple runes per curse drawn at index.html:1080; acid green and red HP in drawWorld/drawHUD; figures.png shows every figure as a pixel grid, no emoji
+L2	not_assessed	-	Dead Cells gives the side-view action-roguelite flow: a feel only play can judge
+L3	pass	evidence/play.png	2D side view; camera look-ahead p.face*38 and vertical hold in updateEffects (index.html:930)
+F1	pass	index.html:1286	inherit scene shows a random INHERITS entry (buff + debuff), applied by computeStats index.html:397
+F2	pass	index.html:538	run, variable jump (jumpCut), coyote and buffer, wall slide and wall jump, double jump unlocked by relic index.html:601
+F3	pass	index.html:613	melee(): reverse-C arc toward the mouse with knockback; shoot() index.html:638 fires a bolt toward the mouse
+F4	pass	index.html:688	6 CURSES each with cost, mechanic and condition (CURSES table); 3 altars offer 2 and force a pick
+F5	pass	index.html:654	resolveDeath picks sel by rng before the wheel; roulette scene index.html:1338 draws N coloured equal wedges and eases out onto sel
+F6	pass	evidence/figures.png	ghoul lunges, gargoyle lobs parabolic orbs, knight shield-reflects bolts and swings, totem spawns flying skulls and explodes (updateEnemies index.html:745)
+F7	pass	index.html:869	barriers pulse, plates fire an arrow or drop a mace, pendulum and saw deal damage + knockback; Tab inventory with hover tooltip index.html:1214; HUD in drawHUD
+F8	pass	index.html:654	one debuff from DEBUFFS is added as a wheel slice when N>1; each of the 5 has an effect in play
+F9	pass	evidence/play.png	mana bar in HUD; bolts cost mana and it regenerates; Ağır Kemik reads the half-mana gate
+S1	pass	index.html:1286	starting inheritance card and its modifiers
+S2	pass	index.html:1338	Vasiyet Ruleti scene
+S3	pass	index.html:688	bone curses taken at altars, effects in updatePlayer/killEnemy/hurtPlayer/updateProjectiles
+S4	pass	index.html:654	debuff pool slice on the wheel
+S5	pass	index.html:601	relic on the hidden pillar unlocks double jump for the lineage
+S6	pass	index.html:869	traps
+S7	pass	index.html:1214	Tab inventory and tooltip
+S8	pass	evidence/play.png	mana bar and cost
+M1	pass	index.html:1286	inheritance card opens after the title
+M2	pass	index.html:1286	example inheritance Kırık Zırhın Mirası (+%10 hasar, -%20 hız) is in INHERITS; one key accepts
+M3	pass	index.html:1286	player.rise animates the skeleton rising from the grave sprite at the start checkpoint
+M4	pass	evidence/play.png	first corridor with a step, then the shaft between pillar and plateau with the wall-jump hint
+M5	pass	index.html:745	ghoul on the plateau winds up and lunges; melee knockback in melee()
+M6	pass	index.html:1080	first altar on the plateau offers 2; runes glow on the chosen curse's bone; e.g. finger bounce in updateProjectiles
+M7	not_assessed	-	whether the hook pays off is the person's play
+C1	pass	index.html:284	pendulum over acid at tiles 49-59 and a ghoul at tile 62 come together after the first altar; the exact second needs play
+C2	not_assessed	-	time to first death depends on play
+C3	pass	index.html:654	genDecay 10% per generation in computeStats; wheel when N>1, one curse kept; respawn at last altar checkpoint
+C4	pass	index.html:654	spine+acid death, marrow with 3+ curses and the last generation all call gameOver
+C5	pass	index.html:397	statFloor and jumpFloor clamp every stat, so an inherited debuff never ends the run by itself
+C6	pass	index.html:284	second half: knight at tile 129, mace plate at 122, gargoyle on the perch at 152, knight and totem at 162-168
+C7	pass	brief.md:34	the line is only the (provisional) mark on the Challenge section, nothing to build

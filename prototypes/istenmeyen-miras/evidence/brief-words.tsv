@@ -1,0 +1,3 @@
+karanlık zindan	stone-brick tilemap with dark back wall, torches, acid pits, rune barriers (renderTiles, drawWorld)	evidence/play.png
+yandan takip kamera	2D side view; camera follows the skeleton with look-ahead and holds through ordinary jumps (updateEffects camera)	evidence/play.png
+piksel art	every figure is a pixel grid drawn unsmoothed at ZOOM 3 (makeSprite, SPR)	evidence/figures.png

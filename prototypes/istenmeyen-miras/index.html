@@ -1,0 +1,1609 @@
+<!doctype html>
+<!-- PROTOTYPE - NOT FOR PRODUCTION -->
+<!-- Question: Zayıflayıp lanetlerle yeni mekanikler kazanmak bir sonraki iskeleti oynamayı istetiyor mu? -->
+<!-- Date: 2026-12-05 -->
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>İstenmeyen Miras</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+  body { font-variant-numeric: tabular-nums; }
+  canvas { display: block; margin: 0 auto; }
+</style>
+</head>
+<body>
+<canvas id="game"></canvas>
+<script src="config.js"></script>
+<script>
+'use strict';
+// İstenmeyen Miras: a side-view dungeon action-roguelite. Each death the next skeleton of the
+// lineage rises weaker; bone curses add a stat cost, a new mechanic and a death condition, and the
+// Vasiyet Ruleti picks which single curse is inherited. All tuning lives in config.js.
+
+// ---- Built to be checked ----------------------------------------------------------------
+const params = new URLSearchParams(location.search);
+const tune = new Proxy({}, { get: (_, k) => CONFIG[k].value }); // live: tune.speed is CONFIG.speed.value
+const STEP = 1 / 60;            // simulation step in seconds; motion is per second, never per frame
+const W = 1280, H = 720;        // logical screen size; the world is drawn at ZOOM in whole pixels
+const PIXEL = false;            // UI text stays sharp; the world's pixel art is drawn unsmoothed at ZOOM
+const ZOOM = 3;                 // one world pixel = 3 screen pixels
+const FONT = '"Trebuchet MS", Verdana, sans-serif';
+const SERIF = 'Georgia, "Times New Roman", serif';
+const TITLE = 'İstenmeyen Miras';
+const CONTROLS = ['A / D: yürü   ·   W / Space: zıpla (duvarda: wall jump)',
+  'Sol tık / J: Ters C vuruşu   ·   Sağ tık / K: büyü mermisi (mana)',
+  'Tab (basılı): lanetler   ·   P: duraklat   ·   M: ses'];
+const clock = window.GAME_CLOCK || { now: () => performance.now() / 1000 }; // a check may inject one
+const CHEAP = params.get('render') === 'cheap'; // a headless shot or check; 2D draws the same
+let seed;
+function rng() { // mulberry32; every gameplay random call reads this, never Math.random
+  seed = (seed + 0x6D2B79F5) | 0;
+  let t = Math.imul(seed ^ (seed >>> 15), seed | 1);
+  t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+  return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+}
+const events = []; // window.game.events: anything the game wants a run to see
+
+// ---- Screen ---------------------------------------------------------------------------
+const canvas = document.getElementById('game');
+const ctx = canvas.getContext('2d');
+let baseR = 1;
+function fit() { // fills the window at any size and pixel ratio
+  const k = Math.min(innerWidth / W, innerHeight / H);
+  const s = PIXEL ? Math.max(1, Math.floor(k)) : k;
+  const r = PIXEL ? 1 : s * (devicePixelRatio || 1);
+  baseR = r;
+  canvas.width = Math.round(W * r); canvas.height = Math.round(H * r);
+  canvas.style.width = Math.round(W * s) + 'px'; canvas.style.height = Math.round(H * s) + 'px';
+  canvas.style.marginTop = Math.max(0, Math.floor((innerHeight - H * s) / 2)) + 'px';
+  canvas.style.imageRendering = 'pixelated';
+  ctx.setTransform(r, 0, 0, r, 0, 0); ctx.imageSmoothingEnabled = false;
+}
+addEventListener('resize', fit); fit();
+function clear(c) { ctx.fillStyle = c; ctx.fillRect(0, 0, W, H); }
+function text(s, x, y, size, c, align = 'center', font = FONT) {
+  ctx.fillStyle = c; ctx.font = `${size}px ${font}`; ctx.textAlign = align;
+  ctx.textBaseline = 'middle'; ctx.fillText(s, x, y);
+}
+function textOut(s, x, y, size, c, align = 'center', font = FONT) { // text with a dark outline
+  ctx.font = `${size}px ${font}`; ctx.textAlign = align; ctx.textBaseline = 'middle';
+  ctx.lineWidth = Math.max(3, size / 6); ctx.strokeStyle = 'rgba(0,0,0,0.85)'; ctx.strokeText(s, x, y);
+  ctx.fillStyle = c; ctx.fillText(s, x, y);
+}
+function wrap(s, x, y, maxW, size, lh, c, align = 'center', font = FONT) { // returns the height used
+  ctx.font = `${size}px ${font}`;
+  const words = s.split(' '); let line = '', yy = y;
+  for (const w of words) {
+    const test = line ? line + ' ' + w : w;
+    if (ctx.measureText(test).width > maxW && line) { text(line, x, yy, size, c, align, font); line = w; yy += lh; }
+    else line = test;
+  }
+  if (line) text(line, x, yy, size, c, align, font);
+  return yy - y + lh;
+}
+
+// ---- Input: keys by position (event.code), OS key repeat ignored ------------------------
+const down = new Set(), hit = new Set();
+const pressed = code => hit.has(code); // true for one step after the key goes down
+const mouse = { x: W / 2, y: H / 2, active: false };
+addEventListener('keydown', e => {
+  startAudio();
+  if (!e.repeat) { down.add(e.code); hit.add(e.code); }
+  if (e.code === 'Space' || e.code === 'Tab' || e.code.startsWith('Arrow')) e.preventDefault();
+});
+addEventListener('keyup', e => down.delete(e.code));
+function toLogical(e) {
+  const rc = canvas.getBoundingClientRect();
+  mouse.x = (e.clientX - rc.left) / rc.width * W; mouse.y = (e.clientY - rc.top) / rc.height * H;
+}
+addEventListener('pointermove', e => { toLogical(e); mouse.active = true; });
+addEventListener('pointerdown', e => {
+  startAudio(); toLogical(e); mouse.active = true;
+  const code = 'Mouse' + e.button; down.add(code); hit.add(code);
+});
+addEventListener('pointerup', e => down.delete('Mouse' + e.button));
+canvas.addEventListener('contextmenu', e => e.preventDefault());
+addEventListener('blur', () => down.clear());
+
+// ---- Audio: started on first input, mute on M --------------------------------------------
+let audio = null, muted = false;
+function startAudio() {
+  if (!audio) {
+    const ac = window.GAME_AUDIO || new (window.AudioContext || window.webkitAudioContext)(); // a check may inject one
+    const out = ac.createGain(); out.gain.value = muted ? 0 : tune.volume;
+    out.connect(ac.destination); audio = { ac, out };
+  }
+  if (audio.ac.state === 'suspended') audio.ac.resume();
+}
+function setMuted(m) { muted = m; if (audio) audio.out.gain.value = m ? 0 : tune.volume; }
+addEventListener('tune', () => setMuted(muted)); // the tweak panel (an add-on), when added, moved a value: the volume follows
+function tone(freq, dur, type = 'square', vol = 0.3, to = 0) {
+  if (!audio || muted) return;
+  const t = audio.ac.currentTime, o = audio.ac.createOscillator(), g = audio.ac.createGain();
+  o.type = type; o.frequency.setValueAtTime(freq, t);
+  if (to) o.frequency.exponentialRampToValueAtTime(to, t + dur);
+  g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+  o.connect(g).connect(audio.out); o.start(t); o.stop(t + dur);
+}
+const sfx = {
+  jump: () => tone(380, 0.09, 'square', 0.08, 620),
+  land: () => tone(140, 0.07, 'triangle', 0.15, 70),
+  swing: () => tone(500, 0.08, 'sawtooth', 0.07, 180),
+  hit: () => tone(180, 0.1, 'square', 0.14, 60),
+  shot: () => tone(900, 0.1, 'triangle', 0.09, 400),
+  bounce: () => tone(1500, 0.05, 'triangle', 0.08, 900),
+  hurt: () => tone(220, 0.22, 'sawtooth', 0.2, 60),
+  tick: () => tone(1300, 0.025, 'square', 0.06),
+  altar: () => { tone(220, 0.6, 'sine', 0.18, 110); tone(330, 0.6, 'sine', 0.12, 165); },
+  death: () => tone(160, 0.9, 'sawtooth', 0.22, 40),
+  blast: () => tone(90, 0.3, 'square', 0.2, 30),
+  win: () => { tone(392, 0.3, 'triangle', 0.15); setTimeout(() => tone(523, 0.5, 'triangle', 0.15), 180); },
+  relic: () => { tone(660, 0.2, 'sine', 0.15, 990); tone(990, 0.4, 'sine', 0.1, 1320); },
+};
+
+// ---- Pixel sprites: every figure drawn from a grid, never an emoji --------------------------
+const PAL = {
+  w: '#e8e2cf', W: '#fffbe9', g: '#a49c86', k: '#16131c', p: '#8a4fff', P: '#c49bff',
+  r: '#b0283a', R: '#ff5a4a', G: '#6be05a', d: '#2e7a2a', s: '#6b6f7a', S: '#8d929c',
+  x: '#3e414a', b: '#5a4632', B: '#8a6a44', y: '#ffd34a', o: '#ff8a2a', m: '#9aa3ad',
+  M: '#4a5260', h: '#7d8a6a', H: '#4c5640', c: '#6ad5ff',
+};
+function makeSprite(rows) {
+  const w = Math.max(...rows.map(r => r.length)), h = rows.length;
+  const mk = flip => {
+    const c = document.createElement('canvas'); c.width = w; c.height = h;
+    const g = c.getContext('2d');
+    rows.forEach((row, y) => [...row].forEach((ch, x) => {
+      if (PAL[ch]) { g.fillStyle = PAL[ch]; g.fillRect(flip ? w - 1 - x : x, y, 1, 1); }
+    }));
+    return c;
+  };
+  return { r: mk(false), l: mk(true), w, h };
+}
+const SPR = {
+  skel: makeSprite([
+    '....wwww....', '...wwwwww...', '...wkwwkw...', '...wwwwww...', '....wkkw....', '.....ww.....',
+    '...wwwwww...', '..w.wkkw.w..', '..w.wwww.w..', '..g.wkkw.g..', '.....ww.....', '....wggw....',
+    '....w..w....', '....w..w....', '....g..g....', '...ww..ww...']),
+  skelRun: makeSprite([
+    '....wwww....', '...wwwwww...', '...wkwwkw...', '...wwwwww...', '....wkkw....', '.....ww.....',
+    '..wwwwwww...', '.w..wkkw.w..', '....wwww..w.', '....wkkw..g.', '.....ww.....', '....wggw....',
+    '...w...w....', '..w.....w...', '..g......g..', '.ww.......w.']),
+  skelAir: makeSprite([
+    '....wwww....', '...wwwwww...', '...wkwwkw...', '...wwwwww...', '....wkkw....', '.w...ww...w.',
+    '..wwwwwwww..', '....wkkw....', '....wwww....', '....wkkw....', '.....ww.....', '....wggw....',
+    '...ww..ww...', '..w......w..', '..g......g..', '............']),
+  ghoul: makeSprite([
+    '..........hhh.....', '........hhhhhh....', '.......hhhhhyhk...', '..hhhhhhhhhhhhkk..',
+    '.hhhhhhhhhhhhhhw..', 'hHhhhhhhhhhhhHkw..', 'H.hhhhhhhhhhh.....', '..hH..hH..hH.hH...',
+    '..h...h....h..h...', '.hh..hh...hh.hh...', '.k...k....k..k....']),
+  garg: makeSprite([
+    '..s..........s..', '..ss........ss..', '...ssSSSSSSss...', '....SyxSSxyS....', 'x...SSSSSSSS...x',
+    'xx..SSkkkkSS..xx', 'xxx.SSSSSSSS.xxx', 'xxxxsSSSSSSsxxxx', 'xxxxxsSSSSsxxxxx', '.xxx.sSSSSs.xxx.',
+    '..x..ssSSss..x..', '.....ss..ss.....', '....sss..sss....', '....x......x....']),
+  knight: makeSprite([
+    '.....rr.......', '....rrr.......', '....MMMM......', '...MmmmmM.....', '...MMRRMM.....',
+    '...MmmmmM.....', '..MMMMMMMM.mm.', '.MMmmmmmmMmmmm', '.MmMmmmmMMmpmm', '.Mm.MmmmM.mppm',
+    '.Mm.MmmmM.mmpm', '.kk.MMMMM.mmmm', '....MmMmM.mmm.', '....Mm.Mm.....', '....Mm.Mm.....',
+    '....MM.MM.....', '...MMM.MMM....']),
+  totem: makeSprite([
+    '....pPPp....', '...pPPPPp...', '....pPPp....', '...wwwwww...', '..wkwwwwkw..', '..wwwkkwww..',
+    '...wkwkkw...', '....bbbb....', '...bbwwbb...', '...bwbbwb...', '..bbbbbbbb..', '..bwwbbwwb..',
+    '..bbbbbbbb..', '...bpbbpb...', '..bbbbbbbb..', '.bbbwbbwbbb.', '.bbbbbbbbbb.', 'xxxxxxxxxxxx']),
+  skull: makeSprite(['..wwww..', '.wwwwww.', 'wpkwwkpw', 'wwwwwwww', '.wkwwkw.', '..wkkw..']),
+  grave: makeSprite([
+    '...xxxxxx...', '..xSSSSSSx..', '.xSSSSSSSSx.', '.xSSSpSSSSx.', '.xSSpppSSSx.', '.xSSSpSSSSx.',
+    '.xSSSpSSSSx.', '.xSSSSSSSSx.', '.xSSSSSSSSx.', '.xSSSSSSSSx.', '.xsssssssssx', 'bbbbbbbbbbbb',
+    'dbbbdbbbbdbb']),
+  altar: makeSprite([
+    '.......pp.......', '......pPPp......', '.......pp.......', '....w......w....', '...wkw....wkw...',
+    '....w..pp..w....', '..xxxxxxxxxxxx..', '..xSSSSSSSSSSx..', '...xSpSSSSpSx...', '...xSSSppSSSx...',
+    '...xSpSSSSpSx...', '...xSSSSSSSSx...', '..xxSSSSSSSSxx..', '.xSSSSSSSSSSSSx.', 'xxxxxxxxxxxxxxxx']),
+  bones: makeSprite(['....www.....', '...wkwkw....', 'w..wwwww..ww', 'wwwgwwwwwww.', '.g.......g..']),
+  stone: makeSprite(['...xx.....', '..xSSx....', '.xSSSSx...', '.xSpSSx...', '.xSppSx...', '.xSSpSx...', '.xSSSSx...',
+    '.xSpSSx...', '.xSSSSx...', '.xSSSSx...', 'xsssssssx.', 'bbbbbbbbbb', 'dbbbdbbbdb', '..........']),
+  relic: makeSprite(['...cc...', '..cWWc..', '.cWwwWc.', 'cWw..wWc', 'cw....wc', '.c....c.', '........', '........']),
+  launcher: makeSprite([
+    'xxxxxxxxxxxxxxxx', 'xSSSSSSSSSSSSSSx', 'xSwwwwSSSSSSSSSx', 'xwkwwkwSSSSSSSSx', 'xwwwwwwSSSSSSSSx',
+    'xkwkkwkSSSSSSSSx', 'xSSSSSSSSSSSSSSx', 'xSSSSSSSSSSSSSSx', 'xsssssssssssssxx', 'xSSSSSSSSSSSSSSx',
+    'xSSSSSSSSSSSSSSx', 'xSSSSSSSSSSSSSSx', 'xSSSSSSSSSSSSSSx', 'xSSSSSSSSSSSSSSx', 'xsssssssssssssss', 'xxxxxxxxxxxxxxxx']),
+};
+// Small 8x8 icons for curses and debuffs (Tab envanteri, HUD, çark, sunak kartları)
+const ICONS = {
+  heavy: ['........', '.ww..ww.', '..wwww..', '..wwww..', '.ww..ww.', '...pp...', '..pppp..', '..pppp..'],
+  spine: ['...ww...', '..wwww..', '...ww...', '..wkww..', '...kw...', '..wwkw..', '...ww...', '..wwww..'],
+  finger: ['.w..w..w', '.w..w..w', '.w..w..w', '.ww.ww.w', '..wwwwww', '..wwwww.', '...www..', '...www..'],
+  rib: ['...w....', '.wwwwww.', 'w..w...w', '.wwwwww.', 'w..w...w', '.wwwwww.', '...w....', '...w....'],
+  skull: ['..wwww..', '.wwwwww.', 'wppwwppw', 'wppwwppw', 'wwwkkwww', '.wwwwww.', '..wkwk..', '..wwww..'],
+  marrow: ['ww....ww', 'wwww..ww', '..wwwG..', '...wGww.', '..wwwwww', 'ww...www', 'ww....G.', '......G.'],
+  myopia: ['........', '..kkkk..', '.kwwwwk.', 'kwkkkkwk', 'kwkkkkwk', '.kwwwwk.', '..kkkk..', '........'],
+  tremor: ['...w....', '...w....', '.w.w.w..', 'www.www.', '.w.w.w..', '...w....', '...w....', '........'],
+  lead: ['...MM...', '..M..M..', '.mmmmmm.', '.mMMMMm.', 'mmMMMMmm', 'mMMMMMMm', 'mmmmmmmm', '........'],
+  restless: ['..PPPP..', '.PPPPPP.', 'PPkPPkPP', 'PPPPPPPP', 'PPPkkPPP', 'PPPPPPPP', 'P.PP.PP.', '........'],
+  mirror: ['..o.....', '.oo.....', 'oooooooo', '.oo.....', '.....oo.', 'oooooooo', '.....oo.', '......o.'],
+  inherit: ['..yyyy..', '.y....y.', '.y.yy.y.', '..yyyy..', '...yy...', '...yy...', '..yyy...', '..yyyy..'],
+};
+const ICON = {}; for (const k in ICONS) ICON[k] = makeSprite(ICONS[k]);
+// Where each curse's purple rune glows on the skeleton (col,row in the 12x16 sprite)
+const RUNES = {
+  heavy: [[4, 12], [7, 12], [4, 13], [7, 13]], spine: [[5, 10], [6, 10], [5, 5], [6, 5]],
+  finger: [[2, 8], [9, 8], [2, 9], [9, 9]], rib: [[5, 7], [6, 7], [5, 9], [6, 9]],
+  skull: [[4, 2], [7, 2]], marrow: [[5, 11], [6, 11]],
+  myopia: [[4, 1], [7, 1]], tremor: [[3, 7], [8, 7]], lead: [[4, 14], [7, 14]],
+  restless: [[5, 6], [6, 6]], mirror: [[3, 6], [8, 6]],
+};
+
+// ---- Curses, debuffs and inheritances -----------------------------------------------------
+const CURSES = [
+  { id: 'heavy', kind: 'curse', name: 'Ağır Kemik Laneti', short: 'Ağır Kemik', color: '#7a5cff',
+    cost: 'Hareket hızı -%30', effect: 'Geri Tepme: menzilli atış seni nişanın tersine iter; aşağı ateş edip havada tırman.',
+    cond: 'İtki sadece mana yarıdan doluyken çalışır.', mod: m => { m.spd *= tune.heavySpeed; } },
+  { id: 'spine', kind: 'curse', name: 'Çatlak Omurga Laneti', short: 'Çatlak Omurga', color: '#4fd36a',
+    cost: 'Maksimum can -%35', effect: 'Lanetli İlik Sızıntısı: hasar aldığında etrafa yüksek hasarlı asit damlaları saçarsın.',
+    cond: 'Asit çukurunda ölürsen soy anında biter.', mod: m => { m.hp *= tune.spineHp; } },
+  { id: 'finger', kind: 'curse', name: 'Titreyen Parmak Kemikleri', short: 'Titreyen Parmak', color: '#ffb347',
+    cost: 'Temel hasar -%45', effect: 'Sekme: mermiler duvarlardan 3 kez seker, her sekmede hasarı 2 katına çıkar.',
+    cond: 'Seken mermiler sana da hasar verir.', mod: m => { m.dmg *= tune.fingerDmg; } },
+  { id: 'rib', kind: 'curse', name: 'İçi Boş Kaburga Laneti', short: 'İçi Boş Kaburga', color: '#6ad5ff',
+    cost: 'Zıplama gücü -%40', effect: 'Ruh Süzülmesi: düşerken zıplamayı basılı tut; süzülürsün ve altına zehirli ruh sisi bırakırsın.',
+    cond: 'Süzülürken Ters C vuruşu yapılamaz.', mod: m => { m.jump *= tune.ribJump; } },
+  { id: 'skull', kind: 'curse', name: 'Ruh Emici Kafatası', short: 'Ruh Emici', color: '#ff4f7a',
+    cost: 'Pasif can yenilenmesi 0', effect: 'Ruh Çalma: Ters C ile öldürdüğün her düşman can yeniler.',
+    cond: '10 saniye hasar vermezsen canın erimeye başlar.', mod: m => { m.regen = 0; } },
+  { id: 'marrow', kind: 'curse', name: 'Çürüyen İlik Laneti', short: 'Çürüyen İlik', color: '#b0d040',
+    cost: 'Tüm temel statlar -%15', effect: 'Kemik Patlaması: öldürdüğün düşmanlar patlar ve diğer kemik lanetlerini tetikler.',
+    cond: '3 veya daha fazla lanet bağlıyken ölürsen soy tükenir.',
+    mod: m => { const k = tune.marrowAll; m.hp *= k; m.dmg *= k; m.spd *= k; m.jump *= k; } },
+];
+const DEBUFFS = [
+  { id: 'myopia', kind: 'debuff', name: 'Körleşmiş Göz Çukuru', short: 'Kör Göz', color: '#5a6078',
+    cost: 'Ekranın kenarlarında yoğun karanlık: dar görüş.', effect: '', cond: '', mod: () => {} },
+  { id: 'tremor', kind: 'debuff', name: 'Mezar Titremesi', short: 'Titreme', color: '#9a8058',
+    cost: 'Menzilli nişan rastgele ±12° sapar.', effect: '', cond: '', mod: () => {} },
+  { id: 'lead', kind: 'debuff', name: 'Kurşun Kemikler', short: 'Kurşun', color: '#70808f',
+    cost: 'Yerçekimi +%40, zıplama kısalır.', effect: '', cond: '', mod: m => { m.grav *= tune.leadGrav; } },
+  { id: 'restless', kind: 'debuff', name: 'Huzursuz Ruh', short: 'Huzursuz', color: '#a05a8a',
+    cost: '3 saniye kıpırdamazsan saniyede can kaybedersin.', effect: '', cond: '', mod: () => {} },
+  { id: 'mirror', kind: 'debuff', name: 'Ters Büyü Refleksi', short: 'Ters Refleks', color: '#d07040',
+    cost: '15 saniyede bir, 3 saniyeliğine saldırı yönün tersine döner.', effect: '', cond: '', mod: () => {} },
+];
+const INHERITS = [
+  { name: 'Kırık Zırhın Mirası', buff: 'Saldırı hasarı +%10', debuff: 'Hareket hızı -%20',
+    mod: m => { m.dmg *= tune.inhArmorDmg; m.spd *= tune.inhArmorSpeed; } },
+  { name: 'Kör Rahibin Mirası', buff: 'Mana yenilenmesi +%40', debuff: 'Maksimum can -%20',
+    mod: m => { m.mana *= tune.inhPriestMana; m.hp *= tune.inhPriestHp; } },
+  { name: 'Kaçak Mezarcının Mirası', buff: 'Hareket hızı +%10', debuff: 'Saldırı hasarı -%20',
+    mod: m => { m.spd *= tune.inhRunnerSpeed; m.dmg *= tune.inhRunnerDmg; } },
+  { name: 'Mezar Bekçisinin Mirası', buff: 'Maksimum can +%15', debuff: 'Zıplama gücü -%20',
+    mod: m => { m.hp *= tune.inhWardenHp; m.jump *= tune.inhWardenJump; } },
+];
+
+// ---- Level 1: the dungeon, built from rectangles -----------------------------------------
+// The tower: six floors that zigzag (right, left, right...) and the Taç Odası on top. Each floor is
+// played sideways; between floors the way up is always different: a wall-jump shaft, broken stairs,
+// the outer wall in the open air, a skull-haunted stair room, a second shaft, the last stair.
+// '#' stone · '-' plank (jump through) · 'a' acid · 'o' open to the sky (window, breach) · '.' air
+const T = 16, COLS = 94, ROWS = 96;
+const OUTSIDE_X = 76;                      // columns from here are outside the tower
+const FLOORS = [92, 78, 64, 50, 36, 22, 12]; // surface row of each floor; the last is the Taç Odası
+const FLOOR_NAMES = ['Mahzen', 'Kemik Galerisi', 'Kırık Merdivenler', 'Rün Salonu', 'Muhafız Katı', 'Ruh Fenerleri', 'Taç Odası'];
+let MAP = [];
+const LEVEL = { torches: [], hints: [] };
+function buildMap() {
+  const g = Array.from({ length: ROWS }, () => Array(COLS).fill('.'));
+  const fill = (x0, y0, x1, y1, c = '#') => { for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) g[y][x] = c; };
+  // tower shell
+  fill(0, 0, 75, 2); fill(0, 0, 1, 95); fill(74, 0, 75, 95); fill(0, 92, 75, 95);
+  fill(76, 78, 93, 95);                      // outside: the rampart at the tower's foot
+  // floor slabs, each with its way up
+  fill(2, 78, 70, 79); fill(69, 80, 70, 88); // F1 → F2: wall-jump shaft at the right (x 71-73)
+  fill(9, 64, 73, 65);                       // F2 → F3: broken stairs at the left (x 2-8)
+  fill(2, 50, 73, 51);                       // F3 → F4: only by the outer wall
+  fill(10, 36, 73, 37);                      // F4 → F5: stair room at the left (x 2-9)
+  fill(2, 22, 70, 23); fill(69, 24, 70, 33); // F5 → F6: second shaft at the right
+  fill(14, 12, 73, 13);                      // F6 → Taç Odası: last stair at the left
+  // F1 · Mahzen
+  fill(12, 91, 15, 91);                      // a first step
+  fill(48, 91, 48, 91);                      // arrow launcher block
+  // F2 · Kemik Galerisi (acid under a pendulum)
+  fill(38, 78, 48, 78, 'a'); fill(40, 76, 41, 76, '-'); fill(44, 76, 45, 76, '-');
+  // F2 → F3 broken stairs
+  [[76, 2], [74, 6], [72, 2], [70, 6], [68, 2], [66, 6]].forEach(([y, x]) => fill(x, y, x + 2, y, '-'));
+  // F3 · Kırık Merdivenler
+  fill(28, 58, 32, 58, '-');                 // gargoyle perch
+  fill(49, 63, 49, 63);                      // arrow launcher block
+  fill(74, 60, 75, 63, 'o');                 // breach to the outer wall
+  // outside: balcony, ledges up, the balcony back in; a lower balcony catches a fall
+  fill(76, 64, 82, 65);
+  [[62, 86], [60, 90], [58, 86], [56, 90], [54, 86], [52, 90]].forEach(([y, x]) => fill(x, y, x + 2, y));
+  fill(76, 50, 87, 51); fill(74, 46, 75, 49, 'o');
+  [[76, 90], [74, 86], [72, 90], [70, 86], [68, 90], [66, 86]].forEach(([y, x]) => fill(x, y, x + 2, y));
+  fill(78, 57, 80, 57);                      // outside gargoyle ledge
+  // F4 · Rün Salonu
+  fill(58, 38, 58, 43);                      // stone above the rune barrier
+  fill(36, 40, 37, 47); fill(40, 38, 41, 47); // hidden relic shaft
+  [[48, 2], [46, 6], [44, 2], [42, 6], [40, 2], [38, 6]].forEach(([y, x]) => fill(x, y, x + 2, y, '-'));
+  // F5 · Muhafız Katı
+  fill(42, 36, 52, 36, 'a'); fill(44, 34, 45, 34, '-'); fill(48, 34, 49, 34, '-');
+  fill(46, 29, 50, 29, '-');                 // gargoyle perch
+  // F6 · Ruh Fenerleri
+  fill(32, 14, 32, 15);                      // stone above the last barrier
+  [[20, 7], [18, 2], [16, 7], [14, 11]].forEach(([y, x]) => fill(x, y, x + 2, y, '-'));
+  // windows: the world outside sinks as you climb
+  const win = (x, y, w = 2, h = 3) => fill(x, y, x + w - 1, y + h - 1, 'o');
+  [10, 22, 34, 58].forEach(x => win(x, 84)); [20, 32, 56, 64].forEach(x => win(x, 70));
+  [14, 38, 52, 64].forEach(x => win(x, 56)); [20, 46, 64].forEach(x => win(x, 42));
+  [18, 30, 58, 66].forEach(x => win(x, 28)); [20, 46, 60].forEach(x => win(x, 15));
+  win(24, 4, 3, 5); win(44, 4, 3, 5); win(58, 4, 3, 5);
+  MAP = g;
+  LEVEL.torches = [[6, 89], [30, 89], [52, 89], [66, 75], [34, 75], [14, 75], [20, 61], [44, 61], [62, 61],
+    [66, 47], [30, 47], [12, 47], [20, 33], [38, 33], [62, 33], [60, 19], [38, 19], [16, 9], [36, 9], [52, 9], [64, 9]];
+  LEVEL.hints = [
+    { x: 6, y: 88, s: 'A / D yürü  ·  W / Space zıpla' },
+    { x: 26, y: 87, s: 'Sol tık: Ters C vuruşu  ·  Sağ tık: büyü' },
+    { x: 63, y: 85, s: 'Duvara yapış ve zıpla: Wall Jump' },
+    { x: 62, y: 73, s: 'Kemik Sunağı: dokun, lanetini seç' },
+    { x: 8, y: 62, s: 'Kırık basamaklar: yukarı' },
+    { x: 68, y: 58, s: 'Kulenin dışına: aşağı bakma' },
+    { x: 64, y: 44, s: 'Rün bariyeri söndüğünde geç' },
+  ];
+}
+function floorOf(bottomY) { // 1-6 floors, 7 is the Taç Odası
+  const r = bottomY / T; let k = 1;
+  for (let i = 1; i < FLOORS.length; i++) if (r <= FLOORS[i] + 0.05) k = i + 1;
+  return k;
+}
+const tileAt = (tx, ty) => (tx < 0 || ty < 0 || tx >= COLS || ty >= ROWS) ? '#' : MAP[ty][tx];
+const solidT = (tx, ty) => tileAt(tx, ty) === '#';
+const solidPx = (x, y) => solidT(Math.floor(x / T), Math.floor(y / T));
+
+// Pre-rendered stone: back wall, bricks, planks (acid is drawn live)
+let tileCanvas = null;
+function hash(x, y) { let h = (x * 374761393 + y * 668265263) | 0; h = (h ^ (h >>> 13)) * 1274126177; return ((h ^ (h >>> 16)) >>> 0) / 4294967296; }
+function renderTiles() {
+  tileCanvas = document.createElement('canvas'); tileCanvas.width = COLS * T; tileCanvas.height = ROWS * T;
+  const c = tileCanvas.getContext('2d');
+  for (let ty = 0; ty < ROWS; ty++) for (let tx = 0; tx < COLS; tx++) {
+    const px = tx * T, py = ty * T, ch = MAP[ty][tx], hv = hash(tx, ty);
+    if (ch === '#') {
+      for (let band = 0; band < 2; band++) {
+        const by = py + band * 8, off = ((ty * 2 + band) % 2) ? 8 : 0;
+        for (let bx = -1; bx < 2; bx++) {
+          const x0 = px + off + bx * 16, v = hash(tx * 3 + bx, ty * 5 + band);
+          c.fillStyle = v < 0.33 ? '#3b3e48' : v < 0.66 ? '#41444f' : '#373a44';
+          c.fillRect(Math.max(px, x0), by, Math.min(px + 16, x0 + 16) - Math.max(px, x0), 8);
+          c.fillStyle = '#4b4f5b'; c.fillRect(Math.max(px, x0), by, Math.min(px + 16, x0 + 16) - Math.max(px, x0), 1);
+        }
+        c.fillStyle = '#23242b'; c.fillRect(px, by + 7, 16, 1);
+        if (off < 16) c.fillRect(px + off, by, 1, 8);
+      }
+      if (!solidT(tx, ty - 1) && tileAt(tx, ty - 1) !== 'a') {
+        c.fillStyle = '#8d929c'; c.fillRect(px, py, 16, 2); c.fillStyle = '#5d616c'; c.fillRect(px, py + 2, 16, 1);
+        if (hv < 0.35) { c.fillStyle = '#3f6b35'; c.fillRect(px + Math.floor(hv * 30), py, 3, 1); c.fillRect(px + 2 + Math.floor(hv * 30), py + 1, 1, 2); }
+      }
+      if (!solidT(tx, ty + 1) && ty + 1 < ROWS) { c.fillStyle = '#26272e'; c.fillRect(px, py + 14, 16, 2); }
+    } else if (ch === 'o' || tx >= OUTSIDE_X) {
+      // open to the sky: left clear, the sky and the world below are drawn behind
+    } else {
+      // back wall, framed where it meets a window
+      for (let band = 0; band < 2; band++) {
+        const by = py + band * 8, off = ((ty * 2 + band) % 2) ? 8 : 0, v = hash(tx * 7, ty * 3 + band);
+        c.fillStyle = v < 0.5 ? '#18171e' : '#1b1a22'; c.fillRect(px, by, 16, 8);
+        c.fillStyle = '#100f15'; c.fillRect(px, by + 7, 16, 1); c.fillRect(px + off, by, 1, 8);
+      }
+      c.fillStyle = '#4b4f5b';
+      if (tileAt(tx - 1, ty) === 'o') c.fillRect(px, py, 2, 16);
+      if (tileAt(tx + 1, ty) === 'o') c.fillRect(px + 14, py, 2, 16);
+      if (tileAt(tx, ty - 1) === 'o') { c.fillStyle = '#8d929c'; c.fillRect(px, py, 16, 3); }
+      if (tileAt(tx, ty + 1) === 'o') { c.fillStyle = '#3a3d47'; c.fillRect(px, py + 13, 16, 3); }
+      if (hv > 0.985) { c.fillStyle = '#2f2350'; c.fillRect(px + 5, py + 4, 1, 6); c.fillRect(px + 4, py + 6, 3, 1); c.fillRect(px + 8, py + 5, 2, 1); }
+      if (ch === '-') {
+        c.fillStyle = '#7a5838'; c.fillRect(px, py, 16, 3); c.fillStyle = '#4a3320'; c.fillRect(px, py + 3, 16, 2);
+        c.fillStyle = '#9a7650'; c.fillRect(px, py, 16, 1);
+        c.fillStyle = '#3a2818'; if (tx % 2 === 0) c.fillRect(px + 3, py + 5, 2, 4);
+      }
+    }
+  }
+}
+
+// ---- Scenes: keep only the day-one screens the brief calls for ----------------------------
+let scene, state, player, cam;
+let firstReset = true;
+function reset() {
+  if (firstReset) { seed = Number(params.get('seed')) || CONFIG.seed; firstReset = false; } // later runs keep drawing from the same stream: a new inheritance each run
+  buildMap(); renderTiles();
+  const inh = INHERITS[Math.floor(rng() * INHERITS.length)];
+  state = {
+    t: 0, score: 0, gained: '', gen: 1, curses: [], inh, stats: null, hasDouble: false,
+    checkpoint: { x: 4 * T + 2, y: 92 * T }, lastDealt: 0, msgs: [], kills: 0, hiddenCurses: 0,
+    enemies: [], projs: [], parts: [], nums: [], mists: [], maces: [], swings: [],
+    altars: [], plates: [], barriers: [], pendulums: [], saws: [], relic: null, gate: null,
+    shake: 0, overReason: '', wheel: null, altarOffer: null, altarSel: 0, carried: [], won: false,
+  };
+  const S = state;
+  S.altars = [[64, 78], [70, 50], [12, 36]].map(([x, y]) => ({ x: x * T, y: y * T - 15, used: false, w: 16, h: 15 }));
+  S.stones = [[11, 64], [66, 22]].map(([x, y]) => ({ x: x * T, y: y * T - 14, w: 10, h: 14 })); // checkpoints with no curse
+  S.plates = [{ x: 40 * T, y: 92 * T, kind: 'arrow', lx: 48 * T, ly: 91 * T + 7, cd: 0, down: 0 },
+    { x: 40 * T, y: 64 * T, kind: 'arrow', lx: 49 * T, ly: 63 * T + 7, cd: 0, down: 0 },
+    { x: 32 * T, y: 36 * T, kind: 'mace', mx: 34 * T + 8, my: 24 * T + 4, cd: 0, down: 0 }];
+  S.barriers = [{ x: 58 * T + 4, y0: 44 * T, y1: 50 * T, phase: 0 }, { x: 32 * T + 4, y0: 16 * T, y1: 22 * T, phase: 0.7 }];
+  S.pendulums = [{ px: 43 * T + 8, py: 66 * T, len: 10 * T, amp: 1.05, phase: 0 },
+    { px: 10 * T + 8, py: 66 * T, len: 5 * T, amp: 1.0, phase: 0.35 }];
+  S.saws = [{ x0: 50 * T, y: 49 * T + 7, range: 2.5 * T, phase: 0 }];
+  S.relic = { x: 37 * T, y: 40 * T - 8, got: false };
+  S.gate = { x: 66 * T, y: 9 * T, w: 32, h: 48 };
+  S.bones = []; S.bestFloor = 1; S.bestY = 92 * T;
+  const E = (kind, tx, ty) => spawnEnemy(kind, tx * T, ty * T);
+  E('ghoul', 26, 92); E('ghoul', 55, 92);                       // F1
+  E('ghoul', 52, 78); E('ghoul', 30, 78);                       // F2
+  E('ghoul', 22, 64); E('garg', 30, 58); E('ghoul', 58, 64);    // F3
+  E('garg', 79, 57);                                            // outer wall
+  E('ghoul', 28, 50); E('totem', 14, 50);                       // F4
+  E('knight', 24, 36); E('garg', 48, 29); E('ghoul', 60, 36);   // F5
+  E('totem', 52, 22); E('knight', 42, 22); E('ghoul', 24, 22);  // F6
+  E('knight', 40, 12); E('totem', 54, 12);                      // Taç Odası
+  computeStats();
+  player = makePlayer();
+  cam = { x: 0, y: 0 }; snapCam();
+}
+function makePlayer() {
+  const p = { x: state.checkpoint.x, y: state.checkpoint.y - 14, w: 10, h: 14, vx: 0, vy: 0, face: 1,
+    onGround: false, coyote: 0, buffer: 0, lock: 0, inv: 0, cut: true, usedDouble: false, wallCoyote: 0, lastWall: 0,
+    hp: state.stats.maxHp, mana: tune.manaMax, meleeCd: 0, boltCd: 0, dead: false, deathT: 0, rise: 0.6,
+    idleT: 0, mistT: 0, gliding: false, inAcid: false, diedInAcid: false, anim: 0, wasGround: false };
+  return p;
+}
+const hasC = id => state.curses.some(c => c.id === id);
+function computeStats() {
+  const m = { hp: 1, dmg: 1, spd: 1, jump: 1, grav: 1, mana: 1, regen: 1 };
+  state.inh.mod(m);
+  for (const c of state.curses) c.mod(m);
+  const d = Math.pow(1 - tune.genDecay, state.gen - 1);
+  m.hp *= d; m.dmg *= d; m.spd *= d;
+  // Adalet Kuralı: no stat drops below its critical floor
+  const f = tune.statFloor;
+  m.hp = Math.max(m.hp, f); m.dmg = Math.max(m.dmg, f); m.spd = Math.max(m.spd, f);
+  const jumpEff = Math.max(m.jump / m.grav, tune.jumpFloor);
+  state.stats = {
+    m, maxHp: Math.round(tune.hpBase * m.hp), dmg: m.dmg, speed: tune.speedBase * m.spd, grav: m.grav,
+    jumpV: Math.sqrt(2 * tune.gravity * m.grav * tune.jumpHeight * jumpEff), jumpEff,
+    manaRegen: tune.manaRegen * m.mana, regen: tune.hpRegen * m.regen,
+  };
+}
+function spawnEnemy(kind, x, bottom) {
+  const dims = { ghoul: [16, 10], garg: [14, 13], knight: [12, 17], totem: [12, 18], skull: [8, 6] }[kind];
+  const hp = { ghoul: tune.ghoulHp, garg: tune.gargHp, knight: tune.knightHp, totem: tune.totemHp, skull: tune.skullHp }[kind];
+  const e = { kind, x, y: bottom - dims[1], w: dims[0], h: dims[1], vx: 0, vy: 0, hp, max: hp, face: -1,
+    st: 'idle', t: 0, cd: 1 + rng() * 1.5, flash: 0, dead: false, home: x, onGround: false, trapCd: 0,
+    flying: kind === 'skull', fixed: kind === 'garg' || kind === 'totem', children: 0, parent: null, bob: rng() * 6 };
+  state.enemies.push(e); return e;
+}
+function snapCam() {
+  const vw = W / ZOOM, vh = H / ZOOM;
+  cam.x = clamp(player.x - vw / 2, 0, COLS * T - vw); cam.y = clamp(player.y - vh * 0.6, 0, ROWS * T - vh);
+}
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const approach = (v, t, d) => v < t ? Math.min(v + d, t) : Math.max(v - d, t);
+const overlap = (a, b) => a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
+function circleBox(cx, cy, r, b) {
+  const nx = clamp(cx, b.x, b.x + b.w), ny = clamp(cy, b.y, b.y + b.h);
+  return (cx - nx) ** 2 + (cy - ny) ** 2 <= r * r;
+}
+
+// ---- Physics: bodies against the tile grid ------------------------------------------------
+function moveBody(b, dt, drop = false) {
+  const wasGround = b.onGround;
+  b.onGround = false;
+  b.vx = clamp(b.vx, -700, 700); b.vy = clamp(b.vy, -700, 700);
+  b.x += b.vx * dt;
+  const r0 = Math.floor(b.y / T), r1 = Math.floor((b.y + b.h - 0.01) / T);
+  if (b.vx > 0) { const tx = Math.floor((b.x + b.w) / T); for (let ty = r0; ty <= r1; ty++) if (solidT(tx, ty)) { b.x = tx * T - b.w - 0.01; b.vx = 0; break; } }
+  else if (b.vx < 0) { const tx = Math.floor(b.x / T); for (let ty = r0; ty <= r1; ty++) if (solidT(tx, ty)) { b.x = (tx + 1) * T + 0.01; b.vx = 0; break; } }
+  const prevBottom = b.y + b.h;
+  b.y += b.vy * dt;
+  const c0 = Math.floor(b.x / T), c1 = Math.floor((b.x + b.w - 0.01) / T);
+  if (b.vy >= 0) {
+    const ty = Math.floor((b.y + b.h) / T);
+    for (let tx = c0; tx <= c1; tx++) {
+      const ch = tileAt(tx, ty);
+      if (ch === '#' || (ch === '-' && !drop && prevBottom <= ty * T + 0.5)) { b.y = ty * T - b.h; b.vy = 0; b.onGround = true; break; }
+    }
+  } else {
+    const ty = Math.floor(b.y / T);
+    for (let tx = c0; tx <= c1; tx++) if (solidT(tx, ty)) { b.y = (ty + 1) * T + 0.01; b.vy = 0; break; }
+  }
+  return wasGround;
+}
+function touching(b, dir) {
+  const x = dir > 0 ? b.x + b.w + 0.6 : b.x - 0.6, tx = Math.floor(x / T);
+  const r0 = Math.floor((b.y + 2) / T), r1 = Math.floor((b.y + b.h - 2) / T);
+  for (let ty = r0; ty <= r1; ty++) if (solidT(tx, ty)) return true;
+  return false;
+}
+function groundAhead(e, dir) {
+  const x = dir > 0 ? e.x + e.w + 2 : e.x - 2, ty = Math.floor((e.y + e.h + 2) / T), ch = tileAt(Math.floor(x / T), ty);
+  return ch === '#' || ch === '-';
+}
+
+// ---- Effects ------------------------------------------------------------------------------
+function burst(x, y, n, color, spd = 90, life = 0.5, grav = 300, size = 1) {
+  for (let i = 0; i < n; i++) {
+    const a = rng() * Math.PI * 2, s = spd * (0.3 + rng() * 0.7);
+    state.parts.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - spd * 0.3, life: life * (0.5 + rng() * 0.5), max: life, color, grav, size });
+  }
+}
+function num(x, y, v, color = '#fff') { state.nums.push({ x, y, s: String(Math.round(v)), life: 0.8, color }); }
+function msg(s, color = '#fff', dur = 3) { state.msgs.push({ s, color, life: dur, max: dur }); if (state.msgs.length > 4) state.msgs.shift(); }
+
+// ---- Player --------------------------------------------------------------------------------
+function aimFromMouse() {
+  const p = player, cx = p.x + p.w / 2, cy = p.y + p.h / 2 - 2;
+  const wx = cam.x + mouse.x / ZOOM, wy = cam.y + mouse.y / ZOOM;
+  const dx = wx - cx, dy = wy - cy, l = Math.hypot(dx, dy) || 1;
+  return [dx / l, dy / l];
+}
+function mirrorOn() {
+  if (!state.curses.some(c => c.id === 'mirror')) return false;
+  const ph = state.t % tune.mirrorEvery; return ph >= tune.mirrorEvery - tune.mirrorFor;
+}
+function hurtPlayer(dmg, kx, ky, cause) {
+  const p = player;
+  if (p.dead || p.inv > 0 || p.rise > 0) return;
+  p.hp -= dmg; p.inv = tune.invuln; p.vx = kx; p.vy = ky; p.lock = 0.2; p.cut = true;
+  state.shake = Math.max(state.shake, 4); sfx.hurt(); num(p.x + 5, p.y, dmg, '#ff6a5a');
+  burst(p.x + 5, p.y + 7, 6, '#e8e2cf', 80, 0.4);
+  if (hasC('spine')) {
+    for (let i = 0; i < tune.spineDrops; i++) {
+      const a = -Math.PI * (0.1 + 0.8 * (i + rng() * 0.5) / tune.spineDrops);
+      state.projs.push({ kind: 'acid', owner: 'player', x: p.x + 5, y: p.y + 4, vx: Math.cos(a) * 150, vy: Math.sin(a) * 200, r: 2.5, dmg: tune.spineDropDmg, grav: 600, life: 2, bounces: 0, hurts: false, age: 0 });
+    }
+  }
+  if (p.hp <= 0) die(cause);
+}
+function drainPlayer(amount, cause) {
+  const p = player; if (p.dead || p.rise > 0) return;
+  p.hp -= amount; if (p.hp <= 0) die(cause);
+}
+function die(cause) {
+  const p = player; if (p.dead) return;
+  p.dead = true; p.deathT = 0; p.hp = 0; p.diedInAcid = p.inAcid; state.cause = cause;
+  { // the ancestor's bones stay where it fell, on the ground below it
+    const tx = Math.floor((p.x + 5) / T); let by = p.y + p.h;
+    for (let ty = Math.floor(by / T); ty < ROWS; ty++) { const ch = tileAt(tx, ty); if (ch === '#' || ch === '-') { by = ty * T; break; } }
+    state.bones.push({ x: p.x + 5, y: by, gen: state.gen });
+  }
+  sfx.death(); state.shake = 6;
+  burst(p.x + 5, p.y + 7, 26, '#e8e2cf', 130, 1.1, 500, 2);
+  events.push({ type: 'death', gen: state.gen, cause });
+}
+function updatePlayer(dt) {
+  const p = player, st = state.stats;
+  if (p.dead) {
+    p.deathT += dt; p.vx *= 0.9; p.vy += tune.gravity * dt; moveBody(p, dt);
+    if (p.deathT > 1.3) resolveDeath();
+    return;
+  }
+  if (p.rise > 0) { p.rise -= dt; if (rng() < 0.4) burst(p.x + 5, p.y + 14, 1, '#6b6f7a', 40, 0.4, 100); return; }
+  const left = down.has('KeyA') || down.has('ArrowLeft'), right = down.has('KeyD') || down.has('ArrowRight');
+  const jumpHeld = down.has('KeyW') || down.has('Space') || down.has('ArrowUp');
+  const jumpPressed = pressed('KeyW') || pressed('Space') || pressed('ArrowUp');
+  const dropDown = down.has('KeyS') || down.has('ArrowDown');
+  const dir = (right ? 1 : 0) - (left ? 1 : 0);
+  if (dir && p.lock <= 0) p.face = dir;
+  p.coyote = p.onGround ? tune.coyote : p.coyote - dt;
+  p.buffer = jumpPressed ? tune.jumpBuffer : p.buffer - dt;
+  p.lock -= dt; p.inv -= dt; p.meleeCd -= dt; p.boltCd -= dt;
+  // acid
+  p.inAcid = false;
+  for (let tx = Math.floor(p.x / T); tx <= Math.floor((p.x + p.w) / T); tx++)
+    for (let ty = Math.floor(p.y / T); ty <= Math.floor((p.y + p.h) / T); ty++) if (tileAt(tx, ty) === 'a') p.inAcid = true;
+  const spd = st.speed * (p.inAcid ? 0.5 : 1);
+  const accel = (p.onGround ? tune.accelGround : tune.accelAir) * (p.lock > 0 ? 0.2 : 1);
+  p.vx = approach(p.vx, dir * spd, accel * dt);
+  // gravity, glide, wall slide
+  const touchL = touching(p, -1), touchR = touching(p, 1);
+  let g = tune.gravity * st.grav, maxF = tune.maxFall;
+  p.gliding = false;
+  if (p.vy > 0) {
+    g *= tune.fallGravMult;
+    if (hasC('rib') && jumpHeld && !p.onGround && !touchL && !touchR) { p.gliding = true; g = tune.gravity * st.grav * tune.ribGlideGrav; maxF = tune.ribGlideFall; }
+  }
+  p.vy += g * dt;
+  if (!p.onGround && p.vy > 0 && ((touchL && dir < 0) || (touchR && dir > 0))) p.vy = Math.min(p.vy, tune.wallSlide);
+  p.vy = Math.min(p.vy, maxF);
+  if (touchL || touchR) { p.wallCoyote = 0.1; p.lastWall = touchL ? -1 : 1; } else p.wallCoyote -= dt;
+  // jumps: ground (with coyote), wall, double
+  if (p.buffer > 0) {
+    if (p.coyote > 0) { p.vy = -st.jumpV; p.coyote = 0; p.buffer = 0; p.cut = false; sfx.jump(); burst(p.x + 5, p.y + 14, 4, '#6b6f7a', 50, 0.3, 50); }
+    else if (p.wallCoyote > 0 && !p.onGround) {
+      p.vy = -st.jumpV * tune.wallJumpUp; p.vx = -p.lastWall * tune.wallJumpPush; p.lock = tune.wallJumpLock;
+      p.face = -p.lastWall; p.buffer = 0; p.wallCoyote = 0; p.cut = false; sfx.jump();
+      burst(p.x + (p.lastWall > 0 ? 10 : 0), p.y + 7, 4, '#8d929c', 60, 0.3, 50);
+    } else if (state.hasDouble && !p.usedDouble) {
+      p.vy = -st.jumpV * tune.doubleJumpMult; p.usedDouble = true; p.buffer = 0; p.cut = false; sfx.jump();
+      burst(p.x + 5, p.y + 14, 8, '#6ad5ff', 70, 0.4, 0);
+    }
+  }
+  if (!jumpHeld && p.vy < 0 && !p.cut) { p.vy *= tune.jumpCut; p.cut = true; }
+  const wasG = p.onGround;
+  moveBody(p, dt, dropDown);
+  if (p.onGround && !wasG) { p.usedDouble = false; if (p.vy >= 0) { sfx.land(); burst(p.x + 5, p.y + 14, 3, '#6b6f7a', 40, 0.25, 50); } }
+  if (p.onGround) p.usedDouble = false;
+  p.anim += Math.abs(p.vx) * dt;
+  // mist while gliding
+  p.mistT -= dt;
+  if (p.gliding && p.mistT <= 0) { state.mists.push({ x: p.x + 5, y: p.y + 16, r: 10, life: 2.2, max: 2.2 }); p.mistT = 0.12; }
+  // drains, regen, mana
+  if (p.inAcid) drainPlayer(tune.acidDps * dt, 'Asit çukuru');
+  if (p.onGround && Math.abs(p.vx) < 8) p.idleT += dt; else p.idleT = 0;
+  if (hasC('restless') && p.idleT > tune.restlessIdle) drainPlayer(tune.restlessDrain * dt, 'Huzursuz Ruh');
+  if (hasC('skull') && state.t - state.lastDealt > tune.skullIdle) drainPlayer(tune.skullDrain * dt, 'Ruh Emici Kafatası');
+  if (st.regen > 0 && !p.dead) p.hp = Math.min(st.maxHp, p.hp + st.regen * dt);
+  p.mana = Math.min(tune.manaMax, p.mana + st.manaRegen * dt);
+  if (p.dead) return;
+  // attacks
+  const meleeMouse = pressed('Mouse0'), meleeKey = pressed('KeyJ');
+  const boltMouse = pressed('Mouse2'), boltKey = pressed('KeyK');
+  if ((meleeMouse || meleeKey) && p.meleeCd <= 0 && !p.gliding && !p.dead) {
+    let [ax, ay] = meleeMouse ? aimFromMouse() : [p.face, 0];
+    if (mirrorOn()) { ax = -ax; ay = -ay; }
+    if (Math.abs(ax) > 0.2) p.face = Math.sign(ax);
+    melee(ax, ay);
+  } else if ((meleeMouse || meleeKey) && p.gliding) { num(p.x + 5, p.y - 4, 0, '#6ad5ff'); state.nums[state.nums.length - 1].s = 'süzülürken vuramazsın'; }
+  if ((boltMouse || boltKey) && p.boltCd <= 0 && !p.dead) {
+    if (p.mana < tune.manaCost) { msg('Mana yetersiz', '#9a8cff', 1); }
+    else {
+      let [ax, ay] = boltMouse ? aimFromMouse() : [p.face, 0];
+      if (mirrorOn()) { ax = -ax; ay = -ay; }
+      if (hasC('tremor')) { const a = Math.atan2(ay, ax) + (rng() * 2 - 1) * tune.tremorDeg * Math.PI / 180; ax = Math.cos(a); ay = Math.sin(a); }
+      if (Math.abs(ax) > 0.2) p.face = Math.sign(ax);
+      shoot(ax, ay);
+    }
+  }
+  // relic, altars, gate
+  const R = state.relic;
+  if (!R.got && Math.hypot(p.x + 5 - R.x, p.y + 7 - R.y) < 12) {
+    R.got = true; state.hasDouble = true; sfx.relic(); burst(R.x, R.y, 20, '#6ad5ff', 90, 0.8, 0);
+    msg('Kanatlı Kemik bulundu: Double Jump açıldı (havada tekrar zıpla)', '#6ad5ff', 4);
+    events.push({ type: 'OnDoubleJumpUnlocked' });
+  }
+  for (const a of state.altars) {
+    if (overlap(p, a)) {
+      if (state.checkpoint.x !== a.x + 3) { state.checkpoint = { x: a.x + 3, y: a.y + a.h }; if (a.used) msg('Kontrol noktası', '#c49bff', 1.5); }
+      if (!a.used) { openAltar(a); return; }
+    }
+  }
+  for (const s of state.stones) if (overlap(p, s) && state.checkpoint.x !== s.x) {
+    state.checkpoint = { x: s.x, y: s.y + s.h }; msg('Rün taşı: kontrol noktası', '#c49bff', 1.8); burst(s.x + 5, s.y + 4, 10, '#8a4fff', 60, 0.5, 0);
+  }
+  // how high the lineage has climbed
+  const fl = floorOf(p.y + p.h);
+  if (p.onGround && fl > state.bestFloor) {
+    state.bestFloor = fl;
+    msg(fl === 7 ? 'Taç Odası: kurucu atanın mezarı' : `Kat ${fl} · ${FLOOR_NAMES[fl - 1]}`, '#ffd34a', 3);
+  }
+  state.bestY = Math.min(state.bestY, p.y + p.h);
+  if (overlap(p, state.gate)) { win(); return; }
+}
+function melee(ax, ay) {
+  const p = player, cx = p.x + p.w / 2, cy = p.y + p.h / 2 - 1;
+  p.meleeCd = tune.meleeCooldown; sfx.swing();
+  state.swings.push({ x: cx, y: cy, a: Math.atan2(ay, ax), t: 0 });
+  const arc = tune.meleeArc * Math.PI / 180, range = tune.meleeRange;
+  const inArc = (x, y, extra) => {
+    const dx = x - cx, dy = y - cy, d = Math.hypot(dx, dy);
+    if (d > range + extra) return false;
+    let da = Math.atan2(dy, dx) - Math.atan2(ay, ax); da = Math.atan2(Math.sin(da), Math.cos(da));
+    return Math.abs(da) <= arc || d < 8;
+  };
+  let any = false;
+  for (const e of state.enemies) {
+    if (e.dead) continue;
+    const ex = e.x + e.w / 2, ey = e.y + e.h / 2;
+    if (!inArc(ex, ey, Math.max(e.w, e.h) / 2)) continue;
+    let dmg = tune.meleeDmg * state.stats.dmg;
+    if (e.kind === 'knight' && Math.sign(cx - ex) === e.face) { dmg *= tune.knightFrontMult; burst(ex + e.face * 6, ey, 6, '#ffd34a', 90, 0.3, 200); }
+    damageEnemy(e, dmg, ax * tune.meleeKnock, ay * tune.meleeKnock * 0.6 - 90, 'melee');
+    any = true;
+  }
+  // the swing also cuts enemy projectiles out of the air
+  for (const pr of state.projs) if (pr.owner !== 'player' && !pr.dead && inArc(pr.x, pr.y, pr.r)) { pr.dead = true; burst(pr.x, pr.y, 5, '#c49bff', 60, 0.3, 0); any = true; }
+  if (any) { state.shake = Math.max(state.shake, 2); sfx.hit(); }
+}
+function shoot(ax, ay) {
+  const p = player, cx = p.x + p.w / 2, cy = p.y + p.h / 2 - 2;
+  const before = p.mana / tune.manaMax;
+  p.mana -= tune.manaCost; p.boltCd = tune.boltCooldown; sfx.shot();
+  state.projs.push({ kind: 'bolt', owner: 'player', x: cx + ax * 6, y: cy + ay * 6, vx: ax * tune.boltSpeed, vy: ay * tune.boltSpeed,
+    r: 3, dmg: tune.boltDmg * state.stats.dmg, grav: 0, life: 2.5, bounces: hasC('finger') ? tune.fingerBounces : 0, hurts: false, age: 0, bounced: 0 });
+  if (hasC('heavy')) {
+    if (before >= tune.heavyManaGate) {
+      p.vx += -ax * tune.heavyRecoil; const up = -ay * tune.heavyRecoil;
+      p.vy = up < 0 ? Math.min(p.vy, up) : p.vy + up; p.lock = 0.15; p.cut = true; p.usedDouble = p.usedDouble;
+      burst(cx, cy, 6, '#7a5cff', 80, 0.3, 0);
+    } else num(p.x + 5, p.y - 6, 0, '#9a8cff'), (state.nums[state.nums.length - 1].s = 'itki yok: mana az');
+  }
+}
+
+// ---- Death, the Vasiyet Ruleti and the next skeleton ---------------------------------------
+function resolveDeath() {
+  const S = state, list = S.curses;
+  if (hasC('spine') && player.diedInAcid) return gameOver('Çatlak Omurga Laneti: asit çukurunda öldün. Soy anında tükendi.');
+  if (hasC('marrow') && list.length >= tune.marrowLimit) return gameOver(`Çürüyen İlik Laneti: ${list.length} lanet bağlıyken öldün. Soy tükendi.`);
+  if (S.gen >= tune.maxGen) return gameOver(`Soyun ${S.gen}. ve son iskeleti de düştü (${S.cause}).`);
+  if (list.length > 1) {
+    const cands = list.slice();
+    if (tune.debuffSlice > 0) {
+      const pool = DEBUFFS.filter(d => !cands.some(c => c.id === d.id));
+      if (pool.length) cands.push(pool[Math.floor(rng() * pool.length)]);
+    }
+    const sel = Math.floor(rng() * cands.length); // the pick is made here, by RNG; the wheel only shows it
+    const n = cands.length, slice = Math.PI * 2 / n;
+    const jitter = (rng() - 0.5) * slice * 0.6;
+    S.wheel = { cands, sel, t: 0, end: tune.wheelTurns * Math.PI * 2 - (sel + 0.5) * slice + jitter, ang: 0, lastIdx: -1, done: false, doneT: 0 };
+    events.push({ type: 'OnRouletteStarted', n, sel: cands[sel].id });
+    scene = 'roulette';
+  } else {
+    nextGen(list.slice(), list.length ? `${list[0].name} zorunlu olarak soya geçti.` : 'Lanetsiz bir iskelet kalkıyor.');
+  }
+}
+function nextGen(newList, note) {
+  const S = state;
+  S.gen += 1; S.curses = newList; computeStats();
+  S.projs = []; S.mists = []; S.maces = []; S.lastDealt = S.t;
+  player = makePlayer(); snapCam();
+  msg(`${S.gen}. iskelet mezarından kalkıyor: statlar -%${Math.round(tune.genDecay * 100)}`, '#e8e2cf', 3.5);
+  if (note) msg(note, '#c49bff', 3.5);
+  scene = 'play';
+}
+function gameOver(reason) {
+  state.overReason = reason; scene = 'over'; events.push({ type: 'gameover', reason });
+}
+function win() { state.won = true; sfx.win(); scene = 'results'; events.push({ type: 'OnLevelCompleted', gen: state.gen }); }
+function openAltar(a) {
+  const pool = CURSES.filter(c => !hasC(c.id));
+  if (!pool.length) { a.used = true; return; }
+  const pick = [];
+  while (pick.length < Math.min(2, pool.length)) { const c = pool[Math.floor(rng() * pool.length)]; if (!pick.includes(c)) pick.push(c); }
+  state.altarOffer = { altar: a, pick }; state.altarSel = 0; sfx.altar(); scene = 'altar';
+}
+function takeCurse(c) {
+  const a = state.altarOffer.altar; a.used = true;
+  state.curses.push(c); computeStats(); state.lastDealt = state.t;
+  player.hp = Math.min(player.hp, state.stats.maxHp);
+  burst(player.x + 5, player.y + 7, 24, c.color, 100, 0.9, 0);
+  msg(`${c.name} kemiklerine işlendi`, c.color, 3.5);
+  events.push({ type: 'OnCurseApplied', id: c.id });
+  state.altarOffer = null; scene = 'play';
+}
+
+// ---- Enemies ---------------------------------------------------------------------------------
+function damageEnemy(e, dmg, kx, ky, src) {
+  if (e.dead) return;
+  e.hp -= dmg; e.flash = 0.12; state.lastDealt = state.t;
+  if (!e.fixed) { e.vx += kx; e.vy += ky; e.stun = 0.25; }
+  num(e.x + e.w / 2, e.y - 2, dmg, src === 'melee' ? '#fffbe9' : '#ffd34a');
+  burst(e.x + e.w / 2, e.y + e.h / 2, 3, e.kind === 'ghoul' ? '#4c5640' : '#8d929c', 70, 0.3);
+  if (e.hp <= 0) killEnemy(e, src);
+}
+function killEnemy(e, src) {
+  e.dead = true; state.kills += 1; state.score = state.kills;
+  const ex = e.x + e.w / 2, ey = e.y + e.h / 2;
+  burst(ex, ey, 14, e.kind === 'ghoul' ? '#7d8a6a' : e.kind === 'knight' ? '#9aa3ad' : '#e8e2cf', 110, 0.7, 400, 2);
+  if (e.kind === 'totem') explode(ex, ey, 50, tune.totemBlastDmg, true, '#8a4fff');
+  if (src === 'melee' && hasC('skull')) { player.hp = Math.min(state.stats.maxHp, player.hp + tune.skullHeal); num(player.x + 5, player.y - 6, tune.skullHeal, '#6be05a'); burst(ex, ey, 8, '#ff4f7a', 80, 0.6, -50); }
+  if (hasC('marrow') && e.kind !== 'skull') {
+    explode(ex, ey, tune.marrowBlastR, tune.marrowBlastDmg, false, '#b0d040');
+    // bone blast triggers the other bone curses
+    if (hasC('spine')) for (let i = 0; i < 4; i++) state.projs.push({ kind: 'acid', owner: 'player', x: ex, y: ey, vx: (rng() * 2 - 1) * 140, vy: -150 - rng() * 80, r: 2.5, dmg: tune.spineDropDmg, grav: 600, life: 2, bounces: 0, hurts: false, age: 0 });
+    if (hasC('rib')) state.mists.push({ x: ex, y: ey, r: 22, life: 2.5, max: 2.5 });
+    if (hasC('skull')) { player.hp = Math.min(state.stats.maxHp, player.hp + 4); }
+    if (hasC('finger')) for (let i = 0; i < 3; i++) { const a = -Math.PI / 2 + (i - 1) * 0.6; state.projs.push({ kind: 'bolt', owner: 'player', x: ex, y: ey - 4, vx: Math.cos(a) * 260, vy: Math.sin(a) * 260, r: 2.5, dmg: tune.boltDmg * 0.5 * state.stats.dmg, grav: 0, life: 1.5, bounces: 1, hurts: false, age: 0, bounced: 0 }); }
+  }
+  if (e.parent) e.parent.children -= 1;
+}
+function explode(x, y, r, dmg, hurtsPlayer, color) {
+  sfx.blast(); state.shake = Math.max(state.shake, 5);
+  burst(x, y, 22, color, 160, 0.6, 0, 2);
+  state.swings.push({ blast: true, x, y, r, t: 0, color });
+  for (const e of state.enemies) if (!e.dead && Math.hypot(e.x + e.w / 2 - x, e.y + e.h / 2 - y) < r + e.w / 2) {
+    const dx = Math.sign(e.x + e.w / 2 - x) || 1; damageEnemy(e, dmg, dx * 160, -120, 'blast');
+  }
+  const p = player;
+  if (hurtsPlayer && Math.hypot(p.x + 5 - x, p.y + 7 - y) < r + 5) hurtPlayer(dmg, Math.sign(p.x + 5 - x) * 220, -200, 'Nekromanser patlaması');
+}
+function seesPlayer(e, range, dyMax) {
+  const p = player; if (p.dead || p.rise > 0) return false;
+  const dx = p.x + 5 - (e.x + e.w / 2), dy = p.y + 7 - (e.y + e.h / 2);
+  return Math.abs(dx) < range && Math.abs(dy) < dyMax;
+}
+function updateEnemies(dt) {
+  const p = player, px = p.x + 5, py = p.y + 7;
+  for (const e of state.enemies) {
+    if (e.dead) continue;
+    e.t += dt; e.cd -= dt; e.flash -= dt; e.trapCd -= dt; e.stun = (e.stun || 0) - dt;
+    const ex = e.x + e.w / 2, ey = e.y + e.h / 2, dx = px - ex;
+    if (e.kind === 'ghoul') {
+      if (e.stun > 0) { /* knocked */ }
+      else if (e.st === 'idle') {
+        if (!groundAhead(e, e.face) || touching(e, e.face) || Math.abs(e.x - e.home) > 48 && Math.sign(e.x - e.home) === e.face) e.face *= -1;
+        e.vx = approach(e.vx, e.face * tune.ghoulSpeed * 0.5, 600 * dt);
+        if (seesPlayer(e, tune.ghoulSight, 36)) { e.st = 'windup'; e.t = 0; e.face = Math.sign(dx) || 1; }
+      } else if (e.st === 'windup') {
+        e.vx = approach(e.vx, 0, 900 * dt);
+        if (e.t > 0.38) { e.st = 'lunge'; e.t = 0; e.vx = e.face * tune.ghoulLunge; e.vy = -140; }
+      } else if (e.st === 'lunge') {
+        if (e.t > 0.55 && e.onGround) { e.st = 'recover'; e.t = 0; }
+      } else if (e.st === 'recover') {
+        e.vx = approach(e.vx, 0, 900 * dt);
+        if (e.t > 0.6) { e.st = seesPlayer(e, tune.ghoulSight, 36) ? 'windup' : 'idle'; e.t = 0; e.face = Math.sign(dx) || e.face; }
+      }
+      if (e.onGround && e.st !== 'lunge') e.vx = approach(e.vx, e.st === 'idle' ? e.vx : 0, 400 * dt);
+      e.vy += tune.gravity * dt; moveBody(e, dt);
+      if (overlap(e, p)) hurtPlayer(tune.ghoulDmg, Math.sign(dx || e.face) * 230, -160, 'Veba Gulyabanisi');
+    } else if (e.kind === 'garg') {
+      e.face = Math.sign(dx) || 1;
+      e.vy += tune.gravity * dt; e.vx = 0; moveBody(e, dt);
+      if (e.cd <= 0 && seesPlayer(e, tune.gargRange, 200)) {
+        e.cd = tune.gargRate; e.st = 'cast'; e.t = 0;
+        const dy = py - ey, tf = clamp(Math.abs(dx) / 170, 0.6, 1.5), gg = 420;
+        state.projs.push({ kind: 'orb', owner: 'enemy', x: ex, y: e.y + 2, vx: dx / tf, vy: (dy - 0.5 * gg * tf * tf) / tf, r: 4, dmg: tune.gargDmg, grav: gg, life: 4, bounces: 0, hurts: true, age: 0, cause: 'Lanetli Gargoyle' });
+        tone(300, 0.15, 'triangle', 0.06, 500);
+      }
+    } else if (e.kind === 'knight') {
+      if (e.stun <= 0) {
+        const sees = seesPlayer(e, 210, 44);
+        if (e.st === 'swing') {
+          e.vx = approach(e.vx, 0, 900 * dt);
+          if (e.t > 0.5 && !e.struck) {
+            e.struck = true; state.swings.push({ enemy: true, x: ex + e.face * 4, y: ey, a: e.face > 0 ? 0 : Math.PI, t: 0 });
+            const hb = { x: e.face > 0 ? e.x + e.w : e.x - 22, y: e.y, w: 22, h: e.h };
+            if (overlap(hb, p)) hurtPlayer(tune.knightDmg, e.face * 260, -180, 'Dread Knight');
+          }
+          if (e.t > 0.9) { e.st = 'idle'; e.cd = 1.0; }
+        } else {
+          if (sees && e.t > 0.4) e.face = Math.sign(dx) || e.face;
+          const want = sees && Math.abs(dx) > 18 ? e.face * tune.knightSpeed : 0;
+          e.vx = approach(e.vx, groundAhead(e, e.face) ? want : 0, 500 * dt);
+          if (sees && Math.abs(dx) < 30 && Math.abs(py - ey) < 20 && e.cd <= 0) { e.st = 'swing'; e.t = 0; e.struck = false; }
+        }
+      }
+      e.vy += tune.gravity * dt; moveBody(e, dt);
+    } else if (e.kind === 'totem') {
+      e.vy += tune.gravity * dt; e.vx = 0; moveBody(e, dt);
+      if (e.cd <= 0 && seesPlayer(e, 280, 160) && e.children < tune.totemMax) {
+        e.cd = tune.totemRate; e.children += 1;
+        const s = spawnEnemy('skull', ex - 4, e.y - 4); s.parent = e; s.vy = -60;
+        burst(ex, e.y, 10, '#8a4fff', 70, 0.5, 0); tone(200, 0.3, 'sine', 0.08, 400);
+      }
+    } else if (e.kind === 'skull') {
+      const tx = px - ex, ty = py - 6 - ey, l = Math.hypot(tx, ty) || 1;
+      if (e.stun <= 0) { e.vx = approach(e.vx, tx / l * tune.skullSpeed, 200 * dt); e.vy = approach(e.vy, ty / l * tune.skullSpeed + Math.sin(e.t * 4 + e.bob) * 20, 200 * dt); }
+      else { e.vx *= 0.95; e.vy *= 0.95; }
+      e.face = Math.sign(e.vx) || 1;
+      e.x += e.vx * dt; e.y += e.vy * dt;
+      if (overlap(e, p)) { hurtPlayer(tune.skullDmg, Math.sign(tx) * 200, -150, 'Lanetli Kafatası'); e.vx = -tx / l * 150; e.vy = -ty / l * 150; e.stun = 0.5; }
+      if (e.parent && e.parent.dead && !e.orphan) { e.orphan = true; }
+    }
+  }
+  state.enemies = state.enemies.filter(e => !e.dead || false);
+}
+
+// ---- Projectiles, mist, traps -----------------------------------------------------------------
+function updateProjectiles(dt) {
+  const p = player;
+  for (const pr of state.projs) {
+    if (pr.dead) continue;
+    pr.life -= dt; pr.age += dt; if (pr.life <= 0) { pr.dead = true; continue; }
+    pr.vy += (pr.grav || 0) * dt;
+    const hitWall = axis => {
+      if (pr.bounces > 0) {
+        pr.bounces -= 1; pr.bounced = (pr.bounced || 0) + 1; pr.dmg *= tune.fingerBounceMult; pr.hurts = true;
+        if (axis === 'x') pr.vx = -pr.vx; else pr.vy = -pr.vy;
+        sfx.bounce(); burst(pr.x, pr.y, 5, '#ffb347', 70, 0.3, 0);
+        return false;
+      }
+      pr.dead = true; burst(pr.x, pr.y, 4, pr.kind === 'acid' ? '#6be05a' : pr.kind === 'orb' ? '#8a4fff' : '#c49bff', 50, 0.3, 100);
+      return true;
+    };
+    pr.x += pr.vx * dt; if (solidPx(pr.x, pr.y)) { pr.x -= pr.vx * dt; if (hitWall('x')) continue; }
+    pr.y += pr.vy * dt; if (solidPx(pr.x, pr.y)) { pr.y -= pr.vy * dt; if (hitWall('y')) continue; }
+    if (pr.owner === 'player' || pr.owner === 'trap') {
+      for (const e of state.enemies) {
+        if (e.dead || !circleBox(pr.x, pr.y, pr.r, e)) continue;
+        if (pr.kind === 'bolt' && e.kind === 'knight' && Math.sign(pr.vx) === -e.face && Math.abs(pr.vx) > 1) {
+          // the shield sends it back, now dangerous to you
+          pr.vx = -pr.vx; pr.x += pr.vx * dt * 2; pr.owner = 'enemy'; pr.hurts = true; pr.cause = 'Kalkandan seken mermi';
+          sfx.bounce(); burst(pr.x, pr.y, 6, '#ffd34a', 80, 0.3, 0); break;
+        }
+        if (pr.owner === 'trap' && e.trapCd > 0) continue;
+        if (pr.owner === 'trap') e.trapCd = 0.6;
+        damageEnemy(e, pr.dmg, Math.sign(pr.vx) * 90, -60, pr.kind);
+        pr.dead = true; break;
+      }
+    }
+    if (pr.dead) continue;
+    if ((pr.owner !== 'player' || pr.hurts) && pr.age > 0.05 && circleBox(pr.x, pr.y, pr.r, p) && !p.dead) {
+      if (p.inv <= 0) { hurtPlayer(Math.round(pr.dmg), Math.sign(pr.vx || 1) * 180, -140, pr.cause || (pr.bounced ? 'Kendi seken mermin' : 'Mermi')); pr.dead = true; }
+    }
+  }
+  state.projs = state.projs.filter(pr => !pr.dead);
+  for (const m of state.mists) {
+    m.life -= dt;
+    for (const e of state.enemies) if (!e.dead && circleBox(m.x, m.y, m.r, e)) {
+      e.hp -= tune.ribMistDps * dt; state.lastDealt = state.t; e.flash = 0.05;
+      if (e.hp <= 0) killEnemy(e, 'mist');
+    }
+  }
+  state.mists = state.mists.filter(m => m.life > 0);
+}
+function barrierOn(b) {
+  const per = tune.barrierOn + tune.barrierOff, ph = (state.t + b.phase * per) % per;
+  return ph < tune.barrierOn;
+}
+function updateTraps(dt) {
+  const p = player, S = state;
+  for (const b of S.barriers) {
+    if (!barrierOn(b)) continue;
+    const box = { x: b.x, y: b.y0, w: 8, h: b.y1 - b.y0 };
+    if (overlap(p, box) && !p.dead) {
+      const dir = (p.x + 5 < b.x + 4) ? -1 : 1;
+      p.x = dir < 0 ? b.x - p.w - 0.5 : b.x + 8.5;
+      if (p.inv > 0) p.vx = dir * 120; else hurtPlayer(tune.barrierDmg, dir * tune.trapKnock, -150, 'Rün bariyeri');
+    }
+  }
+  for (const pl of S.plates) {
+    pl.cd -= dt; pl.down -= dt;
+    const box = { x: pl.x, y: pl.y - 3, w: 16, h: 4 };
+    if (overlap(p, box)) {
+      pl.down = 0.2;
+      if (pl.cd <= 0) {
+        pl.cd = 2; tone(600, 0.05, 'square', 0.1);
+        if (pl.kind === 'arrow') {
+          S.projs.push({ kind: 'arrow', owner: 'trap', x: pl.lx - 2, y: pl.ly, vx: -tune.arrowSpeed, vy: 0, r: 2, dmg: tune.arrowDmg, grav: 0, life: 3, bounces: 0, hurts: true, age: 0, cause: 'Duvar oku' });
+        } else {
+          S.maces.push({ x: pl.mx, y: pl.my, vy: 0, r: 7, life: 2.5, landed: false });
+        }
+      }
+    }
+  }
+  for (const m of S.maces) {
+    m.life -= dt;
+    if (!m.landed) {
+      m.vy += 900 * dt; m.y += m.vy * dt;
+      if (solidPx(m.x, m.y + m.r)) { m.landed = true; m.y = Math.floor((m.y + m.r) / T) * T - m.r; sfx.blast(); S.shake = 4; burst(m.x, m.y + m.r, 10, '#8d929c', 90, 0.5); }
+      if (circleBox(m.x, m.y, m.r, p)) hurtPlayer(tune.maceDmg, Math.sign(p.x + 5 - m.x || 1) * tune.trapKnock, -120, 'Düşen gürz');
+      for (const e of S.enemies) if (!e.dead && e.trapCd <= 0 && circleBox(m.x, m.y, m.r, e)) { e.trapCd = 0.6; damageEnemy(e, tune.maceDmg, 0, -100, 'trap'); }
+    }
+  }
+  S.maces = S.maces.filter(m => m.life > 0);
+  for (const pe of S.pendulums) {
+    const per = tune.pendulumPeriod, a = pe.amp * Math.sin((S.t / per + pe.phase) * Math.PI * 2);
+    const bx = pe.px + Math.sin(a) * pe.len, by = pe.py + Math.cos(a) * pe.len;
+    pe.bx = bx; pe.by = by; pe.a = a;
+    const w = pe.amp * Math.cos((S.t / per + pe.phase) * Math.PI * 2); // swing direction
+    if (circleBox(bx, by, 9, p)) hurtPlayer(tune.pendulumDmg, (Math.sign(w) || 1) * tune.trapKnock * 1.2, -200, 'Sarkaç balta');
+    for (const e of S.enemies) if (!e.dead && e.trapCd <= 0 && circleBox(bx, by, 9, e)) { e.trapCd = 0.6; damageEnemy(e, tune.pendulumDmg, (Math.sign(w) || 1) * 250, -150, 'trap'); }
+  }
+  for (const s of S.saws) {
+    s.x = s.x0 + Math.sin((S.t / tune.sawPeriod + s.phase) * Math.PI * 2) * s.range;
+    if (circleBox(s.x, s.y, 8, p)) hurtPlayer(tune.sawDmg, Math.sign(p.x + 5 - s.x || 1) * tune.trapKnock, -220, 'Dikenli çark');
+    for (const e of S.enemies) if (!e.dead && e.trapCd <= 0 && circleBox(s.x, s.y, 8, e)) { e.trapCd = 0.6; damageEnemy(e, tune.sawDmg, Math.sign(e.x - s.x) * 200, -150, 'trap'); }
+  }
+}
+function updateEffects(dt) {
+  const S = state;
+  for (const q of S.parts) { q.life -= dt; q.vy += q.grav * dt; q.x += q.vx * dt; q.y += q.vy * dt; }
+  S.parts = S.parts.filter(q => q.life > 0);
+  if (S.parts.length > 600) S.parts.splice(0, S.parts.length - 600);
+  for (const n of S.nums) { n.life -= dt; n.y -= 22 * dt; }
+  S.nums = S.nums.filter(n => n.life > 0);
+  for (const s of S.swings) s.t += dt;
+  S.swings = S.swings.filter(s => s.t < (s.blast ? 0.35 : 0.16));
+  for (const m of S.msgs) m.life -= dt;
+  S.msgs = S.msgs.filter(m => m.life > 0);
+  S.shake = Math.max(0, S.shake - dt * 20);
+  // camera with look-ahead, still through ordinary jumps
+  const p = player, vw = W / ZOOM, vh = H / ZOOM;
+  const tx = clamp(p.x + 5 + p.face * 38 - vw / 2, 0, COLS * T - vw);
+  const ty = clamp(p.y - vh * tune.camLookUp, 0, ROWS * T - vh);
+  cam.x += (tx - cam.x) * Math.min(1, dt * 4);
+  if (Math.abs(ty - cam.y) > 18 || p.onGround) cam.y += (ty - cam.y) * Math.min(1, dt * 3);
+}
+function armed() { // a permanent-death condition is live right now
+  const S = state, p = player;
+  return S.gen >= tune.maxGen || (hasC('marrow') && S.curses.length >= tune.marrowLimit) ||
+    (hasC('spine') && p.inAcid) || (hasC('skull') && S.t - S.lastDealt > tune.skullIdle);
+}
+
+// ---- Drawing -------------------------------------------------------------------------------
+// The world outside the tower: seen through windows, breaches and the outer wall. Its layers sink
+// at different rates as the camera climbs, so the ground falls away and the clouds come level.
+const MAXCAM = ROWS * T - H / ZOOM;
+const altitude = () => clamp(1 - cam.y / MAXCAM, 0, 1);
+function mix(a, b, k) {
+  const pa = [1, 3, 5].map(i => parseInt(a.slice(i, i + 2), 16)), pb = [1, 3, 5].map(i => parseInt(b.slice(i, i + 2), 16));
+  return `rgb(${pa.map((v, i) => Math.round(v + (pb[i] - v) * k)).join(',')})`;
+}
+function drawSky() {
+  const a = altitude(), t = state.t, Z = ZOOM;
+  const g = ctx.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, mix('#3a2440', '#04050c', a)); g.addColorStop(1, mix('#c0604a', '#1a2246', a));
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = `rgba(255,250,230,${0.15 + 0.8 * a})`;
+  for (let i = 0; i < 80; i++) { const s = hash(i, 3) < 0.2 ? 3 : 2; ctx.fillRect(Math.round(hash(i, 1) * W), Math.round(hash(i, 2) * H * 0.85), s, s); }
+  const mx = W * 0.8 - cam.x * 0.03, my = 120 + (1 - a) * 60;
+  ctx.fillStyle = `rgba(240,236,216,${0.35 + 0.65 * a})`; ctx.beginPath(); ctx.arc(mx, my, 44, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = `rgba(180,176,160,${0.3 + 0.5 * a})`; ctx.fillRect(mx - 18, my - 10, 12, 12); ctx.fillRect(mx + 8, my + 10, 9, 9);
+  // far hills
+  const hy = (330 - 0.2045 * cam.y) * Z;
+  if (hy < H) {
+    ctx.fillStyle = mix('#3a2a40', '#141a30', a); ctx.beginPath(); ctx.moveTo(0, H);
+    for (let x = 0; x <= W; x += 16) { const wx = x + cam.x * Z * 0.15; ctx.lineTo(x, hy + Math.sin(wx * 0.006) * 34 + Math.sin(wx * 0.019) * 12); }
+    ctx.lineTo(W, H); ctx.closePath(); ctx.fill();
+  }
+  // forest and village at the tower's foot
+  const ty = (400 - 0.243 * cam.y) * Z;
+  if (ty < H + 120) {
+    const sh = cam.x * Z * 0.35, base = Math.floor(sh / 30);
+    ctx.fillStyle = '#120f18'; ctx.fillRect(0, ty, W, H);
+    for (let i = -2; i < W / 30 + 2; i++) {
+      const id = i + base, x = i * 30 - (sh % 30), h = 50 + hash(id, 9) * 60;
+      if (hash(id, 4) < 0.14) {
+        ctx.fillRect(x - 4, ty - 34, 34, 34); ctx.beginPath(); ctx.moveTo(x - 8, ty - 34); ctx.lineTo(x + 13, ty - 56); ctx.lineTo(x + 34, ty - 34); ctx.fill();
+        ctx.fillStyle = '#ffb347'; ctx.fillRect(x + 6, ty - 24, 5, 6); ctx.fillStyle = '#120f18';
+      } else { ctx.beginPath(); ctx.moveTo(x - 14, ty); ctx.lineTo(x, ty - h); ctx.lineTo(x + 14, ty); ctx.fill(); }
+    }
+  }
+  // clouds drift past the upper floors
+  const cy = (160 - 0.108 * cam.y) * Z;
+  for (let i = 0; i < 8; i++) {
+    const x = ((i * 260 + t * 14 - cam.x * Z * 0.2) % (W + 500) + (W + 500)) % (W + 500) - 250, y = cy + (hash(i, 5) - 0.5) * 90;
+    ctx.fillStyle = `rgba(${a > 0.5 ? '150,160,200' : '210,170,190'},${0.22 + 0.1 * a})`;
+    ctx.beginPath(); ctx.ellipse(x, y, 110 + hash(i, 6) * 90, 18 + hash(i, 7) * 10, 0, 0, Math.PI * 2); ctx.fill();
+  }
+}
+function spr(s, x, y, flip) { ctx.drawImage(flip ? s.l : s.r, Math.round(x), Math.round(y)); }
+function drawWorld() {
+  const S = state, p = player;
+  const sx = S.shake ? Math.sin(S.t * 91) * S.shake * 0.5 : 0, sy = S.shake ? Math.cos(S.t * 77) * S.shake * 0.5 : 0;
+  drawSky();
+  ctx.save();
+  ctx.scale(ZOOM, ZOOM);
+  ctx.translate(-Math.round((cam.x + sx) * ZOOM) / ZOOM, -Math.round((cam.y + sy) * ZOOM) / ZOOM);
+  const vx0 = Math.floor(cam.x), vw = Math.ceil(W / ZOOM) + 2, vy0 = Math.floor(cam.y), vh = Math.ceil(H / ZOOM) + 2;
+  ctx.drawImage(tileCanvas, vx0, vy0, vw, vh, vx0, vy0, vw, vh);
+  // torches (bracket + flame)
+  for (const [tx, ty] of LEVEL.torches) {
+    const x = tx * T + 6, y = ty * T + 4, f = Math.sin(S.t * 13 + tx) * 0.5 + 0.5, cold = ty < 50;
+    ctx.fillStyle = '#3a2818'; ctx.fillRect(x + 1, y + 5, 2, 6); ctx.fillStyle = '#5a4632'; ctx.fillRect(x, y + 4, 4, 2);
+    ctx.fillStyle = cold ? '#4a9aff' : '#ff8a2a'; ctx.fillRect(x, y + 1 - f, 4, 3 + f); ctx.fillStyle = cold ? '#c8f0ff' : '#ffd34a'; ctx.fillRect(x + 1, y + 2 - f, 2, 2);
+  }
+  // acid, live
+  for (let ty = Math.max(0, Math.floor(vy0 / T)); ty < Math.min(ROWS, Math.ceil((vy0 + vh) / T)); ty++)
+    for (let tx = Math.max(0, Math.floor(vx0 / T)); tx < Math.min(COLS, Math.ceil((vx0 + vw) / T)); tx++) {
+      if (MAP[ty][tx] !== 'a') continue;
+      const px = tx * T, py = ty * T;
+      ctx.fillStyle = '#1f6a24'; ctx.fillRect(px, py + 3, 16, 13);
+      ctx.fillStyle = '#3cbf3a'; for (let i = 0; i < 16; i += 2) { const h = 2 + Math.round(Math.sin(S.t * 3 + (px + i) * 0.3)); ctx.fillRect(px + i, py + 4 - h, 2, h + 1); }
+      ctx.fillStyle = '#9cff8a'; const bb = (S.t * 0.7 + hash(tx, 7)) % 1; ctx.fillRect(px + Math.floor(hash(tx, 3) * 13), py + 14 - bb * 10, 2, 2);
+    }
+  // gate
+  const G = S.gate;
+  ctx.fillStyle = '#2a1d12'; ctx.fillRect(G.x - 3, G.y - 6, G.w + 6, G.h + 6);
+  ctx.fillStyle = '#5a3c22'; ctx.fillRect(G.x, G.y, G.w, G.h);
+  ctx.fillStyle = '#3a2614'; for (let i = 4; i < G.w; i += 6) ctx.fillRect(G.x + i, G.y, 1, G.h);
+  ctx.fillStyle = '#9aa3ad'; ctx.fillRect(G.x, G.y + 10, G.w, 2); ctx.fillRect(G.x, G.y + 34, G.w, 2);
+  ctx.fillStyle = '#ffd34a'; ctx.fillRect(G.x + 15, G.y + 22, 2, 4);
+  ctx.fillStyle = 'rgba(255,211,74,' + (0.25 + 0.15 * Math.sin(S.t * 3)) + ')'; ctx.fillRect(G.x + 2, G.y - 4, G.w - 4, 2);
+  // grave at the first checkpoint
+  spr(SPR.grave, 3 * T + 4, 92 * T - 13);
+  for (const s of S.stones) spr(SPR.stone, s.x, s.y);
+  for (const b of S.bones) spr(SPR.bones, b.x - 6, b.y - 5);
+  // altars
+  for (const a of S.altars) {
+    ctx.globalAlpha = a.used ? 0.55 : 1; spr(SPR.altar, a.x, a.y); ctx.globalAlpha = 1;
+    if (!a.used) { ctx.fillStyle = `rgba(196,155,255,${0.5 + 0.5 * Math.sin(S.t * 4)})`; ctx.fillRect(a.x + 7, a.y - 4 - Math.sin(S.t * 2) * 2, 2, 2); }
+  }
+  // relic
+  if (!S.relic.got) { const R = S.relic; spr(SPR.relic, R.x - 4, R.y - 4 + Math.sin(S.t * 3) * 1.5); }
+  // plates and launcher
+  for (const pl of S.plates) {
+    ctx.fillStyle = pl.down > 0 ? '#5a4632' : '#8a6a44'; ctx.fillRect(pl.x + 2, pl.y - (pl.down > 0 ? 1 : 2), 12, pl.down > 0 ? 1 : 2);
+    if (pl.kind === 'arrow') spr(SPR.launcher, pl.lx, pl.ly - 7);
+    else { ctx.fillStyle = '#4a5260'; ctx.fillRect(pl.mx - 5, pl.my - 6, 10, 4); }
+  }
+  // barriers
+  for (const b of S.barriers) {
+    const on = barrierOn(b);
+    ctx.fillStyle = '#2b2b33'; ctx.fillRect(b.x - 1, b.y1 - 3, 10, 3);
+    if (on) {
+      ctx.fillStyle = 'rgba(138,79,255,0.35)'; ctx.fillRect(b.x - 2, b.y0, 12, b.y1 - b.y0);
+      ctx.fillStyle = '#8a4fff'; ctx.fillRect(b.x + 2, b.y0, 4, b.y1 - b.y0);
+      ctx.fillStyle = '#c49bff';
+      for (let y = b.y0; y < b.y1; y += 10) { const o = Math.floor((S.t * 30 + y) % 10); ctx.fillRect(b.x + 3, y + o, 2, 3); ctx.fillRect(b.x + 1, y + ((o + 5) % 10), 1, 1); }
+    } else {
+      ctx.fillStyle = 'rgba(138,79,255,0.2)'; for (let y = b.y0; y < b.y1; y += 6) ctx.fillRect(b.x + 3, y, 2, 2);
+    }
+  }
+  // pendulum
+  for (const pe of S.pendulums) {
+    if (pe.bx === undefined) continue;
+    ctx.strokeStyle = '#6b6f7a'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(pe.px, pe.py); ctx.lineTo(pe.bx, pe.by); ctx.stroke();
+    ctx.fillStyle = '#4a5260'; ctx.fillRect(pe.px - 3, pe.py - 3, 6, 6);
+    ctx.save(); ctx.translate(pe.bx, pe.by); ctx.rotate(-pe.a);
+    ctx.fillStyle = '#9aa3ad'; ctx.beginPath(); ctx.moveTo(-11, -4); ctx.quadraticCurveTo(0, 12, 11, -4); ctx.lineTo(0, -1); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#e8e2cf'; ctx.beginPath(); ctx.moveTo(-11, -4); ctx.quadraticCurveTo(0, 12, 11, -4); ctx.quadraticCurveTo(0, 9, -11, -4); ctx.fill();
+    ctx.fillStyle = '#5a4632'; ctx.fillRect(-1, -8, 2, 8);
+    ctx.restore();
+  }
+  // saws
+  for (const s of S.saws) {
+    if (s.x === undefined) continue;
+    ctx.fillStyle = '#2b2b33'; ctx.fillRect(s.x0 - s.range - 8, s.y + 6, s.range * 2 + 16, 2);
+    ctx.save(); ctx.translate(s.x, s.y); ctx.rotate(S.t * 9);
+    ctx.fillStyle = '#9aa3ad'; ctx.beginPath();
+    for (let i = 0; i < 16; i++) { const a = i / 16 * Math.PI * 2, r = i % 2 ? 6 : 9; ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r); }
+    ctx.closePath(); ctx.fill(); ctx.fillStyle = '#4a5260'; ctx.fillRect(-2, -2, 4, 4); ctx.fillStyle = '#b0283a'; ctx.fillRect(-7, -1, 2, 2);
+    ctx.restore();
+  }
+  // maces
+  for (const m of S.maces) {
+    ctx.globalAlpha = Math.min(1, m.life * 2);
+    ctx.fillStyle = '#5a4632'; ctx.fillRect(m.x - 1, m.y - 16, 2, 10);
+    ctx.fillStyle = '#4a5260'; ctx.beginPath(); ctx.arc(m.x, m.y, 6, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#9aa3ad'; for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2; ctx.fillRect(m.x + Math.cos(a) * 7 - 1, m.y + Math.sin(a) * 7 - 1, 2, 2); }
+    ctx.globalAlpha = 1;
+  }
+  // mists
+  for (const m of S.mists) {
+    const k = m.life / m.max;
+    ctx.fillStyle = `rgba(107,224,90,${0.25 * k})`; ctx.beginPath(); ctx.arc(m.x, m.y, m.r * (1.2 - 0.4 * k), 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = `rgba(160,255,140,${0.25 * k})`; ctx.fillRect(m.x - 2, m.y - 2 - (1 - k) * 6, 3, 3);
+  }
+  // enemies
+  for (const e of S.enemies) {
+    if (e.dead) continue;
+    const flip = e.face < 0;
+    let s = SPR[e.kind], ox = 0, oy = 0;
+    if (e.kind === 'ghoul') { ox = -1; oy = -1; if (e.st === 'windup') ox += Math.round(Math.sin(e.t * 60)); }
+    if (e.kind === 'garg') { ox = -1; oy = -1; if (e.st === 'cast' && e.t < 0.25) oy -= 1; }
+    if (e.kind === 'knight') { ox = -1; }
+    if (e.kind === 'skull') { // purple flame trail
+      ctx.fillStyle = 'rgba(138,79,255,0.6)'; ctx.fillRect(e.x + (e.face > 0 ? -3 : 8), e.y + 1, 3, 3);
+      ctx.fillStyle = 'rgba(196,155,255,0.4)'; ctx.fillRect(e.x + (e.face > 0 ? -6 : 11), e.y + 2, 3, 2);
+    }
+    if (e.flash > 0) { ctx.globalAlpha = 0.5; }
+    spr(s, e.x + ox, e.y + oy, flip);
+    ctx.globalAlpha = 1;
+    if (e.flash > 0) { ctx.fillStyle = 'rgba(255,255,255,0.5)'; ctx.fillRect(e.x, e.y, e.w, e.h); }
+    if (e.kind === 'knight') { // sword
+      const up = e.st === 'swing' && e.t < 0.5; ctx.fillStyle = '#c8ced6';
+      if (up) ctx.fillRect(e.x + (e.face > 0 ? 1 : 9), e.y - 8, 2, 12); else ctx.fillRect(e.x + (e.face > 0 ? -1 : 11), e.y + 9, 2, 9);
+    }
+    if (e.kind === 'totem') { const f = Math.sin(S.t * 10) > 0 ? 1 : 0; ctx.fillStyle = '#c49bff'; ctx.fillRect(e.x + 5, e.y - 2 - f, 2, 2); }
+    if (e.hp < e.max && e.kind !== 'skull') {
+      ctx.fillStyle = '#16131c'; ctx.fillRect(e.x - 1, e.y - 5, e.w + 2, 3);
+      ctx.fillStyle = '#b0283a'; ctx.fillRect(e.x, e.y - 4, e.w * Math.max(0, e.hp / e.max), 1);
+    }
+  }
+  // player
+  if (!p.dead) {
+    if (armed()) {
+      const a = 0.25 + 0.2 * Math.sin(S.t * 8);
+      ctx.fillStyle = `rgba(255,60,60,${a})`; ctx.beginPath(); ctx.ellipse(p.x + 5, p.y + 7, 11, 13, 0, 0, Math.PI * 2); ctx.fill();
+    }
+    const blink = p.inv > 0 && Math.floor(S.t * 20) % 2 === 0;
+    if (!blink) {
+      const s = !p.onGround ? SPR.skelAir : (Math.abs(p.vx) > 10 && Math.floor(p.anim / 14) % 2 ? SPR.skelRun : SPR.skel);
+      const riseOff = p.rise > 0 ? Math.round(p.rise / 0.6 * 16) : 0;
+      if (riseOff) { ctx.save(); ctx.beginPath(); ctx.rect(p.x - 4, p.y - 4, 20, 18); ctx.clip(); }
+      spr(s, p.x - 1, p.y - 2 + riseOff, p.face < 0);
+      // runes: each curse glows on its bone
+      for (const c of S.curses) for (const [cx, cy] of (RUNES[c.id] || [])) {
+        const col = p.face < 0 ? 11 - cx : cx;
+        ctx.fillStyle = c.kind === 'debuff' ? '#ff8a6a' : (Math.sin(S.t * 5 + cx) > -0.3 ? '#a070ff' : '#c49bff');
+        ctx.fillRect(Math.round(p.x - 1) + col, Math.round(p.y - 2) + cy + riseOff, 1, 1);
+      }
+      if (riseOff) ctx.restore();
+    }
+    if (p.gliding) { ctx.fillStyle = 'rgba(106,213,255,0.5)'; ctx.fillRect(p.x - 4, p.y + 4, 4, 1); ctx.fillRect(p.x + 10, p.y + 4, 4, 1); }
+  }
+  // swings: the reverse-C arc, enemy slashes, blasts
+  for (const s of S.swings) {
+    if (s.blast) {
+      const k = s.t / 0.35; ctx.strokeStyle = s.color; ctx.globalAlpha = 1 - k; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(s.x, s.y, s.r * (0.3 + 0.7 * k), 0, Math.PI * 2); ctx.stroke(); ctx.globalAlpha = 1; continue;
+    }
+    const k = s.t / 0.16, arc = tune.meleeArc * Math.PI / 180, R = s.enemy ? 18 : tune.meleeRange;
+    ctx.globalAlpha = 1 - k * 0.7;
+    ctx.strokeStyle = s.enemy ? '#ff5a4a' : '#fffbe9'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(s.x, s.y, R * 0.8, s.a - arc, s.a - arc + arc * 2 * Math.min(1, k * 2)); ctx.stroke();
+    if (!s.enemy) { ctx.strokeStyle = '#a070ff'; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(s.x, s.y, R * 0.8 - 3, s.a - arc, s.a - arc + arc * 2 * Math.min(1, k * 2)); ctx.stroke(); }
+    ctx.globalAlpha = 1;
+  }
+  // projectiles
+  for (const pr of S.projs) {
+    if (pr.kind === 'bolt') {
+      const c = pr.owner === 'enemy' ? '#ff5a4a' : pr.bounced ? '#ffb347' : '#c49bff';
+      ctx.fillStyle = c; ctx.fillRect(pr.x - 2, pr.y - 2, 4, 4); ctx.fillStyle = '#fffbe9'; ctx.fillRect(pr.x - 1, pr.y - 1, 2, 2);
+      ctx.globalAlpha = 0.4; ctx.fillStyle = c; ctx.fillRect(pr.x - pr.vx * 0.02 - 1, pr.y - pr.vy * 0.02 - 1, 2, 2); ctx.globalAlpha = 1;
+    } else if (pr.kind === 'orb') {
+      ctx.fillStyle = '#5a2a9a'; ctx.beginPath(); ctx.arc(pr.x, pr.y, 4, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#c49bff'; ctx.fillRect(pr.x - 1, pr.y - 2, 2, 2);
+    } else if (pr.kind === 'acid') {
+      ctx.fillStyle = '#6be05a'; ctx.fillRect(pr.x - 1.5, pr.y - 1.5, 3, 3); ctx.fillStyle = '#2e7a2a'; ctx.fillRect(pr.x - 1, pr.y + 1, 2, 1);
+    } else if (pr.kind === 'arrow') {
+      ctx.fillStyle = '#8a6a44'; ctx.fillRect(pr.x - 5, pr.y, 10, 1); ctx.fillStyle = '#9aa3ad'; ctx.fillRect(pr.x - 7, pr.y - 1, 2, 3);
+      ctx.fillStyle = '#e8e2cf'; ctx.fillRect(pr.x + 4, pr.y - 1, 2, 1); ctx.fillRect(pr.x + 4, pr.y + 1, 2, 1);
+    }
+  }
+  // particles
+  for (const q of S.parts) { ctx.globalAlpha = Math.min(1, q.life / q.max * 1.5); ctx.fillStyle = q.color; ctx.fillRect(q.x, q.y, q.size, q.size); }
+  ctx.globalAlpha = 1;
+  // light: torches, altars, the player's faint bone glow
+  ctx.globalCompositeOperation = 'lighter';
+  const glow = (x, y, r, c) => { const gr = ctx.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, c); gr.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = gr; ctx.fillRect(x - r, y - r, r * 2, r * 2); };
+  for (const [tx, ty] of LEVEL.torches) glow(tx * T + 8, ty * T + 6, 58 + Math.sin(S.t * 9 + tx) * 3, ty < 50 ? 'rgba(70,140,255,0.2)' : 'rgba(255,140,50,0.22)');
+  for (const s of S.stones) glow(s.x + 5, s.y + 5, 26, 'rgba(138,79,255,0.18)');
+  for (const a of S.altars) if (!a.used) glow(a.x + 8, a.y + 4, 40, 'rgba(138,79,255,0.25)');
+  if (!S.relic.got) glow(S.relic.x, S.relic.y, 26, 'rgba(106,213,255,0.25)');
+  for (const b of S.barriers) if (barrierOn(b)) glow(b.x + 4, (b.y0 + b.y1) / 2, 50, 'rgba(138,79,255,0.18)');
+  glow(p.x + 5, p.y + 7, 46, 'rgba(232,226,207,0.10)');
+  ctx.globalCompositeOperation = 'source-over';
+  ctx.restore();
+  // warm below, cold above; wind on the outer wall and the high floors
+  const alt = altitude();
+  ctx.fillStyle = alt > 0.5 ? `rgba(60,90,200,${(alt - 0.5) * 0.16})` : `rgba(255,120,40,${(0.5 - alt) * 0.08})`; ctx.fillRect(0, 0, W, H);
+  const wind = Math.max(p.x > (OUTSIDE_X - 1) * T ? 0.9 : 0, (alt - 0.55) * 1.5);
+  if (wind > 0) {
+    ctx.fillStyle = `rgba(220,230,255,${0.22 * Math.min(1, wind)})`;
+    for (let i = 0; i < 28; i++) {
+      const x = W + 150 - (((i * 173 + S.t * (520 + (i % 3) * 170)) % (W + 300)));
+      ctx.fillRect(x, hash(i, 11) * H + Math.sin(S.t * 2 + i) * 10, 26 + (i % 4) * 14, 2);
+    }
+  }
+  // vignette: always a little; strong with Körleşmiş Göz Çukuru
+  const myo = hasC('myopia');
+  const px = (p.x + 5 - cam.x) * ZOOM, py = (p.y + 7 - cam.y) * ZOOM;
+  const vg = ctx.createRadialGradient(px, py, myo ? 110 : 380, px, py, myo ? 330 : 900);
+  vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, myo ? 'rgba(0,0,0,0.97)' : 'rgba(0,0,0,0.55)');
+  ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
+}
+function drawIcon(id, x, y, size, bg) {
+  if (bg) { ctx.fillStyle = bg; ctx.fillRect(x, y, size, size); ctx.fillStyle = 'rgba(0,0,0,0.45)'; ctx.fillRect(x + 2, y + 2, size - 4, size - 4); }
+  const ic = ICON[id]; if (!ic) return;
+  const k = Math.floor((size - 8) / 8); const off = (size - k * 8) / 2;
+  ctx.drawImage(ic.r, Math.round(x + off), Math.round(y + off), k * 8, k * 8);
+}
+function drawHUD() {
+  const S = state, p = player, st = S.stats;
+  // HP bar, cracked while a death condition is live
+  const hx = 24, hy = 22, hw = 320, hh = 22, frac = Math.max(0, p.hp / st.maxHp), arm = armed();
+  ctx.fillStyle = '#0d0b10'; ctx.fillRect(hx - 3, hy - 3, hw + 6, hh + 6);
+  ctx.fillStyle = '#2a1418'; ctx.fillRect(hx, hy, hw, hh);
+  ctx.fillStyle = arm ? '#ff3b3b' : '#b0283a'; ctx.fillRect(hx, hy, hw * frac, hh);
+  ctx.fillStyle = 'rgba(255,255,255,0.15)'; ctx.fillRect(hx, hy, hw * frac, 4);
+  if (arm) {
+    ctx.strokeStyle = '#0d0b10'; ctx.lineWidth = 2; ctx.beginPath();
+    for (const cx0 of [60, 150, 250]) { ctx.moveTo(hx + cx0, hy); ctx.lineTo(hx + cx0 + 8, hy + 8); ctx.lineTo(hx + cx0 - 4, hy + 14); ctx.lineTo(hx + cx0 + 4, hy + hh); }
+    ctx.stroke();
+    ctx.strokeStyle = `rgba(255,60,60,${0.5 + 0.4 * Math.sin(S.t * 8)})`; ctx.lineWidth = 2; ctx.strokeRect(hx - 4, hy - 4, hw + 8, hh + 8);
+  }
+  textOut(`Can ${Math.ceil(p.hp)} / ${st.maxHp}`, hx + 10, hy + hh / 2 + 1, 17, '#fff', 'left');
+  ctx.fillStyle = '#0d0b10'; ctx.fillRect(hx - 3, hy + hh + 6, 246, 12);
+  ctx.fillStyle = '#6a5cff'; ctx.fillRect(hx, hy + hh + 8, 240 * (p.mana / tune.manaMax), 8);
+  ctx.fillStyle = '#ffffff55'; ctx.fillRect(hx + 240 * tune.heavyManaGate, hy + hh + 7, 1, 10);
+  text('Mana', hx + 252, hy + hh + 12, 16, '#b7b0ff', 'left');
+  // lineage: one skull per skeleton
+  for (let i = 0; i < tune.maxGen; i++) {
+    const x = hx + i * 34, y = hy + hh + 26;
+    ctx.globalAlpha = i + 1 < S.gen ? 0.25 : 1;
+    drawIcon('skull', x, y, 28, i + 1 === S.gen ? '#5a3c22' : '#22202a');
+    ctx.globalAlpha = 1;
+    if (i + 1 < S.gen) { ctx.strokeStyle = '#b0283a'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x + 4, y + 4); ctx.lineTo(x + 24, y + 24); ctx.stroke(); }
+  }
+  textOut(`Soy: ${S.gen}. iskelet / ${tune.maxGen}`, hx + tune.maxGen * 34 + 10, hy + hh + 40, 18, '#e8e2cf', 'left');
+  // curse icons, top right
+  const n = S.curses.length;
+  for (let i = 0; i < n; i++) {
+    const c = S.curses[i], x = W - 24 - 46 * (n - i), y = 18;
+    drawIcon(c.id, x, y, 42, c.color);
+  }
+  textOut(n ? 'Tab: lanetler' : 'Lanet yok · Tab: miras', W - 24, 78, 16, '#c9c2b0', 'right');
+  textOut(S.inh.name, 24, H - 26, 17, '#ffd34a', 'left');
+  // mirror warning
+  if (hasC('mirror')) {
+    const ph = S.t % tune.mirrorEvery, start = tune.mirrorEvery - tune.mirrorFor;
+    if (ph >= start) textOut('TERS REFLEKS: saldırı yönün ters!', W / 2, 140, 26, '#ff8a4a');
+    else if (ph >= start - 1.2) textOut('Refleks dönüyor...', W / 2, 140, 22, '#d07040');
+  }
+  if (hasC('skull') && S.t - S.lastDealt > tune.skullIdle - 3 && !p.dead) {
+    const left = Math.max(0, tune.skullIdle - (S.t - S.lastDealt));
+    textOut(left > 0 ? `Ruh Emici açlığı: ${left.toFixed(1)} sn` : 'Ruh Emici canını eritiyor: hasar ver!', W / 2, 176, 20, '#ff4f7a');
+  }
+  // the tower gauge: floors, where you are, how high the lineage got, where ancestors fell
+  const fl = floorOf(p.y + p.h);
+  textOut(fl === 7 ? 'Taç Odası' : `Kat ${fl} / 6 · ${FLOOR_NAMES[fl - 1]}`, W - 24, 106, 18, '#ffd34a', 'right');
+  const gx = W - 40, gTop = 140, gBot = 600, gy = y => gBot - (FLOORS[0] * T - y) / ((FLOORS[0] - FLOORS[6]) * T) * (gBot - gTop);
+  ctx.fillStyle = 'rgba(13,11,16,0.75)'; ctx.fillRect(gx - 8, gTop - 12, 16, gBot - gTop + 24);
+  ctx.fillStyle = '#3a3346'; ctx.fillRect(gx - 2, gTop, 4, gBot - gTop);
+  FLOORS.forEach((r, i) => { ctx.fillStyle = i + 1 <= S.bestFloor ? '#8d929c' : '#3a3346'; ctx.fillRect(gx - 7, gy(r * T) - 1, 14, 2); });
+  ctx.fillStyle = '#ffd34a'; ctx.fillRect(gx - 9, gy(S.bestY) - 1, 18, 2);
+  for (const b of S.bones) { ctx.fillStyle = '#ff5a4a'; ctx.fillRect(gx + 5, gy(b.y) - 2, 5, 4); }
+  ctx.fillStyle = '#fffbe9'; ctx.beginPath(); ctx.arc(gx, gy(p.y + p.h), 5, 0, Math.PI * 2); ctx.fill();
+  for (const b of S.bones) {
+    if (Math.hypot(b.x - p.x - 5, b.y - p.y - 14) < 70) textOut(`${b.gen}. iskelet burada düştü`, (b.x - cam.x) * ZOOM, (b.y - 14 - cam.y) * ZOOM, 16, '#c9c2b0');
+  }
+  // world hints, drawn sharp in screen space
+  for (const h of LEVEL.hints) {
+    const sx = (h.x * T - cam.x) * ZOOM, sy = (h.y * T - cam.y) * ZOOM;
+    ctx.font = `18px ${FONT}`; const hw2 = ctx.measureText(h.s).width / 2 + 6;
+    if (sx - hw2 > 0 && sx + hw2 < W && sy > 110 && sy < H - 40) textOut(h.s, sx, sy, 18, '#d8d0bc');
+  }
+  // floating numbers
+  for (const nn of S.nums) { ctx.globalAlpha = Math.min(1, nn.life * 2); textOut(nn.s, (nn.x - cam.x) * ZOOM, (nn.y - cam.y) * ZOOM, nn.s.length > 4 ? 16 : 20, nn.color); }
+  ctx.globalAlpha = 1;
+  // messages
+  S.msgs.forEach((m, i) => { ctx.globalAlpha = Math.min(1, m.life * 1.5); textOut(m.s, W / 2, 228 + i * 32, 22, m.color); });
+  ctx.globalAlpha = 1;
+  // crosshair
+  if (mouse.active && scene === 'play') {
+    ctx.strokeStyle = mirrorOn() ? '#ff8a4a' : '#e8e2cf'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(mouse.x, mouse.y, 8, 0, Math.PI * 2); ctx.stroke();
+    ctx.fillStyle = ctx.strokeStyle; ctx.fillRect(mouse.x - 1, mouse.y - 1, 2, 2);
+  }
+  if (down.has('Tab')) drawInventory();
+}
+function entryLines(c) {
+  if (c.kind === 'debuff') return [['Vasiyet debuff\'ı', '#c9c2b0'], [c.cost, '#ff8a7a']];
+  return [['Bedel: ' + c.cost, '#ff8a7a'], ['Mekanik: ' + c.effect, '#e8e2cf'], ['Şart: ' + c.cond, '#ffb347']];
+}
+function drawInventory() {
+  const S = state, st = S.stats;
+  ctx.fillStyle = 'rgba(8,6,12,0.86)'; ctx.fillRect(200, 110, 880, 500);
+  ctx.strokeStyle = '#5a3c22'; ctx.lineWidth = 3; ctx.strokeRect(200, 110, 880, 500);
+  text('Kemiklerine işlenenler', W / 2, 145, 30, '#e8e2cf', 'center', SERIF);
+  drawIcon('inherit', 240, 180, 56, '#5a3c22');
+  text(S.inh.name, 312, 196, 22, '#ffd34a', 'left');
+  text(`${S.inh.buff}   ·   ${S.inh.debuff}`, 312, 224, 18, '#c9c2b0', 'left');
+  const m = st.m, pct = v => `%${Math.round(v * 100)}`;
+  text(`Can ${pct(m.hp)}   Hasar ${pct(m.dmg)}   Hız ${pct(m.spd)}   Zıplama ${pct(st.jumpEff)}   (${S.gen}. iskelet)`, W / 2, 270, 18, '#9a94a8');
+  let hover = null;
+  S.curses.forEach((c, i) => {
+    const x = 240 + (i % 8) * 100, y = 310 + Math.floor(i / 8) * 110;
+    drawIcon(c.id, x, y, 72, c.color);
+    text(c.short, x + 36, y + 88, 16, '#e8e2cf');
+    if (mouse.x >= x && mouse.x <= x + 72 && mouse.y >= y && mouse.y <= y + 72) hover = c;
+  });
+  if (!S.curses.length) text('Henüz lanet yok. Kemik Sunaklarına dokun.', W / 2, 360, 20, '#9a94a8');
+  text('İkonların üzerine gel: ayrıntı', W / 2, 580, 16, '#8a849a');
+  if (hover) {
+    const tw = 420, lines = entryLines(hover);
+    let tx = clamp(mouse.x + 18, 10, W - tw - 10), ty = clamp(mouse.y + 18, 10, H - 220);
+    ctx.fillStyle = 'rgba(20,16,26,0.97)'; ctx.fillRect(tx, ty, tw, 200);
+    ctx.strokeStyle = hover.color; ctx.lineWidth = 2; ctx.strokeRect(tx, ty, tw, 200);
+    text(hover.name, tx + 16, ty + 24, 21, hover.color, 'left', SERIF);
+    let yy = ty + 56; for (const [s, c] of lines) yy += wrap(s, tx + 16, yy, tw - 32, 17, 22, c, 'left') + 4;
+  }
+}
+function drawCard(c, x, y, w, h, sel, label) {
+  ctx.fillStyle = sel ? '#221a30' : '#16121c'; ctx.fillRect(x, y, w, h);
+  ctx.strokeStyle = sel ? c.color : '#3a3346'; ctx.lineWidth = sel ? 4 : 2; ctx.strokeRect(x, y, w, h);
+  drawIcon(c.id, x + w / 2 - 40, y + 22, 80, c.color);
+  text(c.name, x + w / 2, y + 130, 22, c.color, 'center', SERIF);
+  let yy = y + 166; for (const [s, col] of entryLines(c)) yy += wrap(s, x + w / 2, yy, w - 40, 17, 22, col) + 6;
+  if (label) text(label, x + w / 2, y + h - 22, 18, '#c9c2b0');
+}
+
+// ---- Scenes ----------------------------------------------------------------------------------
+const anyAccept = () => pressed('Enter') || pressed('Space') || pressed('Mouse0');
+const scenes = {
+  figures: {
+    update(dt) { state.t += dt; },
+    draw() {
+      clear('#14131a');
+      text('İstenmeyen Miras: figürler', W / 2, 60, 32, '#e8e2cf', 'center', SERIF);
+      const figs = [['skel', 'İskelet (oyuncu)'], ['ghoul', 'Veba Gulyabanisi'], ['garg', 'Lanetli Gargoyle'],
+        ['knight', 'Dread Knight'], ['totem', 'Nekromanser Totemi'], ['skull', 'Uçan Lanetli Kafatası']];
+      figs.forEach(([k, name], i) => {
+        const s = SPR[k], sc = 6, cx = 130 + i * 205, base = 420;
+        ctx.drawImage(s.r, Math.round(cx - s.w * sc / 2), base - s.h * sc, s.w * sc, s.h * sc);
+        text(name, cx, base + 40, 18, '#e8e2cf');
+      });
+      text('Sunak, mezar, kalıntı ve tuzaklar oyun içinde çizilir', W / 2, 560, 18, '#8a849a');
+    },
+  },
+  title: {
+    update() { if (pressed('Enter') || pressed('Space') || pressed('Mouse0')) { reset(); scene = 'inherit'; } },
+    draw() {
+      clear('#0b0a0f');
+      const t = clock.now();
+      // a row of graves under a cold moon
+      ctx.fillStyle = '#1b1a22'; ctx.fillRect(0, 520, W, 200);
+      const gr = ctx.createRadialGradient(W / 2, 250, 20, W / 2, 250, 420); gr.addColorStop(0, 'rgba(138,79,255,0.25)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = gr; ctx.fillRect(0, 0, W, H);
+      for (let i = 0; i < 9; i++) ctx.drawImage(SPR.grave.r, 80 + i * 140, 520 - 13 * 5, 12 * 5, 13 * 5);
+      ctx.drawImage(SPR.skel.r, W / 2 - 30, 520 - 80 + Math.round(Math.sin(t * 2) * 3), 60, 80);
+      textOut(TITLE, W / 2, 150, 80, '#e8e2cf', 'center', SERIF);
+      text('Unwanted Inheritance · soyun her iskeleti daha zayıf, daha tuhaf', W / 2, 215, 22, '#c49bff');
+      CONTROLS.forEach((c, i) => text(c, W / 2, 290 + i * 34, 20, '#c9c2b0'));
+      textOut('Enter: başla', W / 2, 640, 30, Math.sin(t * 4) > -0.3 ? '#ffd34a' : '#b08a2a');
+    },
+  },
+  inherit: {
+    update() { if (anyAccept()) { scene = 'play'; player.rise = 0.6; msg('Soyunun ilk iskeleti mezarından kalkıyor', '#e8e2cf', 3); } },
+    draw() {
+      drawWorld();
+      ctx.fillStyle = 'rgba(5,4,8,0.82)'; ctx.fillRect(0, 0, W, H);
+      const x = W / 2 - 260, y = 130, w = 520, h = 420;
+      ctx.fillStyle = '#16121c'; ctx.fillRect(x, y, w, h); ctx.strokeStyle = '#ffd34a'; ctx.lineWidth = 3; ctx.strokeRect(x, y, w, h);
+      text('İstenmeyen Lanetli Miras', W / 2, y + 40, 22, '#c9c2b0', 'center', SERIF);
+      drawIcon('inherit', W / 2 - 40, y + 70, 80, '#5a3c22');
+      text(state.inh.name, W / 2, y + 190, 32, '#ffd34a', 'center', SERIF);
+      text('+ ' + state.inh.buff, W / 2, y + 245, 22, '#6be05a');
+      text('− ' + state.inh.debuff, W / 2, y + 285, 22, '#ff6a5a');
+      text('Soyun bütün iskeletleri bu mirası taşır', W / 2, y + 335, 18, '#9a94a8');
+      textOut('Enter: kabul et', W / 2, y + h - 36, 24, '#e8e2cf');
+    },
+  },
+  play: {
+    update(dt) {
+      if (pressed('KeyP') || pressed('Escape')) { scene = 'pause'; return; }
+      state.t += dt;
+      updatePlayer(dt);
+      if (scene !== 'play') return;
+      updateEnemies(dt); updateProjectiles(dt); updateTraps(dt); updateEffects(dt);
+    },
+    draw() {
+      canvas.style.cursor = mouse.active ? 'none' : 'default';
+      drawWorld(); drawHUD();
+    },
+  },
+  altar: {
+    update() {
+      const o = state.altarOffer, n = o.pick.length;
+      if (pressed('KeyA') || pressed('ArrowLeft')) state.altarSel = (state.altarSel + n - 1) % n;
+      if (pressed('KeyD') || pressed('ArrowRight')) state.altarSel = (state.altarSel + 1) % n;
+      if (pressed('Digit1')) return takeCurse(o.pick[0]);
+      if (pressed('Digit2') && n > 1) return takeCurse(o.pick[1]);
+      if (pressed('Mouse0')) { const i = o.pick.findIndex((c, j) => cardHit(j, n)); if (i >= 0) return takeCurse(o.pick[i]); }
+      if (pressed('Enter') || pressed('Space')) takeCurse(o.pick[state.altarSel]);
+    },
+    draw() {
+      canvas.style.cursor = 'default';
+      drawWorld(); ctx.fillStyle = 'rgba(5,4,8,0.85)'; ctx.fillRect(0, 0, W, H);
+      textOut('Kemik Sunağı', W / 2, 70, 40, '#c49bff', 'center', SERIF);
+      text('Bir lanet seç. Reddetmek yok: kemiklerin onu taşıyacak.', W / 2, 115, 20, '#c9c2b0');
+      const o = state.altarOffer, n = o.pick.length;
+      o.pick.forEach((c, j) => {
+        const r = cardRect(j, n); const hov = cardHit(j, n);
+        drawCard(c, r.x, r.y, r.w, r.h, j === state.altarSel || hov, `${j + 1} / tıkla`);
+      });
+      text('A / D seç · Enter al · ya da 1 / 2', W / 2, H - 30, 18, '#8a849a');
+    },
+  },
+  roulette: {
+    update(dt) {
+      const wl = state.wheel;
+      wl.t += dt;
+      const u = Math.min(1, wl.t / tune.wheelSpin), ease = 1 - Math.pow(1 - u, 3);
+      wl.ang = wl.end * ease;
+      const n = wl.cands.length, slice = Math.PI * 2 / n;
+      const idx = Math.floor(((-wl.ang % (Math.PI * 2)) + Math.PI * 4) % (Math.PI * 2) / slice);
+      if (idx !== wl.lastIdx) { wl.lastIdx = idx; if (wl.t > 0.02) sfx.tick(); }
+      if (u >= 1 && !wl.done) { wl.done = true; sfx.altar(); }
+      if (wl.done) {
+        wl.doneT += dt;
+        if (wl.doneT > 0.5 && (anyAccept() || wl.doneT > 4)) {
+          const c = wl.cands[wl.sel];
+          nextGen([c], `Vasiyet Ruleti: ${c.name} soya geçti`);
+        }
+      }
+    },
+    draw() {
+      canvas.style.cursor = 'default';
+      drawWorld(); ctx.fillStyle = 'rgba(5,4,8,0.88)'; ctx.fillRect(0, 0, W, H);
+      const wl = state.wheel, n = wl.cands.length, slice = Math.PI * 2 / n, cx = W / 2, cy = 390, R = 230;
+      textOut('Vasiyet Ruleti', W / 2, 62, 44, '#e8e2cf', 'center', SERIF);
+      text(`${n} adaydan yalnız biri sonraki iskelete geçer`, W / 2, 108, 20, '#c9c2b0');
+      // slices (equal 360/N wedges, each its own colour)
+      for (let i = 0; i < n; i++) {
+        const c = wl.cands[i], a0 = -Math.PI / 2 + i * slice + wl.ang, a1 = a0 + slice;
+        ctx.fillStyle = c.color; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, R, a0, a1); ctx.closePath(); ctx.fill();
+        ctx.strokeStyle = '#0b0a0f'; ctx.lineWidth = 4; ctx.stroke();
+        const am = a0 + slice / 2;
+        ctx.save(); ctx.translate(cx + Math.cos(am) * R * 0.62, cy + Math.sin(am) * R * 0.62); ctx.rotate(am + Math.PI / 2);
+        drawIcon(c.id, -20, -46, 40, null);
+        textOut(c.short, 0, 14, 18, '#fff');
+        ctx.restore();
+      }
+      ctx.fillStyle = '#16121c'; ctx.beginPath(); ctx.arc(cx, cy, 34, 0, Math.PI * 2); ctx.fill();
+      ctx.drawImage(SPR.skull.r, cx - 16, cy - 12, 32, 24);
+      ctx.strokeStyle = '#5a3c22'; ctx.lineWidth = 8; ctx.beginPath(); ctx.arc(cx, cy, R + 4, 0, Math.PI * 2); ctx.stroke();
+      // the fixed needle on top
+      ctx.fillStyle = '#ffd34a'; ctx.beginPath(); ctx.moveTo(cx - 16, cy - R - 30); ctx.lineTo(cx + 16, cy - R - 30); ctx.lineTo(cx, cy - R + 18); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = '#0b0a0f'; ctx.lineWidth = 2; ctx.stroke();
+      if (wl.done) {
+        const c = wl.cands[wl.sel];
+        ctx.fillStyle = 'rgba(8,6,12,0.9)'; ctx.fillRect(W / 2 - 380, 640, 760, 64);
+        textOut(`${c.name} soya geçti`, W / 2, 662, 26, c.color, 'center', SERIF);
+        text('Enter: sonraki iskelet', W / 2, 692, 17, '#c9c2b0');
+      }
+    },
+  },
+  pause: {
+    update() { if (pressed('KeyP') || pressed('Escape')) scene = 'play'; },
+    draw() { scenes.play.draw(); ctx.fillStyle = 'rgba(0,0,0,0.5)'; ctx.fillRect(0, 0, W, H); textOut('Duraklatıldı', W / 2, H / 2, 48, '#fff'); text('P: devam', W / 2, H / 2 + 50, 22, '#ccc'); },
+  },
+  over: {
+    update() { if (pressed('KeyR') || pressed('Enter')) { reset(); scene = 'inherit'; } },
+    draw() {
+      drawWorld(); ctx.fillStyle = 'rgba(10,0,0,0.78)'; ctx.fillRect(0, 0, W, H);
+      textOut('Soy tükendi', W / 2, 200, 64, '#ff5a4a', 'center', SERIF);
+      wrap(state.overReason, W / 2, 280, 900, 22, 30, '#e8e2cf');
+      const S = state;
+      text(`${S.gen} iskelet · ${S.kills} düşman · ${Math.floor(S.t)} sn · miras: ${S.inh.name}`, W / 2, 380, 20, '#c9c2b0');
+      if (S.curses.length) text('Son taşınan lanetler: ' + S.curses.map(c => c.short).join(', '), W / 2, 416, 20, '#c49bff');
+      textOut('R: yeni soy, yeni miras', W / 2, 520, 28, '#ffd34a');
+    },
+  },
+  results: {
+    update() { if (pressed('Enter') || pressed('KeyR')) { reset(); scene = 'inherit'; } },
+    draw() {
+      drawWorld(); ctx.fillStyle = 'rgba(6,5,2,0.8)'; ctx.fillRect(0, 0, W, H);
+      const S = state;
+      textOut('Kapıdan çıktın', W / 2, 200, 64, '#ffd34a', 'center', SERIF);
+      text(`Soy ${S.gen}. iskelette hayatta kaldı · ${S.kills} düşman · ${Math.floor(S.t)} sn`, W / 2, 280, 22, '#e8e2cf');
+      text('Miras: ' + S.inh.name, W / 2, 320, 20, '#c9c2b0');
+      text(S.curses.length ? 'Kemiklerindeki lanetler: ' + S.curses.map(c => c.short).join(', ') : 'Lanetsiz çıktın', W / 2, 356, 20, '#c49bff');
+      textOut('Enter: yeni soy', W / 2, 500, 28, '#ffd34a');
+    },
+  },
+};
+function cardRect(j, n) { const w = 400, h = 470, gap = 60, x0 = W / 2 - (n * w + (n - 1) * gap) / 2; return { x: x0 + j * (w + gap), y: 150, w, h }; }
+function cardHit(j, n) { const r = cardRect(j, n); return mouse.x >= r.x && mouse.x <= r.x + r.w && mouse.y >= r.y && mouse.y <= r.y + r.h; }
+
+// ---- Loop: fixed step, frame time clamped ---------------------------------------------
+function step() {
+  if (pressed('KeyM')) { setMuted(!muted); hit.delete('KeyM'); }
+  scenes[scene].update(STEP); hit.clear();
+}
+let last, acc = 0, ALPHA = 1; // ALPHA: how far the frame is between the last two steps
+function tick() {
+  const now = clock.now();
+  acc += Math.min(now - last, 0.25); last = now; // a stall never fast-forwards the game
+  while (acc >= STEP) { step(); acc -= STEP; }
+  ALPHA = acc / STEP; // draw between steps, so the view never judders
+  drawFrame();
+}
+function drawFrame() { ctx.setTransform(baseR, 0, 0, baseR, 0, 0); ctx.imageSmoothingEnabled = false; scenes[scene].draw(); }
+function frame() { tick(); requestAnimationFrame(frame); }
+// A headless browser on a time budget runs timers but almost no animation frames: a timer
+// ticks when no frame has come for 100 ms on a visible page; a hidden tab stays paused.
+function timer() { if (document.visibilityState === 'visible' && clock.now() - last > 0.1) tick(); }
+
+// ---- What a check can read and drive (?manual=1 stops the loop; players never see it) ----
+window.game = {
+  get scene() { return scene; },
+  get state() { return state; },
+  press(code) { hit.add(code); },
+  hold(code, on) { on ? down.add(code) : down.delete(code); },
+  get events() { return events; }, // the loop steps; a check empties it
+  step(n = 1, draw = true, alpha = 1) {
+    for (let i = 0; i < n; i++) step();
+    if (draw) { ALPHA = alpha; drawFrame(); }
+  },
+};
+
+reset();
+scene = params.get('scene') || 'title';
+if (scene === 'play') player.rise = 0;
+last = clock.now();
+if (params.get('manual') === '1') drawFrame();
+else { requestAnimationFrame(frame); setInterval(timer, 50); }
+</script>
+</body>
+</html>

@@ -1,0 +1,178 @@
+# The one-shot's small check (check-run/1).
+# Written by one-shot-check.sh --record: the results are /prototype's reading of
+# evidence/self-check.tsv; never edited by hand.
+kind: check-run/1
+engine: web
+browser: "HeadlessChrome/152.0.0.0"
+time: "2026-12-05 00:31:08"
+checks:
+  - id: boots
+    result: pass
+    evidence:
+      - "evidence/self-check.tsv"
+  - id: shot
+    result: pass
+    evidence:
+      - "evidence/play.png"
+  - id: outlines
+    result: pass
+    evidence:
+      - "evidence/figures.png"
+  - id: brief-words
+    result: pass
+    evidence:
+      - "evidence/brief-words.tsv"
+  - id: emoji
+    result: pass
+    evidence:
+      - "evidence/self-check.tsv"
+  - id: nearest-game
+    result: pass
+    evidence:
+      - "evidence/nearest-game.txt"
+brief_checklist:
+  - id: L1
+    result: pass
+    evidence: "evidence/play.png"
+    item: "Look: Karanlık orta çağ zindanı, piksel art. Kemik beyazı iskelet (oyuncu, okunaklı ve parlak), soğuk taş grisi zemin ve duvarlar; lanet ve rün efektleri mor, zehir/asit/ruh sisi yeşili, tehlike ve can kızılı. İmza detay: aktif lanetler iskeletin kemiklerinde yanan mor rün çizgileri olarak görünür. Every figure drawn, no emoji, no plain circles. *(provisional)*"
+  - id: L2
+    result: not_run
+    mark: not assessed
+    why: "Dead Cells gives the side-view action-roguelite flow: a feel only play can judge"
+    item: "References: Planın kendisi; Dead Cells (yandan aksiyon-roguelite akıcılığı) *(guessed)*"
+  - id: L3
+    result: pass
+    evidence: "evidence/play.png"
+    item: "View: 2D · Camera: yandan takip, gidilen yöne biraz önden bakar, sıradan zıplamalarda sabit"
+  - id: F1
+    result: pass
+    evidence: "index.html:1286"
+    item: "Başlangıç Lanetli Mirası (rastgele 1 miras: küçük buff + belirgin debuff)"
+  - id: F2
+    result: pass
+    evidence: "index.html:538"
+    item: "Hareket: koşma, değişken zıplama, wall jump, gizli kalıntıyla açılan double jump, affedici zıplama"
+  - id: F3
+    result: pass
+    evidence: "index.html:613"
+    item: "Dövüş: fare yönüne Ters C yay vuruşu + knockback, fare yönüne büyü mermisi"
+  - id: F4
+    result: pass
+    evidence: "index.html:688"
+    item: "6 Kemik Laneti (plandaki bedel, mekanik ve şartlarla) ve Kemik Sunakları"
+  - id: F5
+    result: pass
+    evidence: "index.html:654"
+    item: "Vasiyet Ruleti: N renkli dilimli çark, sonuç RNG ile önceden seçilir, ease-out ile seçilen dilimde durur"
+  - id: F6
+    result: pass
+    evidence: "evidence/figures.png"
+    item: "4 enemy kinds, each attacking differently: Veba Gulyabanisi, Lanetli Gargoyle, Dread Knight, Nekromanser Totemi"
+  - id: F7
+    result: pass
+    evidence: "index.html:869"
+    item: "Level 1 ve tuzaklar (rün bariyeri, basınç plakası + ok, sarkaç balta, dikenli çark; hasar + knockback), Tab envanter + tooltip, HUD"
+  - id: F8
+    result: pass
+    evidence: "index.html:654"
+    item: "Ek debuff havuzu çarka katılır (thin stand-in)"
+  - id: F9
+    result: pass
+    evidence: "evidence/play.png"
+    item: "Mana (thin stand-in)"
+  - id: S1
+    result: pass
+    evidence: "index.html:1286"
+    item: "Başlangıç Lanetli Mirası · in the slice"
+  - id: S2
+    result: pass
+    evidence: "index.html:1338"
+    item: "Vasiyet Ruleti · in the slice"
+  - id: S3
+    result: pass
+    evidence: "index.html:688"
+    item: "Kemik Lanetleri · in the slice"
+  - id: S4
+    result: pass
+    evidence: "index.html:654"
+    item: "Ek Debuff Havuzu · thin stand-in *(guessed)*"
+  - id: S5
+    result: pass
+    evidence: "index.html:601"
+    item: "Double Jump kalıntısı · in the slice"
+  - id: S6
+    result: pass
+    evidence: "index.html:869"
+    item: "Tuzaklar · in the slice"
+  - id: S7
+    result: pass
+    evidence: "index.html:1214"
+    item: "Tab envanter ve tooltip · in the slice"
+  - id: S8
+    result: pass
+    evidence: "evidence/play.png"
+    item: "Mana · thin stand-in *(guessed)*"
+  - id: M1
+    result: pass
+    evidence: "index.html:1286"
+    item: "Başlangıç Lanetli Mirası kartı açılır (ör."
+  - id: M2
+    result: pass
+    evidence: "index.html:1286"
+    item: "\"Kırık Zırhın Mirası: hasar +%10, hız -%20\"), tek tuşla kabul edilir."
+  - id: M3
+    result: pass
+    evidence: "index.html:1286"
+    item: "İskelet bir mezardan doğar."
+  - id: M4
+    result: pass
+    evidence: "evidence/play.png"
+    item: "İlk koridorda yürüme ve zıplama, sonra bir duvar çifti: wall jump yaparak öğrenilir."
+  - id: M5
+    result: pass
+    evidence: "index.html:745"
+    item: "Bir Veba Gulyabanisi koşarak gelir; Ters C vuruşu onu knockback ile savurur."
+  - id: M6
+    result: pass
+    evidence: "index.html:1080"
+    item: "İlk Kemik Sunağı iki lanet sunar; seçilen lanet kemiklerde mor rün olarak yanar ve yeni mekanik hemen hissedilir (ör. mermi duvardan sekip arkadaki düşmanı vurur)."
+  - id: M7
+    result: not_run
+    mark: not assessed
+    why: "whether the hook pays off is the person's play"
+    item: "Kanca burada karşılığını verir."
+  - id: C1
+    result: pass
+    evidence: "index.html:284"
+    item: "İlk tehlike 30–60. saniyede: Gulyabani ve sarkaç balta birlikte."
+  - id: C2
+    result: not_run
+    mark: not assessed
+    why: "time to first death depends on play"
+    item: "İlk ölüm ~2. dakika."
+  - id: C3
+    result: pass
+    evidence: "index.html:654"
+    item: "Her ölüm temel statları %10 düşürür; N>1 lanet varsa Vasiyet Ruleti döner, tek lanet kalır ve iskelet son sunak/kontrol noktasında doğar."
+  - id: C4
+    result: pass
+    evidence: "index.html:654"
+    item: "Lanet ölüm şartları (asit çukuru, 3+ lanet) ve 5. iskeletin ölümü soyu bitirir."
+  - id: C5
+    result: pass
+    evidence: "index.html:397"
+    item: "Adalet Kuralı: rulet tek başına Game Over tetiklemez."
+  - id: C6
+    result: pass
+    evidence: "index.html:284"
+    item: "Bölümün ikinci yarısında Dread Knight + Gargoyle çapraz ateşi ve basınç plakalı tuzaklar."
+  - id: C7
+    result: pass
+    evidence: "brief.md:34"
+    item: "*(provisional)*"
+measures:
+  - id: step-time
+    value: 37.000
+    unit: ms
+    by: browser
+    detail: "mean 0.180 ms, slowest 37.000 ms, 308 steps"
