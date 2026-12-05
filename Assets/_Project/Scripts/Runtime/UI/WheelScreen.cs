@@ -19,8 +19,25 @@ namespace IstenmeyenMiras.UI
         private readonly HeirloomCard _card;
         private Sprite _generated;
         private WheelResult _result;
-        private float _elapsed, _ffElapsed, _ffFrom, _settle;
+        private float _elapsed, _ffElapsed, _ffFrom, _settle, _spinDuration;
         private bool _fastForward;
+        private readonly TextReveal _noteReveal = new TextReveal();
+        private string _noteRich = "";
+        private bool _noteSkippable;
+        private int _noteShown = -1;
+        private WheelTuning _fallbackTuning;
+
+        /// <summary>Database wheel tuning, or one default instance when the database has none.</summary>
+        private WheelTuning Tuning
+        {
+            get
+            {
+                var t = Session.Db.wheelTuning;
+                if (t != null) return t;
+                if (_fallbackTuning == null) _fallbackTuning = ScriptableObject.CreateInstance<WheelTuning>();
+                return _fallbackTuning;
+            }
+        }
 
         public WheelScreen(Transform parent, GameSession session) : base(session)
         {
@@ -64,10 +81,26 @@ namespace IstenmeyenMiras.UI
             var death = Session.LastDeath;
             _result = death != null ? death.Wheel : null;
             var note = death != null ? death.WitchNote.Line : null;
-            _noteText.text = note != null && !note.IsEmpty ? note.text : "";
+            _noteRich = note != null && !note.IsEmpty ? note.text : "";
             if (_result == null || _result.IsSkipped)
-                _noteText.text += (_noteText.text.Length > 0 ? "\n\n" : "") + "<size=20>" + UIStrings.WheelSkipped + "</size>";
+                _noteRich += (_noteRich.Length > 0 ? "\n\n" : "") + "<size=20>" + UIStrings.WheelSkipped + "</size>";
+
+            // Witch note typewriter (design/gdd/dynamic-flow.md §3.11): seen notes type faster and may be skipped with Esc.
+            var flow = Session.Flow;
+            bool seen = Session.Seen.IsSeen(note);
+            _noteSkippable = LineGate.Skippable(seen, LineGate.IsStory(note));
+            _noteReveal.Start(RichReveal.VisibleLength(_noteRich), WheelPacing.RevealCps(flow.revealCharsPerSecond, seen, flow.deathTextSpeedMult));
+            Session.Seen.MarkSeen(note);
+            _noteShown = -1;
+            ShowNote();
             Enter(State.Note);
+        }
+
+        private void ShowNote()
+        {
+            if (_noteReveal.Visible == _noteShown) return;
+            _noteShown = _noteReveal.Visible;
+            _noteText.text = RichReveal.Apply(_noteRich, _noteShown);
         }
 
         private void Enter(State s)
@@ -86,17 +119,17 @@ namespace IstenmeyenMiras.UI
 
         private void BuildWheel()
         {
-            var tuning = Session.Db.wheelTuning;
+            var tuning = Tuning;
             int n = _result.Slices.Count;
             var colors = new Color[n];
-            var palette = tuning != null && tuning.sliceColors != null && tuning.sliceColors.Length > 0 ? tuning.sliceColors : UIColors.Wedges;
+            var palette = tuning.sliceColors != null && tuning.sliceColors.Length > 0 ? tuning.sliceColors : UIColors.Wedges;
             for (int i = 0; i < n; i++) colors[i] = palette[i % palette.Length];
             if (n > 1 && n % palette.Length == 1) colors[n - 1] = palette[1 % palette.Length]; // no equal neighbours across 0°
 
             if (_generated != null) { Object.Destroy(_generated.texture); Object.Destroy(_generated); _generated = null; }
-            if (tuning != null && tuning.wheelSprite != null) _wheelImg.sprite = tuning.wheelSprite;
+            if (tuning.wheelSprite != null) _wheelImg.sprite = tuning.wheelSprite;
             else { _generated = UIKit.MakeWheel(colors); _wheelImg.sprite = _generated; }
-            _pointer.sprite = tuning != null && tuning.pointerSprite != null ? tuning.pointerSprite : UIKit.Pointer;
+            _pointer.sprite = tuning.pointerSprite != null ? tuning.pointerSprite : UIKit.Pointer;
 
             for (int i = _wheel.childCount - 1; i >= 0; i--) Object.Destroy(_wheel.GetChild(i).gameObject);
             float slice = 360f / n, radius = _wheel.sizeDelta.x * 0.5f;
@@ -112,6 +145,9 @@ namespace IstenmeyenMiras.UI
                 var o = label.gameObject.AddComponent<Outline>(); o.effectColor = UIColors.Ink; o.effectDistance = new Vector2(1.5f, -1.5f);
             }
             _elapsed = 0f; _ffElapsed = 0f; _fastForward = false; _settle = 0f;
+            // First wheel spins full length, later ones × wheelSpinMult; the end angle is the same (dynamic-flow §3.11).
+            _spinDuration = WheelPacing.SpinDuration(tuning.spinDuration, Session.Seen.WheelSpinsShown, Session.Flow.wheelSpinMult);
+            Session.Seen.MarkWheelShown();
             SetRotation(0f);
             _spinHint.text = UIStrings.HintSpin;
         }
@@ -121,13 +157,21 @@ namespace IstenmeyenMiras.UI
 
         public override void Tick(float dt)
         {
+            dt = WheelPacing.ClampUiDelta(dt, Session.Flow.maxUiDelta);
             bool confirm = UIInput.ConfirmPressed() || UIInput.ClickPressed();
+            var tuning = Tuning;
             switch (Current)
             {
+                case State.Note:
+                    var cmd = BubbleAdvance.Decide(_noteReveal.Complete, _noteSkippable, confirm, UIInput.SkipPressed(), false);
+                    if (cmd == BubbleCommand.RevealAll) _noteReveal.CompleteNow();
+                    else if (cmd == BubbleCommand.Advance || cmd == BubbleCommand.SkipSeen) { Confirm(); break; }
+                    else _noteReveal.Tick(dt, UIInput.ConfirmHeld() ? Session.Flow.deathTextSpeedMult : 1f);
+                    ShowNote();
+                    break;
                 case State.Spin:
-                    var tuning = Session.Db.wheelTuning;
-                    float duration = tuning != null ? tuning.spinDuration : 3.6f;
-                    float ffDur = tuning != null ? Mathf.Max(0.01f, tuning.fastForwardDuration) : 0.5f;
+                    float duration = _spinDuration;
+                    float ffDur = Mathf.Max(0.01f, tuning.fastForwardDuration);
                     if (confirm && !_fastForward) { _fastForward = true; _ffFrom = _result.RotationAt(_elapsed, duration); _ffElapsed = 0f; }
                     float rot;
                     if (_fastForward)
@@ -149,7 +193,7 @@ namespace IstenmeyenMiras.UI
                     SetRotation(_result.TotalRotation);
                     _settle += dt;
                     _spinHint.text = UIKit.ShortName(_result.Chosen);
-                    if (_settle >= 0.7f || confirm) Enter(State.Card);
+                    if (_settle >= tuning.settleDuration || confirm) Enter(State.Card);
                     break;
                 default:
                     if (confirm) Confirm();

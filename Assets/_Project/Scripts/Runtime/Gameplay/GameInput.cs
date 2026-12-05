@@ -10,6 +10,8 @@ namespace IstenmeyenMiras.Gameplay
     public sealed class GameInput
     {
         public readonly InputAction Move, Jump, Melee, Bolt, Flame, Interact, AimStick;
+        /// <summary>Sıyrılma (design/gdd/dynamic-flow.md §3.2): Left Shift, gamepad East. Rebindable like the others.</summary>
+        public readonly InputAction Roll;
 
         public GameInput()
         {
@@ -33,13 +35,16 @@ namespace IstenmeyenMiras.Gameplay
             Interact = new InputAction("Interact", InputActionType.Button);
             Interact.AddBinding("<Keyboard>/e"); Interact.AddBinding("<Gamepad>/buttonNorth");
 
+            Roll = new InputAction("Roll", InputActionType.Button);
+            Roll.AddBinding("<Keyboard>/leftShift"); Roll.AddBinding("<Gamepad>/buttonEast");
+
             AimStick = new InputAction("AimStick", InputActionType.Value, expectedControlType: "Vector2");
             AimStick.AddBinding("<Gamepad>/rightStick");
         }
 
-        public void Enable() { Move.Enable(); Jump.Enable(); Melee.Enable(); Bolt.Enable(); Flame.Enable(); Interact.Enable(); AimStick.Enable(); }
-        public void Disable() { Move.Disable(); Jump.Disable(); Melee.Disable(); Bolt.Disable(); Flame.Disable(); Interact.Disable(); AimStick.Disable(); }
-        public void Dispose() { Disable(); Move.Dispose(); Jump.Dispose(); Melee.Dispose(); Bolt.Dispose(); Flame.Dispose(); Interact.Dispose(); AimStick.Dispose(); }
+        public void Enable() { Move.Enable(); Jump.Enable(); Melee.Enable(); Bolt.Enable(); Flame.Enable(); Interact.Enable(); Roll.Enable(); AimStick.Enable(); }
+        public void Disable() { Move.Disable(); Jump.Disable(); Melee.Disable(); Bolt.Disable(); Flame.Disable(); Interact.Disable(); Roll.Disable(); AimStick.Disable(); }
+        public void Dispose() { Disable(); Move.Dispose(); Jump.Dispose(); Melee.Dispose(); Bolt.Dispose(); Flame.Dispose(); Interact.Dispose(); Roll.Dispose(); AimStick.Dispose(); }
 
         /// <summary>Horizontal input in -1..1 with a small dead zone.</summary>
         public float Horizontal { get { float v = Move.ReadValue<float>(); return Mathf.Abs(v) < 0.2f ? 0f : Mathf.Sign(v); } }

@@ -14,6 +14,40 @@ namespace IstenmeyenMiras.UI
             return g != null && g.buttonSouth.wasPressedThisFrame;
         }
 
+        /// <summary>
+        /// Hold-to-skip keys held: E, left mouse button or gamepad North (design/gdd/dynamic-flow.md §3.11, user decision).
+        /// Not Space (jump in the hub) and not Enter.
+        /// </summary>
+        public static bool ConfirmHeld()
+        {
+            var k = Keyboard.current;
+            if (k != null && k.eKey.isPressed) return true;
+            var m = Mouse.current;
+            if (m != null && m.leftButton.isPressed) return true;
+            var g = Gamepad.current;
+            return g != null && g.buttonNorth.isPressed;
+        }
+
+        /// <summary>One of the <see cref="ConfirmHeld"/> keys went down this frame.</summary>
+        public static bool HoldKeyPressed()
+        {
+            var k = Keyboard.current;
+            if (k != null && k.eKey.wasPressedThisFrame) return true;
+            var m = Mouse.current;
+            if (m != null && m.leftButton.wasPressedThisFrame) return true;
+            var g = Gamepad.current;
+            return g != null && g.buttonNorth.wasPressedThisFrame;
+        }
+
+        /// <summary>Confirm keys that never hold-to-skip, this frame: Enter, Space or gamepad South.</summary>
+        public static bool AdvancePressed()
+        {
+            var k = Keyboard.current;
+            if (k != null && (k.enterKey.wasPressedThisFrame || k.spaceKey.wasPressedThisFrame)) return true;
+            var g = Gamepad.current;
+            return g != null && g.buttonSouth.wasPressedThisFrame;
+        }
+
         /// <summary>Left mouse button this frame.</summary>
         public static bool ClickPressed()
         {

@@ -67,7 +67,17 @@ namespace IstenmeyenMiras.Gameplay
             if (!Hittable) return;
             Hp -= h.Damage; Flash = 0.1f;
             if (h.Knock > 0f) { Vel.x = Mathf.Sign(h.Dir.x == 0f ? DirToPlayer * -1f : h.Dir.x) * h.Knock; Vel.y = h.Knock * 0.4f; Stun = 0.2f; }
-            if (Hp <= 0f) Die();
+            if (Hp <= 0f) { Die(); if (h.FromPlayer) CreditKill(); }
+        }
+
+        /// <summary>A4 kill momentum + kill hit-stop/shake for a lethal player hit (design/gdd/dynamic-flow.md §3.4, §3.5).</summary>
+        protected void CreditKill()
+        {
+            var p = L.Player;
+            if (p == null || p.Dead) return;
+            p.OnKill();
+            var t = L.Data.Tuning;
+            L.Feedback(t.hitStopKill, t.shakeKillPx, t.shakeKillDur);
         }
 
         /// <summary>Yapışkan Dil pulls a small enemy towards Torun.</summary>
@@ -116,7 +126,7 @@ namespace IstenmeyenMiras.Gameplay
             base.Sync();
             var s = Go.transform.localScale; Go.transform.localScale = new Vector3(Facing * Mathf.Abs(s.x), s.y, 1f);
             if (Sr != null) Sr.color = Flash > 0f ? new Color(1f, 0.6f, 0.6f) : Color.white;
-            _clip.Play(Flash > 0f && Def.hurtClip != null ? Def.hurtClip : CurrentClip, UnityEngine.Time.deltaTime);
+            _clip.Play(Flash > 0f && Def.hurtClip != null ? Def.hurtClip : CurrentClip, L.GameDt); // frozen during hit-stop (engine notes REQUIRED 3)
             if (_bar != null)
             {
                 var top = Pos + new Vector2(0f, Size.y + 3f);
@@ -172,7 +182,7 @@ namespace IstenmeyenMiras.Gameplay
                     return;
                 }
                 Hp -= h.Damage; Flash = 0.1f;
-                if (Hp <= 0f) Explode();
+                if (Hp <= 0f) { Explode(); if (h.FromPlayer) CreditKill(); }
                 return;
             }
             base.Hurt(h);

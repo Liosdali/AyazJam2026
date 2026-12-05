@@ -29,6 +29,16 @@ namespace IstenmeyenMiras
         /// <summary>Boss bar: null when no boss fight is active.</summary>
         public string BossName; public float BossHp, BossMaxHp, BossArmor, BossMaxArmor;
 
+        /// <summary>Seen lines and wheels; created once, kept across runs (dynamic-flow §3.11).</summary>
+        public SeenLog Seen { get; } = new SeenLog();
+        /// <summary>Flow tuning; defaults when the database has none.</summary>
+        public FlowTuning Flow { get; }
+        /// <summary>Screen-shake multiplier, starts from Flow; a settings menu may write it.</summary>
+        public float ScreenShakeScale;
+        /// <summary>The player dodged an attack inside the i-frame window (UI/audio/VFX listen).</summary>
+        public event Action<Vector2> PerfectDodge;
+        public void ReportPerfectDodge(Vector2 positionPx) => PerfectDodge?.Invoke(positionPx);
+
         public event Action<GamePhase> PhaseChanged;
         /// <summary>Gameplay listens: rebuild the floor for this index (0 = hub) and place the player.</summary>
         public event Action<int> FloorRequested;
@@ -38,6 +48,8 @@ namespace IstenmeyenMiras
         public GameSession(GameDatabase db)
         {
             Db = db ?? throw new ArgumentNullException(nameof(db));
+            Flow = db.flowTuning != null ? db.flowTuning : ScriptableObject.CreateInstance<FlowTuning>();
+            ScreenShakeScale = Flow.screenShakeScale;
             NewRun(0);
         }
 

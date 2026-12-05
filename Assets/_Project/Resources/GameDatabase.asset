@@ -15,6 +15,7 @@ MonoBehaviour:
   playerTuning: {fileID: 11400000, guid: 74b76cd85c46eb84f85b6b4246748095, type: 2}
   runRules: {fileID: 11400000, guid: 9b1c998126c8fbd4da48676ed3ff1575, type: 2}
   wheelTuning: {fileID: 11400000, guid: 7c6e80c8de8c6e947ba8d7de23e54ac7, type: 2}
+  flowTuning: {fileID: 11400000, guid: f5a012a35b6bfc24ca3979881dbe2d5a, type: 2}
   witchNotes: {fileID: 11400000, guid: a2ce83972991a6348b067490d9345690, type: 2}
   dialogue: {fileID: 11400000, guid: 25a6681dc089c0c41afa96f6512638cd, type: 2}
   floors:

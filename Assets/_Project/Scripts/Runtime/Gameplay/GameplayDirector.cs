@@ -24,6 +24,7 @@ namespace IstenmeyenMiras.Gameplay
         SpriteRenderer _dark;
         Vector2 _camPx;
         float _look;
+        bool _ticking;
 
         /// <summary>Called once by <see cref="GameplayRoot.Build"/>.</summary>
         public void Init(GameSession session)
@@ -73,9 +74,16 @@ namespace IstenmeyenMiras.Gameplay
             var phase = _session.Phase;
             if (phase == GamePhase.Playing || phase == GamePhase.Hub)
             {
+                _ticking = true;
                 float dt = Mathf.Min(Time.deltaTime, maxDelta);
                 if (_level.Boss == null || !_level.Boss.Active) _session.BossName = null;
                 _level.Tick(dt);
+            }
+            else if (_ticking)
+            {
+                // Leaving Playing/Hub: no stale presses, freeze or shake when the phase comes back (engine notes REQUIRED 7).
+                _ticking = false;
+                _level.ClearFeel();
             }
             if (_level == null) return;
             UpdateCamera(Time.deltaTime);
@@ -102,7 +110,11 @@ namespace IstenmeyenMiras.Gameplay
             var c = _camPx;
             c.x = map.WidthPx <= halfW * 2f ? map.WidthPx * 0.5f : Mathf.Clamp(c.x, halfW, map.WidthPx - halfW);
             c.y = map.HeightPx <= halfH * 2f ? map.HeightPx * 0.5f : Mathf.Clamp(c.y, halfH, map.HeightPx - halfH);
-            _cam.transform.position = new Vector3(Mathf.Round(c.x) / TileWorld.Tile, Mathf.Round(c.y) / TileWorld.Tile, -10f);
+            // A3 shake (design/gdd/dynamic-flow.md §3.4): whole-pixel offset added AFTER map clamping and rounding, never
+            // written back into _camPx (smoothing stays clean); none outside Playing/Hub.
+            var phase = _session.Phase;
+            var shake = phase == GamePhase.Playing || phase == GamePhase.Hub ? _level.Shake.Offset(_session.ScreenShakeScale) : Vector2Int.zero;
+            _cam.transform.position = new Vector3((Mathf.Round(c.x) + shake.x) / TileWorld.Tile, (Mathf.Round(c.y) + shake.y) / TileWorld.Tile, -10f);
         }
 
         /// <summary>Loş kiler (design §7.3): light radius around Torun (×2 with Parlayan Gözler), ambient brightness outside.</summary>

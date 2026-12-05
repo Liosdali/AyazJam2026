@@ -24,6 +24,7 @@ namespace IstenmeyenMiras.Editor
 
             GetOrCreate<PlayerTuning>($"{Root}/PlayerTuning.asset", null);
             GetOrCreate<WheelTuning>($"{Root}/WheelTuning.asset", null);
+            GetOrCreate<FlowTuning>($"{Root}/FlowTuning.asset", null); // dynamic-flow §3.11; only created when missing
             GetOrCreate<RunRules>($"{Root}/RunRules.asset", r =>
             {
                 r.heirloomPool = heirlooms.ToArray();

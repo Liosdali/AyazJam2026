@@ -13,6 +13,7 @@ namespace IstenmeyenMiras
         [Tooltip("Tam tur sayısı")] public int turns = 4;
         [Tooltip("İğne sapması, dilim cinsinden ±")] [Range(0f, 0.49f)] public float jitter = 0.3f;
         [Tooltip("Tıklayınca kalan süre (s); sonuç değişmez")] public float fastForwardDuration = 0.5f;
+        [Tooltip("Çark durduktan sonra karta geçmeden bekleme (s) (dynamic-flow §3.11)")] public float settleDuration = 0.7f;
 
         [Header("Görsel / ses")]
         public Sprite wheelSprite;

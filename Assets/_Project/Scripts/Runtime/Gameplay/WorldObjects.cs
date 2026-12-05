@@ -14,6 +14,8 @@ namespace IstenmeyenMiras.Gameplay
         public HitKind Kind;
         public Vector2 Dir;
         public float Knock;
+        /// <summary>Dealt by Torun: only these earn kill credit (design/gdd/dynamic-flow.md §3.5; enemy explosions do not).</summary>
+        public bool FromPlayer;
     }
 
     /// <summary>A moving box with tile collision. Position = bottom-centre in world px.</summary>

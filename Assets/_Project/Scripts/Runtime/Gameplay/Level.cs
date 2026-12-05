@@ -19,6 +19,12 @@ namespace IstenmeyenMiras.Gameplay
         public readonly GameInput Input;
         public readonly Camera Cam;
         public float Time;
+        /// <summary>A3 hit-stop (design/gdd/dynamic-flow.md §3.4); gameplay dt is 0 while frozen.</summary>
+        public readonly HitStop HitStop;
+        /// <summary>A3 deterministic whole-pixel camera shake, read by GameplayDirector.</summary>
+        public readonly ScreenShake Shake;
+        /// <summary>Gameplay dt of the current frame (0 during hit-stop). Clip playback uses it.</summary>
+        public float GameDt { get; private set; }
 
         public Player Player;
         public readonly List<Enemy> Enemies = new List<Enemy>();
@@ -60,6 +66,7 @@ namespace IstenmeyenMiras.Gameplay
         public Level(GameSession session, GameplayData data, int floorIndex, Transform parent, GameInput input, Camera cam)
         {
             Session = session; Data = data; FloorIndex = floorIndex; Input = input; Cam = cam;
+            HitStop = new HitStop(data.Tuning); Shake = new ScreenShake(data.Tuning.shakeStep);
             Floor = floorIndex == 1 ? data.Floor1 : null;
             var rows = FloorMaps.ForFloor(floorIndex) ?? FloorMaps.Kiler;
             Map = new TileWorld(rows);
@@ -284,22 +291,69 @@ namespace IstenmeyenMiras.Gameplay
 
         // ---------------- tick ----------------
 
+        /// <summary>
+        /// Hit-stop / shake request (design/gdd/dynamic-flow.md §3.4). Hit-stop adds up to hitStopCap, shake keeps the
+        /// stronger one. No-op in the hub.
+        /// </summary>
+        public void Feedback(float hitStop, float shakePx, float shakeDur)
+        {
+            if (IsHub) return;
+            HitStop.Add(hitStop);
+            Shake.Add(shakePx, shakeDur);
+        }
+
+        /// <summary>Clears hit-stop, shake and Torun's input buffers (phase left Playing/Hub; engine notes REQUIRED 7).</summary>
+        public void ClearFeel()
+        {
+            HitStop.Clear(); Shake.Clear();
+            Player?.ClearInputBuffers();
+        }
+
+        /// <summary>
+        /// Frame order (design/gdd/dynamic-flow.md §3.3-3.4, sketch §2): sample input with real dt, advance shake, advance
+        /// hit-stop → gameplay dt. Frozen frames skip the simulation (Move is never called with dt = 0, which would clear
+        /// Grounded) but still run visuals, prompts and the interact key.
+        /// </summary>
         public void Tick(float dt)
         {
-            Time += dt;
-            Player.Tick(dt);
+            float dtReal = Mathf.Min(dt, Data.Tuning.maxRealDelta);
+            Player.SampleInput(dtReal);
+            Shake.Tick(dtReal);
+            float dtG = HitStop.Advance(dtReal);
+            if (Player.Dead)
+            {
+                HitStop.Clear(); // the 0.25 s death hitstop does not stack with A3 hit-stop (GDD §5)
+                GameDt = dtReal;
+                Player.Tick(dtReal); Player.Sync(); return;
+            }
+            if (dtG <= 0f)
+            {
+                GameDt = 0f;
+                for (int i = _fx.Count - 1; i >= 0; i--) if (!_fx[i].Tick(dtReal)) _fx.RemoveAt(i);
+                TickMarkersAndPrompts();
+                SyncAll();
+                return;
+            }
+            GameDt = dtG;
+            Time += dtG;
+            Player.Tick(dtG);
             if (Player.Dead) { Player.Sync(); return; } // hitstop until the death is reported
             if (_pendingEnemies.Count > 0) { Enemies.AddRange(_pendingEnemies); _pendingEnemies.Clear(); }
-            for (int i = 0; i < Enemies.Count; i++) if (!Enemies[i].Dead) Enemies[i].Tick(dt);
-            Boss?.Tick(dt);
-            foreach (var s in _shelves) s.Tick(dt);
-            TickZones(dt);
-            TickProjectiles(dt);
-            TickOrbs(dt);
-            for (int i = _fx.Count - 1; i >= 0; i--) if (!_fx[i].Tick(dt)) _fx.RemoveAt(i);
+            for (int i = 0; i < Enemies.Count; i++) if (!Enemies[i].Dead) Enemies[i].Tick(dtG);
+            Boss?.Tick(dtG);
+            foreach (var s in _shelves) s.Tick(dtG);
+            TickZones(dtG);
+            TickProjectiles(dtG);
+            TickOrbs(dtG);
+            for (int i = _fx.Count - 1; i >= 0; i--) if (!_fx[i].Tick(dtG)) _fx.RemoveAt(i);
             Enemies.RemoveAll(e => { if (e.Dead) { e.Destroy(); return true; } return false; });
             if (_pendingEnemies.Count > 0) { Enemies.AddRange(_pendingEnemies); _pendingEnemies.Clear(); }
             TickMarkersAndPrompts();
+            SyncAll();
+        }
+
+        void SyncAll()
+        {
             Player.Sync();
             foreach (var e in Enemies) e.Sync();
             Boss?.Sync();
@@ -385,7 +439,7 @@ namespace IstenmeyenMiras.Gameplay
 
         bool HitEnemyAt(Projectile pr, Vector2 at)
         {
-            var hit = new Hit { Damage = pr.Damage, ArmorDamage = pr.Damage, Kind = HitKind.Bolt, Dir = pr.Vel.normalized, Knock = 40f };
+            var hit = new Hit { Damage = pr.Damage, ArmorDamage = pr.Damage, Kind = HitKind.Bolt, Dir = pr.Vel.normalized, Knock = 40f, FromPlayer = true };
             foreach (var e in Enemies)
                 if (!e.Dead && CircleBox(at, pr.Radius, e.Box)) { e.Hurt(hit); return true; }
             if (Boss != null && !Boss.Dead && Boss.Active && CircleBox(at, pr.Radius, Boss.Box)) { Boss.Hurt(hit); return true; }

@@ -17,6 +17,7 @@ MonoBehaviour:
     text: "\u0130lk hakk\u0131n gitti. Dedenin pasl\u0131 kazmas\u0131 bile bu kulede
       senden uzun dayan\u0131rd\u0131."
     stageDirection: 
+    skippableUnseen: 0
     portraitSprite: {fileID: 0}
     panelArt: {fileID: 0}
   floorNotes:
@@ -24,29 +25,34 @@ MonoBehaviour:
     text: "Tur\u015Fu kavanozuna yenilmek de b\xFCy\xFCk yetenek. Bari suyundan i\xE7seydin,
       mideye iyi gelir."
     stageDirection: 
+    skippableUnseen: 0
     portraitSprite: {fileID: 0}
     panelArt: {fileID: 0}
   - speaker: 2
     text: "Evraklar\u0131n eksik, \xF6mr\xFCn k\u0131sa. Bir dahaki sefere iki vesikal\u0131k
       ve ikametgahla gel."
     stageDirection: 
+    skippableUnseen: 0
     portraitSprite: {fileID: 0}
     panelArt: {fileID: 0}
   - speaker: 2
     text: "Kurba\u011Fay\u0131 \xF6p\xFCp ka\xE7sayd\u0131n daha az rezil olurdun.
       \u015Eu s\xFCm\xFCkl\xFC haline bak."
     stageDirection: 
+    skippableUnseen: 0
     portraitSprite: {fileID: 0}
     panelArt: {fileID: 0}
   - speaker: 2
     text: "Kazan\u0131ma d\xFC\u015Ft\xFCn ama ne tad\u0131n var ne tuzun. Senden
       \xE7orba bile olmaz."
     stageDirection: 
+    skippableUnseen: 0
     portraitSprite: {fileID: 0}
     panelArt: {fileID: 0}
   - speaker: 2
     text: "Sabah kahvemi i\xE7meden uykumu b\xF6lmenin bedeli: 42 numara ev terli\u011Fi."
     stageDirection: 
+    skippableUnseen: 0
     portraitSprite: {fileID: 0}
     panelArt: {fileID: 0}
   newHeirloom:
@@ -54,6 +60,7 @@ MonoBehaviour:
     text: "Yeni 'aile yadigar\u0131n' hay\u0131rl\u0131 olsun. Madem mirasa bu kadar
       merakl\u0131s\u0131n\u0131z, tepe tepe kullan."
     stageDirection: 
+    skippableUnseen: 0
     portraitSprite: {fileID: 0}
     panelArt: {fileID: 0}
   dedeRef:
@@ -61,6 +68,7 @@ MonoBehaviour:
     text: "A\u015Fa\u011F\u0131da \xE7ay i\xE7ip sana bo\u015F ak\u0131l veren o
       ihtiyara s\xF6yle; s\u0131radaki lanet onun beline inecek."
     stageDirection: 
+    skippableUnseen: 0
     portraitSprite: {fileID: 0}
     panelArt: {fileID: 0}
   lastStone:
@@ -68,6 +76,7 @@ MonoBehaviour:
     text: "D\xF6rt ta\u015F \xE7atlad\u0131, tek can\u0131n kald\u0131. Bence sen
       bu i\u015Fi b\u0131rak, k\xF6yde patates ek."
     stageDirection: 
+    skippableUnseen: 0
     portraitSprite: {fileID: 0}
     panelArt: {fileID: 0}
   gameOver:
@@ -75,6 +84,7 @@ MonoBehaviour:
     text: "Tebrikler! Art\u0131k kulenin kadrolu iskeletisin. Mesai sabah sekizde
       ba\u015Fl\u0131yor, s\xFCp\xFCrgeni al."
     stageDirection: 
+    skippableUnseen: 0
     portraitSprite: {fileID: 0}
     panelArt: {fileID: 0}
   noteBackgroundSprite: {fileID: 0}

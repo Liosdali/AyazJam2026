@@ -42,7 +42,8 @@ namespace IstenmeyenMiras.Gameplay
             _clip = new ClipPlayer(Go);
         }
 
-        bool Hittable => Active && !Dead && _s != S.Dying && _s != S.Defeated && _invuln <= 0f && _lift < 8f;
+        /// <summary>True when a hit would land (melee uses it to pick the boss hit-stop).</summary>
+        public bool Hittable => Active && !Dead && _s != S.Dying && _s != S.Defeated && _invuln <= 0f && _lift < 8f;
         float CdMult => Phase >= 2 ? _def.phase2CooldownMult : 1f;
         Player P => L.Player;
 
@@ -56,7 +57,11 @@ namespace IstenmeyenMiras.Gameplay
                 // Kavanoz zırhı: armour takes the hit (bolt ×armorBoltMult), hp gets ×armorDamageTaken.
                 Armor -= h.ArmorDamage * (h.Kind == HitKind.Bolt ? _def.armorBoltMult : 1f);
                 Hp -= h.Damage * _def.armorDamageTaken;
-                if (Armor <= 0f) { Armor = 0f; Enter(S.Stagger); L.Burst(PlaceholderArt.Ring(24), Center, 0.4f, new Color(0.7f, 0.9f, 1f)); }
+                if (Armor <= 0f)
+                {
+                    Armor = 0f; Enter(S.Stagger); L.Burst(PlaceholderArt.Ring(24), Center, 0.4f, new Color(0.7f, 0.9f, 1f));
+                    if (h.FromPlayer && P != null && !P.Dead) P.AddMana(_d.Tuning.armorBreakMana); // A4 (design/gdd/dynamic-flow.md §3.5)
+                }
             }
             else Hp -= h.Damage;
             L.Burst(PlaceholderArt.Ring(5), Center + new Vector2(h.Dir.x * -10f, 0f), 0.12f, Color.white);
@@ -224,6 +229,7 @@ namespace IstenmeyenMiras.Gameplay
             Pos.x = _shadowX; _lift = 0f;
             var c = new Vector2(_shadowX, _groundY);
             L.Burst(PlaceholderArt.Ring(Mathf.RoundToInt(a.radius)), c, 0.3f, new Color(1f, 0.85f, 0.5f));
+            L.Feedback(0f, _d.Tuning.shakeSlamPx, _d.Tuning.shakeSlamDur); // slam landing shake, no hit-stop (design/gdd/dynamic-flow.md §3.4)
             if (Level.CircleBox(c, a.radius, P.Box)) P.Hurt(a.damage, a.deathCause, c, new Vector2(220f, -160f), true);
             for (int i = -1; i <= 1; i += 2)
             {
@@ -274,7 +280,7 @@ namespace IstenmeyenMiras.Gameplay
             bool lidOpen = Phase >= 2 || _s == S.Transition;
             AnimationClip clip = _s == S.Dying || _s == S.Defeated ? _def.defeatClip : _s == S.Transition ? _def.lidOpenClip
                 : _s == S.Throw || _s == S.Slam || _s == S.Spray ? _def.attackClip : Armor > 0f ? _def.armoredClip : _def.brokenClip;
-            if (!_clip.Play(clip, UnityEngine.Time.deltaTime) && Sr != null) Sr.sprite = PlaceholderArt.Golem(Armor > 0f, lidOpen);
+            if (!_clip.Play(clip, L.GameDt) && Sr != null) Sr.sprite = PlaceholderArt.Golem(Armor > 0f, lidOpen);
             if (Sr == null) return;
             Color c = Color.white;
             if (_s == S.Throw) { Go.transform.rotation = Quaternion.Euler(0f, 0f, -_facing * 8f); c = new Color(1f, 1f, 0.6f); } // arm raised telegraph

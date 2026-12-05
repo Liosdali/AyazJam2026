@@ -12,6 +12,7 @@ namespace IstenmeyenMiras
         public PlayerTuning playerTuning;
         public RunRules runRules;
         public WheelTuning wheelTuning;
+        public FlowTuning flowTuning;
         public WitchNotes witchNotes;
         public DialogueLibrary dialogue;
         public FloorDefinition[] floors = new FloorDefinition[0];

@@ -37,18 +37,31 @@ namespace IstenmeyenMiras.UI
             var bodyRt = UIKit.Rect(Root, "Body", Vector2.zero, Vector2.one, new Vector2(160f, 30f), new Vector2(-24f, -48f));
             _body = UIKit.Label(bodyRt, "", 23, UIColors.Ink, TextAnchor.UpperLeft);
             _body.verticalOverflow = VerticalWrapMode.Truncate; _body.lineSpacing = 1.05f;
+            _body.supportRichText = true; // the transparent-tail reveal relies on it
             var hintRt = UIKit.Rect(Root, "Hint", new Vector2(0f, 0f), new Vector2(1f, 0f), new Vector2(24f, 6f), new Vector2(-24f, 30f));
             _hint = UIKit.Label(hintRt, UIStrings.HintNext, 15, UIColors.InkSoft, TextAnchor.MiddleRight, FontStyle.Italic);
         }
 
-        /// <summary>Shows a bubble.</summary>
+        private DialogueLine _line;
+        private string _bodyRich = "";
+        private bool _withStage;
+        private int _shownVisible = -1;
+
+        /// <summary>Visible (non-tag) characters of the current body, for <see cref="TextReveal"/>. The stage direction is not typed.</summary>
+        public int VisibleLength { get; private set; }
+
+        /// <summary>Shows a bubble fully revealed; call <see cref="Reveal"/> afterwards for the typewriter.</summary>
         public void Set(Bubble b, string hint = null)
         {
             var line = b.Line;
             bool narrator = line == null || line.speaker == Speaker.Anlatici;
             _speaker.text = narrator ? "" : UIStrings.SpeakerName(line.speaker);
-            string text = narrator ? "<i>" + b.Text + "</i>" : b.Text;
-            _body.text = b.FirstOfLine ? UIKit.WithStage(line, text) : text;
+            _line = line;
+            _bodyRich = narrator ? "<i>" + b.Text + "</i>" : b.Text;
+            _withStage = b.FirstOfLine;
+            VisibleLength = RichReveal.VisibleLength(_bodyRich);
+            _shownVisible = -1;
+            Reveal(VisibleLength);
             _hint.text = hint ?? UIStrings.HintNext;
 
             Sprite portrait = line != null ? line.portraitSprite : null;
@@ -58,6 +71,19 @@ namespace IstenmeyenMiras.UI
                 _portrait.sprite = portrait != null ? portrait : UIKit.RoundSprite;
                 _portrait.color = portrait != null ? Color.white : PortraitColor(line.speaker);
             }
+        }
+
+        /// <summary>
+        /// Shows the first <paramref name="visible"/> body characters. The full text is always laid out and the tail is
+        /// transparent, so words never jump lines (design/gdd/dynamic-flow.md §3.11, engine notes REQUIRED 5).
+        /// </summary>
+        public void Reveal(int visible)
+        {
+            if (visible > VisibleLength) visible = VisibleLength;
+            if (visible == _shownVisible) return;
+            _shownVisible = visible;
+            string body = RichReveal.Apply(_bodyRich, visible);
+            _body.text = _withStage ? UIKit.WithStage(_line, body) : body;
         }
 
         private static Color PortraitColor(Speaker s) => s switch

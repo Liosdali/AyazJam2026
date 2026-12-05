@@ -216,6 +216,7 @@ namespace IstenmeyenMiras.EditorSetup
             if (db.playerTuning == null) db.playerTuning = AssetDatabase.LoadAssetAtPath<PlayerTuning>(DataRoot + "/PlayerTuning.asset");
             if (db.runRules == null) db.runRules = AssetDatabase.LoadAssetAtPath<RunRules>(DataRoot + "/RunRules.asset");
             if (db.wheelTuning == null) db.wheelTuning = AssetDatabase.LoadAssetAtPath<WheelTuning>(DataRoot + "/WheelTuning.asset");
+            if (db.flowTuning == null) db.flowTuning = AssetDatabase.LoadAssetAtPath<FlowTuning>(DataRoot + "/FlowTuning.asset");
             if (db.witchNotes == null) db.witchNotes = AssetDatabase.LoadAssetAtPath<WitchNotes>(DialogueRoot + "/WitchNotes.asset");
             if (db.dialogue == null) db.dialogue = AssetDatabase.LoadAssetAtPath<DialogueLibrary>(DialogueRoot + "/DialogueLibrary.asset");
             if (IsEmpty(db.floors)) db.floors = FindAll<FloorDefinition>();
