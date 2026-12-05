@@ -35,4 +35,5 @@ MonoBehaviour:
   telegraphSprite: {fileID: 0}
   attackClip: {fileID: 0}
   projectileSprite: {fileID: 21300000, guid: 2822c065841a88f48b53eed471a5f608, type: 3}
+  bodySprite: {fileID: 0}
   vfxClip: {fileID: 7400000, guid: db55898cd00d1ef4195b5cbd47113fb0, type: 2}

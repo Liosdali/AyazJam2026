@@ -5,7 +5,8 @@ namespace IstenmeyenMiras.Gameplay
     /// Legend: '#' solid · '.' empty · 'n' kambur beam (top 4 px solid, 12 px passage below) · 'x' stair step,
     /// solid after the boss dies · 'X' exit stairs zone · '@' player start · 'P' Patlayan Turşu · 'R' İksirli Fare ·
     /// 'J' Reçel Balçığı · 'V' fixed vinegar puddle · 'B' küflü şişe rafı (hangs under the ceiling) · 'L' (was lantern; ignored) ·
-    /// 'K' boss · 'o' hidden orb stash (one heal + one mana) · 'w' window backdrop ·
+    /// 'K' boss · 'o' hidden orb stash (one heal + one mana) · 'w' (was window; ignored) ·
+    /// 'F' framed wall portrait (FloorDefinition.wallPortraitSprite) ·
     /// hub only: 'H' hearth · 'C' Dede on his camp chair · 's' samovar · 'D' tower door.
     /// </summary>
     public static class FloorMaps
@@ -17,8 +18,8 @@ namespace IstenmeyenMiras.Gameplay
             "#......................................#",
             "#......................................#",
             "#......................................#",
-            "#..w...w...w...........................#",
             "#......................................#",
+            "#..............................F.......#",
             "#......................................#",
             "#......................................#",
             "#......................................#",

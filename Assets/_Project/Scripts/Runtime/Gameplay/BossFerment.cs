@@ -47,7 +47,8 @@ namespace IstenmeyenMiras.Gameplay
         bool _moveHit, _teleported;            // tongue/boomerang landed once; teleport jumped
         float _moveT, _moveDir;                // time into the attack's active part; its direction
         float[] _rainX = new float[0], _rainLand = new float[0];
-        SpriteRenderer _moveSr;                // tongue bar or boomerang lid
+        SpriteRenderer _moveSr;                // tongue body (or placeholder bar) or boomerang lid
+        SpriteRenderer _tipSr;                 // tongue tip
         readonly List<(DangerZone zone, float left)> _rainMarks = new List<(DangerZone, float)>(); // stay up until the drops land
 
         /// <summary>Any floor's boss: <paramref name="def"/> (null = Büyük Fermente) names its attacks by <see cref="AttackPattern"/>.</summary>
@@ -170,6 +171,7 @@ namespace IstenmeyenMiras.Gameplay
             if (_shadow != null) Object.Destroy(_shadow.gameObject); _shadow = null;
             if (_tele != null) Object.Destroy(_tele.gameObject); _tele = null;
             if (_moveSr != null) Object.Destroy(_moveSr.gameObject); _moveSr = null;
+            if (_tipSr != null) Object.Destroy(_tipSr.gameObject); _tipSr = null;
             _warn?.Destroy(); _warn = null;
             foreach (var m in _marks) m.Destroy();
             _marks.Clear();
@@ -444,15 +446,42 @@ namespace IstenmeyenMiras.Gameplay
             _moveT += dt;
             float reach = BossMoves.TongueReach(_moveT, outTime, tongueHold);
             var r = TongueRect(reach);
-            if (_moveSr == null) _moveSr = Vis.Sprite(L.Root, "Tongue", PlaceholderArt.Box("tongue", 8, 6, new Color(0.95f, 0.45f, 0.55f), new Color(0.55f, 0.15f, 0.25f), Vector2.zero), Order.Telegraph, r.position);
-            _moveSr.transform.position = Vis.ToWorld(r.position);
-            _moveSr.transform.localScale = new Vector3(Mathf.Max(0.01f, r.width / 8f), r.height / 6f, 1f);
+            DrawTongue(a, r);
             if (!_moveHit && reach > 0f && r.Overlaps(P.Box))
             {
                 _moveHit = true;
                 P.Hurt(a.damage, a.deathCause, P.Center + new Vector2(_moveDir * 20f, 0f), new Vector2(a.secondarySpeed, -60f), false); // knock from beyond Torun: pulled in
             }
             if (_moveT >= outTime * 2f + tongueHold) { _cd[a] = a.cooldown * CdMult; Enter(S.Walk); }
+        }
+
+        /// <summary>
+        /// Tongue art over exactly the hurt band <paramref name="r"/>: the body sprite stretched from the mouth, the tip
+        /// sprite (as tall as the band) at the far end, both flipped for a left lick. Pink bar when the art is missing.
+        /// </summary>
+        void DrawTongue(AttackDefinition a, Rect r)
+        {
+            if (a.bodySprite == null || a.projectileSprite == null)
+            {
+                if (_moveSr == null) _moveSr = Vis.Sprite(L.Root, "Tongue", PlaceholderArt.Box("tongue", 8, 6, new Color(0.95f, 0.45f, 0.55f), new Color(0.55f, 0.15f, 0.25f), Vector2.zero), Order.Telegraph, r.position);
+                _moveSr.transform.position = Vis.ToWorld(r.position);
+                _moveSr.transform.localScale = new Vector3(Mathf.Max(0.01f, r.width / 8f), r.height / 6f, 1f);
+                return;
+            }
+            if (_moveSr == null) _moveSr = Vis.Sprite(L.Root, "TongueBody", a.bodySprite, Order.Telegraph, r.center);
+            if (_tipSr == null) _tipSr = Vis.Sprite(L.Root, "TongueTip", a.projectileSprite, Order.Telegraph, r.center);
+            Vis.FitHeight(_tipSr, r.height);
+            float tipW = r.height * a.projectileSprite.rect.width / a.projectileSprite.rect.height;
+            tipW = Mathf.Min(tipW, r.width);
+            float tipX = _moveDir >= 0f ? r.xMax - tipW * 0.5f : r.xMin + tipW * 0.5f;
+            _tipSr.flipX = _moveDir < 0f;
+            _tipSr.transform.position = Vis.ToWorld(new Vector2(tipX, r.center.y) + Vis.CentreOffset(_tipSr, r.height));
+            float bodyW = Mathf.Max(0f, r.width - tipW);
+            float bodyX = _moveDir >= 0f ? r.xMin + bodyW * 0.5f : r.xMax - bodyW * 0.5f;
+            var bs = a.bodySprite.bounds.size;   // world units
+            _moveSr.enabled = bodyW > 0.5f;
+            _moveSr.transform.localScale = new Vector3(Mathf.Max(0.001f, bodyW / TileWorld.Tile / bs.x), r.height / TileWorld.Tile / bs.y, 1f);
+            _moveSr.transform.position = Vis.ToWorld(new Vector2(bodyX, r.center.y));
         }
 
         /// <summary>Çorba Taşması: after the warning the floor becomes the flood hazard for hazardLifetime s; counters stay dry.</summary>

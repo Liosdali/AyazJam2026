@@ -78,6 +78,8 @@ namespace IstenmeyenMiras
         [Header("Görsel")]
         public Sprite backgroundSprite;
         public Sprite windowBackdropSprite;
+        /// <summary>Framed picture hung on the wall at the map's 'F' glyph (hub: the seal, captioned AYAZJAM).</summary>
+        public Sprite wallPortraitSprite;
         public Sprite bannerSprite;
         [Tooltip("Kapalı boss kapısı (pivot: alt orta, kapı aralığının alt ortasına konur). Boşsa yer tutucu çizilir.")]
         public Sprite bossDoorSprite;

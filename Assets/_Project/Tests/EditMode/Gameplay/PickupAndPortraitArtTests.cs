@@ -27,6 +27,23 @@ namespace IstenmeyenMiras.Tests
         }
 
         [Test]
+        public void FrogTongue_HasTipAndBodySprites()
+        {
+            var a = AssetDatabase.LoadAssetAtPath<AttackDefinition>("Assets/_Project/Data/Enemies/atk_long_tongue.asset");
+            Assert.IsNotNull(a);
+            Assert.IsNotNull(a.projectileSprite, "tongue tip");
+            Assert.IsNotNull(a.bodySprite, "tongue body");
+        }
+
+        [Test]
+        public void Hub_HangsTheSealPortraitOnTheWall()
+        {
+            var hub = AssetDatabase.LoadAssetAtPath<FloorDefinition>("Assets/_Project/Data/Floors/floor0_hub.asset");
+            Assert.IsNotNull(hub.wallPortraitSprite, "wallPortraitSprite");
+            Assert.IsTrue(System.Array.Exists(IstenmeyenMiras.Gameplay.FloorMaps.Hub, row => row.Contains("F")), "hub map has an 'F'");
+        }
+
+        [Test]
         public void EverySpeakerLine_HasAPortrait()
         {
             int speakerLines = 0;

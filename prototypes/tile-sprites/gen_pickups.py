@@ -1,6 +1,6 @@
 # PROTOTYPE - NOT FOR PRODUCTION
 """Heal/mana orb sprites and Dede's dialogue portrait (cropped from his sit-idle frame).
-Run: python gen_pickups.py -> out/orb_heal.png, out/orb_mana.png, out/portrait_dede.png
+Run: python gen_pickups.py -> out/orb_heal.png, out/orb_mana.png, out/portrait_*.png, out/frog_tongue_body.png, out/frog_tongue_tip.png
 """
 import os, struct, zlib
 from gen_tiles import Canvas, hx, mix, OUT
@@ -148,12 +148,47 @@ def portrait_seal():
     return framed(lambda x, y: art.get(x, y), 48, hx("9fd4f0"), hx("3c78b4"))
 
 
+# Prenses Bekleyen's tongue, colours sampled from prenses_tongue_01.png. The body is uniform along x so the game
+# can stretch it to any reach without blurring pixels; the tip faces right (the game flips it for a left lick).
+T_LINE, T_SHADE, T_BASE, T_HI, T_GROOVE = hx("5a1a2a"), hx("b04858"), hx("e47578"), hx("f6a8aa"), hx("c0505e")
+TONGUE_ROWS = [T_LINE, T_HI, T_BASE, T_BASE, T_GROOVE, T_BASE, T_SHADE, T_SHADE, T_LINE, None]   # 10 px: the game band height
+
+
+def tongue_body():
+    c = Canvas(4, len(TONGUE_ROWS), wrap_y=False)
+    for y, col in enumerate(TONGUE_ROWS):
+        if col:
+            for x in range(4): c.set(x, y, col)
+    return c
+
+
+def tongue_tip():
+    """12x10: the body's stripes run in from the left and end in a round, sticky bulb."""
+    W, H = 12, len(TONGUE_ROWS)
+    c = Canvas(W, H, wrap_y=False)
+    cx, cy, r = 6.5, 5.0, 5.0
+    for y in range(H):
+        for x in range(W):
+            d = ((x + 0.5 - cx) ** 2 + (y + 0.5 - cy) ** 2) ** 0.5
+            if x < 6 and TONGUE_ROWS[y]: c.set(x, y, TONGUE_ROWS[y]); continue
+            if d > r: continue
+            if d > r - 1.0: c.set(x, y, T_LINE); continue
+            shade = (y + 0.5 - cy) / r          # light from above
+            col = T_HI if shade < -0.45 else T_BASE if shade < 0.35 else T_SHADE
+            c.set(x, y, col)
+    c.set(8, 2, hx("fff0f0")); c.set(9, 2, hx("fff0f0"))                # wet glint
+    for x in range(6, 9): c.set(x, 4, mix(T_GROOVE, T_BASE, (x - 5) / 4))    # groove fades out in the bulb
+    return c
+
+
 PORTRAITS = {"dede": portrait_dede, "torun": portrait_torun, "cadi": portrait_cadi, "fok": portrait_seal}
 
 
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     heal_orb().save(os.path.join(OUT, "orb_heal.png"))
+    tongue_body().save(os.path.join(OUT, "frog_tongue_body.png"))
+    tongue_tip().save(os.path.join(OUT, "frog_tongue_tip.png"))
     mana_orb().save(os.path.join(OUT, "orb_mana.png"))
     pics = {k: f() for k, f in PORTRAITS.items()}
     for k, pic in pics.items(): pic.save(os.path.join(OUT, f"portrait_{k}.png"))

@@ -94,7 +94,7 @@ namespace IstenmeyenMiras.EditorSetup
             var princess = Boss("waiting_princess", "Prenses Bekleyen", 750, 160, Color.white, new Vector2(52, 40), 1f,
             // Prenses Bekleyen: a long low tongue across the room (stand on a lily pad, 2 tiles up, or jump it) and a leap
             // to the far side with ground waves.
-                Atk("long_tongue", AttackPattern.Tongue, a => { a.phases = new[] { 1, 2 }; a.telegraph = 0.8f; a.damage = 16f; a.range = 400f; a.radius = 2f; a.secondaryHeight = 16f; a.projectileSpeed = 1400f; a.secondarySpeed = 160f; a.cooldown = 4f; a.deathCause = DeathCause.Bite; }),
+                Atk("long_tongue", AttackPattern.Tongue, a => { a.phases = new[] { 1, 2 }; a.telegraph = 0.8f; a.damage = 16f; a.range = 400f; a.radius = 6f; a.secondaryHeight = 10f; /* 6..16 px up: the frog's mouth line */ a.projectileSpeed = 1400f; a.secondarySpeed = 160f; a.cooldown = 4f; a.deathCause = DeathCause.Bite; }),
                 Atk("lily_leap", AttackPattern.Leap, a => { a.phases = new[] { 1, 2 }; a.telegraph = 0.9f; a.damage = 22f; a.radius = 40f; a.cooldown = 6f; a.secondaryDamage = 10f; a.secondarySpeed = 140f; a.secondaryHeight = 12f; a.deathCause = DeathCause.Splash; }),
                 Atk("pond_throw", AttackPattern.Throw, a => { a.phases = new[] { 1, 2 }; a.telegraph = 0.7f; a.damage = 12f; a.cooldown = 3.5f; a.projectileCount = 4; a.spread = 56f; a.hazardSpawn = moss; a.hazardSize = 16f; a.hazardLifetime = 6f; a.deathCause = DeathCause.Splash; }));
             var cauldron = Boss("angry_cauldron", "Fokurdayan Baba", 820, 220, Color.white, new Vector2(48, 54), 1f,
@@ -271,11 +271,11 @@ namespace IstenmeyenMiras.EditorSetup
 
         static Texture2D LoadTex(string rel) => AssetDatabase.LoadAssetAtPath<Texture2D>($"Assets/_Project/Art/Sprites/{rel}.png");
 
-        static void Vfx(string attackId, AnimationClip clip, Sprite projectile = null)
+        static void Vfx(string attackId, AnimationClip clip, Sprite projectile = null, Sprite body = null)
         {
             var a = Load<AttackDefinition>($"{Enemies}/atk_{attackId}.asset");
             if (a == null) { Debug.LogWarning("[TowerContent] no attack " + attackId); return; }
-            a.vfxClip = clip; if (projectile != null) a.projectileSprite = projectile;
+            a.vfxClip = clip; if (projectile != null) a.projectileSprite = projectile; if (body != null) a.bodySprite = body;
             EditorUtility.SetDirty(a);
         }
 
@@ -319,7 +319,7 @@ namespace IstenmeyenMiras.EditorSetup
             Vfx("stamp_rain", stampHit, LoadSprite("Bosses/Cut/muhurdar_fx_01")); Vfx("ink_throw", ink, LoadSprite("Fx/Cut/fx_ink_splash_02")); Vfx("paper_gust", null);
             BossBreakFx("stamp_master", shield);
             // Prenses Bekleyen
-            Vfx("lily_leap", waterShock); Vfx("pond_throw", wave, LoadSprite("Bosses/Cut/prenses_splash_01")); Vfx("long_tongue", null);
+            Vfx("lily_leap", waterShock); Vfx("pond_throw", wave, LoadSprite("Bosses/Cut/prenses_splash_01")); Vfx("long_tongue", null, LoadSprite("Bosses/Cut/frog_tongue_tip"), LoadSprite("Bosses/Cut/frog_tongue_body"));
             // Fokurdayan Baba
             Vfx("soup_throw", purple, LoadSprite("Fx/Cut/fx_purple_soup_04")); Vfx("soup_flood", soup); Vfx("lid_boomerang", null, LoadSprite("Enemies/Cut/lid_fly_01"));
             BossBreakFx("angry_cauldron", ingredient);

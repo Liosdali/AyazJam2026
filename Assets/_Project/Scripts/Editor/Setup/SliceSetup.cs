@@ -501,7 +501,8 @@ namespace IstenmeyenMiras.EditorSetup
             hub.wallTileArt = LoadSprite("Tiles/Cut/tile_kiler_wall");
             hub.floorTileArt = LoadSprite("Tiles/Floors/floor_hub");          // floorboards + rug (prototypes/tile-sprites)
             hub.tileTint = Color.white;
-            hub.windowBackdropSprite = LoadSprite("Tiles/Windows/window_hub");   // cottage window, curtains
+            hub.windowBackdropSprite = LoadSprite("Tiles/Windows/window_hub");   // cottage window, curtains (no longer drawn)
+            hub.wallPortraitSprite = AssetDatabase.LoadAssetAtPath<Sprite>(SpriteRoot + "/UI/Portraits/portrait_fok.png");   // seal over the hearth, captioned AYAZJAM
             hub.foundationSprite = LoadSprite("Tiles/Foundations/foundation_hub");
             hub.npcIdleClip = Clip("Dede/sit_idle", 2f, true, P("dede_sit_idle_01"), P("dede_sit_idle_02"));
             Clip("Dede/make_tea", 4f, true, P("dede_make_tea_01"), P("dede_make_tea_02"));

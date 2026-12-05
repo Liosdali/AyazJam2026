@@ -111,7 +111,7 @@ namespace IstenmeyenMiras.Gameplay
             _front = MakeTilemap(gridGo.transform, "Front", Order.Tile);
             var solid = new Tile[3]; var bg = new Tile[3];
             for (int i = 0; i < 3; i++) { solid[i] = MakeTile(PlaceholderArt.Brick(i, false)); bg[i] = MakeTile(PlaceholderArt.Brick(i, true)); }
-            var beam = MakeTile(PlaceholderArt.Beam); var windowArt = Art != null ? Art.windowBackdropSprite : null; var window = MakeTile(PlaceholderArt.Window());
+            var beam = MakeTile(PlaceholderArt.Beam);
             _stepTile = MakeTile(PlaceholderArt.Step);
             // Art backdrop: parallax layers replace the brick back tiles (windows stay); the front tiles take the art tint.
             bool parallax = BuildParallax();
@@ -122,8 +122,7 @@ namespace IstenmeyenMiras.Gameplay
                     char c = Map.At(x, row);
                     var cell = new Vector3Int(x, Map.Height - 1 - row, 0);
                     int v = (x * 7 + row * 13) % 3;
-                    if (c == 'w') { if (windowArt != null) PlaceWindow(windowArt, x, row); else back.SetTile(cell, window); }
-                    else if (!parallax) back.SetTile(cell, bg[v]);
+                    if (!parallax) back.SetTile(cell, bg[v]);   // 'w' windows removed (user request 2026-12-06)
                     if (c == '#') _front.SetTile(cell, ArtTile(x, row) ?? solid[v]);
                     else if (c == 'n') _front.SetTile(cell, beam);
                 }
@@ -138,17 +137,15 @@ namespace IstenmeyenMiras.Gameplay
         /// map position, so neighbours continue the picture; the top two tiles of a surface use the top strips of
         /// <see cref="FloorDefinition.floorTileArt"/>. Null when the floor has no tile art (placeholder bricks).
         /// </summary>
-        /// <summary>
-        /// The floor's themed window sprite on a map 'w' cell: centred on the cell, its top half a tile above the
-        /// cell's top (every 'w' has at least one free tile above and several below, see FloorMaps).
-        /// </summary>
-        void PlaceWindow(Sprite art, int x, int row)
+        /// <summary>Portrait drawn 32 px across, centred on the 'F' cell, with the jam's name above it (hub: the seal).</summary>
+        void PlacePortrait(Sprite art, Vector2 centre)
         {
-            var c = Map.TileCenter(x, row);
-            float top = c.y + TileWorld.Tile * 0.5f + TileWorld.Tile * 0.5f;
-            var r = art.rect; var pv = art.pivot;   // pivot in sprite px from its bottom-left
-            var pos = new Vector2(c.x - r.width * 0.5f + pv.x, top - r.height + pv.y);
-            Vis.Sprite(Root, "Window", art, Order.BackTile, pos);
+            const float size = 32f;
+            var sr = Vis.Sprite(Root, "WallPortrait", art, Order.Prop, centre);
+            Vis.FitHeight(sr, size);
+            sr.transform.position = Vis.ToWorld(centre + Vis.CentreOffset(sr, size));
+            // Vis.Text draws far smaller than its pxHeight (9 gave ~1.5 px on screen), so the caption asks for 40.
+            Vis.Text(Root, UI.UIStrings.JamName, centre + new Vector2(0f, size * 0.5f + 2f), 40f, new Color(1f, 0.93f, 0.75f));
         }
 
         Tile ArtTile(int x, int row)
@@ -418,6 +415,9 @@ namespace IstenmeyenMiras.Gameplay
                         case 'J': AddEnemy(new JamSlime(this, Data.Slime, bottom)); break;
                         case 'V': SpawnZone(Data.Puddle, bottom, Data.Puddle.size.x > 0f ? Data.Puddle.size.x : 48f, 0f); break;
                         case 'B': _shelves.Add(new BottleShelf(this, Data.BottleShelf, bottom + new Vector2(0f, TileWorld.Tile))); break;
+                        case 'F':
+                            if (Art != null && Art.wallPortraitSprite != null) PlacePortrait(Art.wallPortraitSprite, Map.TileCenter(x, row));
+                            break;
                         case 'L': break;   // lanterns removed (user request 2026-12-05); old maps still carry the glyph
                         case 'K': Boss = new BossFerment(this, Data, bottom, Floor != null ? Floor.bossDefinition : null); break;
                         case 'o':

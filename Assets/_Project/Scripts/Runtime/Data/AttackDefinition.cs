@@ -44,6 +44,8 @@ namespace IstenmeyenMiras
         public Sprite telegraphSprite;
         public AnimationClip attackClip;
         public Sprite projectileSprite;
+        /// <summary>Tongue: stretched body drawn from the mouth up to <see cref="projectileSprite"/> (the tip). Art faces right.</summary>
+        public Sprite bodySprite;
         public AnimationClip vfxClip;
 
         /// <summary>True when this attack is usable in the given phase.</summary>

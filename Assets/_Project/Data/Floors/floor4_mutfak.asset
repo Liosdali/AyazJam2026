@@ -74,6 +74,7 @@ MonoBehaviour:
   sliceEnd: 0
   backgroundSprite: {fileID: 0}
   windowBackdropSprite: {fileID: 21300000, guid: 85cec424b2df2d94c9894daba0936969, type: 3}
+  wallPortraitSprite: {fileID: 0}
   bannerSprite: {fileID: 0}
   bossDoorSprite: {fileID: 0}
   parallaxLayers:

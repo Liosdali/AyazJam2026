@@ -19,7 +19,7 @@ MonoBehaviour:
   telegraphLock: 0
   damage: 16
   cooldown: 4
-  radius: 2
+  radius: 6
   coneAngle: 0
   range: 400
   projectileCount: 0
@@ -30,9 +30,10 @@ MonoBehaviour:
   hazardLifetime: 0
   secondaryDamage: 0
   secondarySpeed: 160
-  secondaryHeight: 16
+  secondaryHeight: 10
   deathCause: 2
   telegraphSprite: {fileID: 0}
   attackClip: {fileID: 0}
-  projectileSprite: {fileID: 0}
+  projectileSprite: {fileID: 21300000, guid: e3df7299300e768429f310e75af79bf2, type: 3}
+  bodySprite: {fileID: 21300000, guid: d4f74b4ebaaa25942b3f8bcd8ab029b5, type: 3}
   vfxClip: {fileID: 0}
