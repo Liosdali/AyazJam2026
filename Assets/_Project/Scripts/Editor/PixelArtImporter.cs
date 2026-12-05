@@ -21,6 +21,9 @@ namespace IstenmeyenMiras.Editor
             if (importer == null || !importer.importSettingsMissing) return;
 
             importer.textureType = TextureImporterType.Sprite;
+            // Single: the sprite always covers the whole image. Unity 6 defaulted new files to Multiple, whose stored rect
+            // outlives a resize and then drops the sprite (floor foundations, 2026-12-05).
+            importer.spriteImportMode = SpriteImportMode.Single;
             importer.spritePixelsPerUnit = PixelsPerUnit;
             importer.filterMode = FilterMode.Point;
             importer.textureCompression = TextureImporterCompression.Uncompressed;

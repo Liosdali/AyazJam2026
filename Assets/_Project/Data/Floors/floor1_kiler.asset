@@ -68,7 +68,7 @@ MonoBehaviour:
   dedeDialogue: {fileID: 11400000, guid: d823f8fe790cc98438edf522e065b346, type: 2}
   sliceEnd: 0
   backgroundSprite: {fileID: 21300000, guid: f61a5c6e2ff6430408105af2e190c871, type: 3}
-  windowBackdropSprite: {fileID: -3970033701222485838, guid: f0a454fdef16b84448fdff977eaf63ef, type: 3}
+  windowBackdropSprite: {fileID: 21300000, guid: f0a454fdef16b84448fdff977eaf63ef, type: 3}
   bannerSprite: {fileID: 0}
   bossDoorSprite: {fileID: 0}
   parallaxLayers:
@@ -93,13 +93,13 @@ MonoBehaviour:
     repeatYPx: 320
     grounded: 1
     tint: {r: 0.7, g: 0.68, b: 0.68, a: 1}
-  foundationSprite: {fileID: 0}
-  stepSprite: {fileID: -1436626094894324041, guid: 30a3bcb74f15b4c4cb2db82fe0834fca, type: 3}
-  stepTopSprite: {fileID: 1100042429610028044, guid: 9558b835ddfdb764091414a63dad5fdd, type: 3}
-  exitSprite: {fileID: 3571715725011963239, guid: 25ef2d984278e2f4c94a3cb05905c427, type: 3}
+  foundationSprite: {fileID: 21300000, guid: c3b0bbe300735b94b9ea1092eeef7c13, type: 3}
+  stepSprite: {fileID: 21300000, guid: 30a3bcb74f15b4c4cb2db82fe0834fca, type: 3}
+  stepTopSprite: {fileID: 21300000, guid: 9558b835ddfdb764091414a63dad5fdd, type: 3}
+  exitSprite: {fileID: 21300000, guid: 25ef2d984278e2f4c94a3cb05905c427, type: 3}
   tileTint: {r: 1, g: 1, b: 1, a: 1}
   wallTileArt: {fileID: 3294311807287940388, guid: 02f3ed9cd14758442a8f4cf277071ae9, type: 3}
-  floorTileArt: {fileID: -315697553493352691, guid: d48bdb444d677c141887f9be54a10386, type: 3}
+  floorTileArt: {fileID: 21300000, guid: d48bdb444d677c141887f9be54a10386, type: 3}
   npcIdleClip: {fileID: 0}
   hearthSprite: {fileID: 0}
   samovarSprite: {fileID: 0}
