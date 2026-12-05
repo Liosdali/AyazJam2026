@@ -42,7 +42,6 @@ namespace IstenmeyenMiras.Gameplay
         readonly List<BottleShelf> _shelves = new List<BottleShelf>();
         readonly List<Fx> _fx = new List<Fx>();
         readonly List<(Vector2 pos, TextMesh text)> _markers = new List<(Vector2, TextMesh)>();
-        public readonly List<Vector2> Lanterns = new List<Vector2>();
 
         public Rect ArenaPx;
         /// <summary>Boss-room seal (user decision B). Disabled when the floor has no <c>bossDoor</c>.</summary>
@@ -112,7 +111,7 @@ namespace IstenmeyenMiras.Gameplay
             _front = MakeTilemap(gridGo.transform, "Front", Order.Tile);
             var solid = new Tile[3]; var bg = new Tile[3];
             for (int i = 0; i < 3; i++) { solid[i] = MakeTile(PlaceholderArt.Brick(i, false)); bg[i] = MakeTile(PlaceholderArt.Brick(i, true)); }
-            var beam = MakeTile(PlaceholderArt.Beam); var window = MakeTile(Vis.Pick(Floor != null ? Floor.windowBackdropSprite : null, PlaceholderArt.Window()));
+            var beam = MakeTile(PlaceholderArt.Beam); var windowArt = Art != null ? Art.windowBackdropSprite : null; var window = MakeTile(PlaceholderArt.Window());
             _stepTile = MakeTile(PlaceholderArt.Step);
             // Art backdrop: parallax layers replace the brick back tiles (windows stay); the front tiles take the art tint.
             bool parallax = BuildParallax();
@@ -123,7 +122,7 @@ namespace IstenmeyenMiras.Gameplay
                     char c = Map.At(x, row);
                     var cell = new Vector3Int(x, Map.Height - 1 - row, 0);
                     int v = (x * 7 + row * 13) % 3;
-                    if (c == 'w') back.SetTile(cell, window);
+                    if (c == 'w') { if (windowArt != null) PlaceWindow(windowArt, x, row); else back.SetTile(cell, window); }
                     else if (!parallax) back.SetTile(cell, bg[v]);
                     if (c == '#') _front.SetTile(cell, ArtTile(x, row) ?? solid[v]);
                     else if (c == 'n') _front.SetTile(cell, beam);
@@ -139,6 +138,19 @@ namespace IstenmeyenMiras.Gameplay
         /// map position, so neighbours continue the picture; the top two tiles of a surface use the top strips of
         /// <see cref="FloorDefinition.floorTileArt"/>. Null when the floor has no tile art (placeholder bricks).
         /// </summary>
+        /// <summary>
+        /// The floor's themed window sprite on a map 'w' cell: centred on the cell, its top half a tile above the
+        /// cell's top (every 'w' has at least one free tile above and several below, see FloorMaps).
+        /// </summary>
+        void PlaceWindow(Sprite art, int x, int row)
+        {
+            var c = Map.TileCenter(x, row);
+            float top = c.y + TileWorld.Tile * 0.5f + TileWorld.Tile * 0.5f;
+            var r = art.rect; var pv = art.pivot;   // pivot in sprite px from its bottom-left
+            var pos = new Vector2(c.x - r.width * 0.5f + pv.x, top - r.height + pv.y);
+            Vis.Sprite(Root, "Window", art, Order.BackTile, pos);
+        }
+
         Tile ArtTile(int x, int row)
         {
             if (Art == null || Art.wallTileArt == null) return null;
@@ -326,7 +338,6 @@ namespace IstenmeyenMiras.Gameplay
                 {
                     SpawnOrb(true, bottom + new Vector2(-3f, 0f), Vector2.zero).Life = float.MaxValue;
                     SpawnOrb(false, bottom + new Vector2(3f, 0f), Vector2.zero).Life = float.MaxValue;
-                    AddLantern(bottom + new Vector2(0f, 8f));
                 }
                 return true;
             }
@@ -384,7 +395,7 @@ namespace IstenmeyenMiras.Gameplay
                         case 'J': AddEnemy(new JamSlime(this, Data.Slime, bottom)); break;
                         case 'V': SpawnZone(Data.Puddle, bottom, Data.Puddle.size.x > 0f ? Data.Puddle.size.x : 48f, 0f); break;
                         case 'B': _shelves.Add(new BottleShelf(this, Data.BottleShelf, bottom + new Vector2(0f, TileWorld.Tile))); break;
-                        case 'L': AddLantern(Map.TileCenter(x, row)); break;
+                        case 'L': break;   // lanterns removed (user request 2026-12-05); old maps still carry the glyph
                         case 'K': Boss = new BossFerment(this, Data, bottom, Floor != null ? Floor.bossDefinition : null); break;
                         case 'o':
                             SpawnOrb(true, bottom + new Vector2(-3f, 0f), Vector2.zero).Life = float.MaxValue;
@@ -393,7 +404,6 @@ namespace IstenmeyenMiras.Gameplay
                         case 'X': _exitPx = _hasExit ? Rect.MinMaxRect(Mathf.Min(_exitPx.xMin, bottom.x - 8f), Mathf.Min(_exitPx.yMin, bottom.y), Mathf.Max(_exitPx.xMax, bottom.x + 8f), Mathf.Max(_exitPx.yMax, bottom.y + 16f)) : new Rect(bottom.x - 8f, bottom.y, 16f, 16f); _hasExit = true; break;
                         case 'H':
                             Vis.Sprite(Root, "Hearth", Vis.Pick(Art != null ? Art.hearthSprite : null, PlaceholderArt.Hearth), Order.Prop, bottom);
-                            AddLantern(bottom + new Vector2(0f, 8f));
                             break;
                         case 's':
                             if (Art == null || Art.npcIdleClip == null) Vis.Sprite(Root, "Samovar", Vis.Pick(Art != null ? Art.samovarSprite : null, PlaceholderArt.Samovar), Order.Prop, bottom);
@@ -426,15 +436,6 @@ namespace IstenmeyenMiras.Gameplay
                 }
             BuildDressing(start);
             Player = new Player(this, start);
-        }
-
-        void AddLantern(Vector2 c)
-        {
-            Lanterns.Add(c);
-            Vis.Sprite(Root, "Lantern", PlaceholderArt.Lantern, Order.Lantern, c);
-            float r = Floor != null && Floor.lanternRadius > 0f ? Floor.lanternRadius : 64f;
-            var glow = Vis.Sprite(Root, "LanternGlow", PlaceholderArt.Glow("lanternGlow", 32, new Color(1f, 0.75f, 0.35f, 0.35f)), Order.Lantern, c);
-            glow.transform.localScale = Vector3.one * (r / 32f);
         }
 
         void BuildMarkers()

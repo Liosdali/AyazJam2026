@@ -107,28 +107,29 @@ namespace IstenmeyenMiras.EditorSetup
             BossArt(witch, "cadi", idle: "cadi_idle_01", broken: new[] { "cadi_caffein_01", "cadi_frantic_01" }, attack: "cadi_throw_01", transition: "cadi_coffee_01", defeat: "cadi_defeat_01", fx: null);
 
             // ---- floors: arenas and doors match layouts.py boss_room (door column, 6-tile doorway) ----
-            var wall = LoadSprite("Tiles/Cut/tile_kiler_wall"); var floorArt = LoadSprite("Tiles/Cut/tile_kiler_floor");
+            // Each floor's own tile art (prototypes/tile-sprites): wall_* tiles seamlessly, floor_* is the 2-tile surface strip.
+            Sprite FW(string k) => LoadSprite("Tiles/Floors/wall_" + k); Sprite FF(string k) => LoadSprite("Tiles/Floors/floor_" + k);
             Sprite T(string n) => LoadSprite("Tiles/Cut/" + n);
             Sprite P(string n) => LoadSprite("Props/Cut/" + n);
             var violet = new Color(0.8f, 0.7f, 1f);
             Floor(2, "floor2_burokrasi", "Lanet Bürokrasi ve Arşiv", new Vector2Int(139, 40), new RectInt(105, 0, 34, 18), new RectInt(105, 10, 1, 6), stamper,
-                new Color(0.82f, 0.84f, 0.95f), wall, floorArt, 0.15f,
+                Color.white, FW("burokrasi"), FF("burokrasi"), 0.15f,
                 new[] { Wall(T("bg_burokrasi_wall"), 0.8f, 128f, Color.white) }.Concat(Mid(T("bg_burokrasi_mid"), 0.35f, 64f, Color.white, 36, 28, 18)).ToArray(),
                 new[] { D(P("prop_archive_shelves"), 14, 6), D(P("prop_paperwork_desk"), 24, 8), D(P("prop_bookcase"), 30, 8), D(P("prop_bureaucracy_canteen"), 36, 10) },
                 G('F', file), G('Z', staple), G('I', pen), G('M', null, stamp), G('Q', null, belt), G('N'), G('T'));
             Floor(3, "floor3_teraryum", "Teraryum", new Vector2Int(140, 40), new RectInt(106, 10, 34, 19), new RectInt(106, 21, 1, 6), princess,
-                new Color(0.65f, 0.95f, 0.7f), wall, floorArt, 0.18f,
+                Color.white, FW("teraryum"), FF("teraryum"), 0.18f,
                 new[] { Wall(T("bg_teraryum_far"), 0.75f, 128f, new Color(0.9f, 1f, 0.9f)) }
                     .Concat(Mid(T("bg_teraryum_mid"), 0.35f, 56f, Color.white, 12, 16, 22, 36)).ToArray(), // bg_teraryum_wall left out: its glass panes are baked checkerboard
                 new[] { D(P("prop_frog_course_barrier"), 22, 6), D(P("prop_pots_broken"), 16, 6), D(P("prop_grave_pit"), 40, 10) },
                 G('F', frog), G('S', pot), G('U', broom), G('m', null, moss), G('y', null, vine), G('c', null, pollen));
             Floor(4, "floor4_mutfak", "Mutfak", new Vector2Int(138, 40), new RectInt(104, 21, 34, 19), new RectInt(104, 32, 1, 6), cauldron,
-                new Color(1f, 0.78f, 0.62f), wall, floorArt, 0.18f,
+                Color.white, FW("mutfak"), FF("mutfak"), 0.18f,
                 new[] { Wall(T("bg_mutfak_wall"), 0.8f, 128f, Color.white) }.Concat(Mid(T("bg_mutfak_mid"), 0.35f, 72f, Color.white, 10, 24, 38)).ToArray(),
                 new[] { D(P("prop_cauldron"), 20, 6), D(P("prop_broken_jars"), 14, 5), D(P("prop_pots_broken"), 22, 6) },
                 G('U', pin), G('A', pepper), G('Z', lid), G('S', null, steam));
             Floor(5, "floor5_cadi_odasi", "Uykusuz Cadının Yatak Odası", new Vector2Int(110, 40), new RectInt(0, 0, 34, 19), new RectInt(33, 11, 1, 6), witch,
-                new Color(0.82f, 0.72f, 1f), wall, floorArt, 0.1f,
+                Color.white, FW("cadi"), FF("cadi"), 0.1f,
                 new[] { Wall(T("bg_mutfak_wall"), 0.8f, 128f, violet) }.Concat(Mid(T("bg_mutfak_mid"), 0.35f, 72f, violet, 36, 17)).ToArray(), // the kitchen at night
                 new[] { D(P("prop_bookcase"), 16, 5), D(P("prop_chest_closed"), 34, 8), D(P("prop_pots_broken"), 24, 8) },
                 G('Y', pillow), G('T', slipper), G('G', ghost), G('F', null, null, true, P("prop_fireplace")), G('S'));
@@ -375,7 +376,8 @@ namespace IstenmeyenMiras.EditorSetup
             f.floorIndex = index; f.displayName = name; f.sizeTiles = size; f.bossArena = arena; f.bossDoor = door; f.bossViewHeightTiles = 17f;
             f.bossDefinition = boss; f.glyphs = glyphs; f.sliceEnd = index == 5;
             f.wallTileArt = wall; f.floorTileArt = floorArt; f.tileTint = tint;
-            f.ambientBrightness = ambient; f.lanternRadius = 48f;
+            f.windowBackdropSprite = LoadSprite("Tiles/Windows/window_" + file.Substring(file.IndexOf('_') + 1).Replace("_odasi", ""));
+            f.ambientBrightness = ambient;
             f.parallaxLayers = layers; f.dressing = dressing;
             EditorUtility.SetDirty(f);
         }

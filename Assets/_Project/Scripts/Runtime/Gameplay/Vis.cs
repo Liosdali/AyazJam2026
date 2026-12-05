@@ -6,7 +6,7 @@ namespace IstenmeyenMiras.Gameplay
     public static class Order
     {
         public const int Backdrop = -20, BackTile = -10, Tile = 0, Prop = 5, Hazard = 8, Enemy = 10, Boss = 12, Player = 20,
-            Projectile = 25, Darkness = 100, Lantern = 101, Telegraph = 110, Text = 120;
+            Projectile = 25, Darkness = 100, Telegraph = 110, Text = 120;
     }
 
     /// <summary>Small helpers for code-built visuals. Positions are in world px; transforms use 16 px per unit.</summary>

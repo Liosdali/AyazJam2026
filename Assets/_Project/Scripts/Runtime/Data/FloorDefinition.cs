@@ -69,7 +69,6 @@ namespace IstenmeyenMiras
         [Header("Işık")]
         [Tooltip("Torun ışık yarıçapı (px)")] public float lightRadius = 96f;
         [Tooltip("Işık dışı parlaklık")] [Range(0f, 1f)] public float ambientBrightness = 0.15f;
-        [Tooltip("Fener ışık yarıçapı (px). Yakın kamerada 40 civarı okunur kalır.")] public float lanternRadius = 40f;
 
         [Header("Anlatı")]
         [Tooltip("Boşsa WitchNotes.floorNotes kullanılır")] public DialogueLine witchNote = new DialogueLine(Speaker.Cadi, "");

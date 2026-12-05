@@ -231,7 +231,6 @@ namespace IstenmeyenMiras.Gameplay
             "nNnNnNnNnNnNnNnN", "..kk......kk....", ".kGGk....kRRk...", ".kgGk.kk.kRRk.kk", ".kGGkkGGkkrRkkGG", "NNNNNNNNNNNNNNNN",
         }, new Vector2(0.5f, 1f));
 
-        public static Sprite Lantern => Pattern("lantern", new[] { "..kk..", ".k..k.", "kkkkkk", "kyooyk", "koyyok", "kyooyk", "kkkkkk", ".kNNk." }, Center);
 
         public static Sprite DeathMarker => Pattern("death_marker", new[]
         {
@@ -316,6 +315,50 @@ namespace IstenmeyenMiras.Gameplay
         public static Sprite MeleeArc(int r, float half) => Sector("melee" + r + "_" + half, r, half, 0.7f, new Color(1f, 1f, 0.85f, 0.9f));
         public static Sprite Cone(string key, int r, float half, Color col) => Sector(key + r + "_" + half, r, half, 0f, col);
         public static Sprite Bang => Pattern("bang", new[] { ".yy.", ".yy.", ".yy.", ".yy.", "....", ".yy." }, Bottom);
-        public static Sprite Seal => Box("seal", 2, 2, new Color(0.9f, 0.1f, 0.1f), new Color(0.9f, 0.1f, 0.1f), Center);
+        // ---- attack warning (DangerZone): white sprites, tinted at runtime ----
+
+        /// <summary>Heat glow the size of a warning patch: strongest along the floor (bottom), fading up and at the sides.</summary>
+        public static Sprite DangerGlow(int w, int h)
+        {
+            w = Mathf.Clamp(w, 2, 512); h = Mathf.Clamp(h, 2, 256);
+            string key = "danger_glow" + w + "x" + h;
+            if (Cache.TryGetValue(key, out var c)) return c;
+            var t = Blank(w, h);
+            float edge = Mathf.Min(5f, w * 0.5f);
+            for (int y = 0; y < h; y++) for (int x = 0; x < w; x++)
+            {
+                float up = h <= 1 ? 0f : y / (float)(h - 1);              // 0 at the floor
+                float side = Mathf.Clamp01(Mathf.Min(x + 0.5f, w - x - 0.5f) / edge);
+                float a = (0.25f + 0.75f * (1f - up) * (1f - up)) * side;
+                if (((x + y) & 1) == 0) a *= 0.85f;                        // light pixel dither keeps it from looking like a flat box
+                t.SetPixel(x, y, new Color(1f, 1f, 1f, a));
+            }
+            return Make(key, t, Center);
+        }
+
+        /// <summary>Dashed 1 px outline of a warning patch; <paramref name="phase"/> 0..3 marches the dashes.</summary>
+        public static Sprite DangerDash(int w, int h, int phase)
+        {
+            w = Mathf.Clamp(w, 2, 512); h = Mathf.Clamp(h, 2, 256); phase &= 3;
+            string key = "danger_dash" + w + "x" + h + "_" + phase;
+            if (Cache.TryGetValue(key, out var c)) return c;
+            var t = Blank(w, h);
+            for (int y = 0; y < h; y++) for (int x = 0; x < w; x++)
+            {
+                bool border = x == 0 || y == 0 || x == w - 1 || y == h - 1;
+                if (!border) continue;
+                bool corner = (x < 2 || x > w - 3) && (y < 2 || y > h - 3);
+                if (corner || (x + y + phase) % 4 < 2) t.SetPixel(x, y, Color.white);
+            }
+            return Make(key, t, Center);
+        }
+
+        /// <summary>3 px L bracket, its corner pixel on the pivot; rotate 0/90/180/270 for the four corners.</summary>
+        public static Sprite DangerCorner => Pattern("danger_corner", new[] { "www", "w..", "w.." }, new Vector2(0.5f / 3f, 2.5f / 3f));
+
+        public static Sprite Ember => Box("ember", 1, 2, Color.white, Color.white, Center);
+        public static Sprite Dust => Circle("dust", 2, new Color(1f, 1f, 1f, 0.9f), true);
+
+        public static Sprite Seal =>Box("seal", 2, 2, new Color(0.9f, 0.1f, 0.1f), new Color(0.9f, 0.1f, 0.1f), Center);
     }
 }

@@ -455,8 +455,9 @@ namespace IstenmeyenMiras.EditorSetup
                     new ParallaxLayer { sprite = mid, scroll = 0.35f, heightPx = 56f, yOffsetPx = 48f, repeatYPx = 320f, tint = new Color(0.7f, 0.68f, 0.68f) },
                 };
                 floor1.wallTileArt = LoadSprite("Tiles/Cut/tile_kiler_wall");
-                floor1.floorTileArt = LoadSprite("Tiles/Cut/tile_kiler_floor");
+                floor1.floorTileArt = LoadSprite("Tiles/Floors/floor_kiler");   // mossy cobble strip (prototypes/tile-sprites)
                 floor1.tileTint = Color.white;   // the tile art carries its own colour
+                floor1.windowBackdropSprite = LoadSprite("Tiles/Windows/window_kiler");   // barred basement window
                 floor1.bossViewHeightTiles = 17f;  // boss room is 16 tiles tall (layouts.py boss_room)
                 EditorUtility.SetDirty(floor1);
             }
@@ -475,8 +476,9 @@ namespace IstenmeyenMiras.EditorSetup
                 new ParallaxLayer { sprite = mid, scroll = 0.15f, heightPx = 56f, yOffsetPx = 32f, repeatYPx = 0f, tint = new Color(0.75f, 0.72f, 0.72f) },
             };
             hub.wallTileArt = LoadSprite("Tiles/Cut/tile_kiler_wall");
-            hub.floorTileArt = LoadSprite("Tiles/Cut/tile_kiler_floor");
+            hub.floorTileArt = LoadSprite("Tiles/Floors/floor_hub");          // floorboards + rug (prototypes/tile-sprites)
             hub.tileTint = Color.white;
+            hub.windowBackdropSprite = LoadSprite("Tiles/Windows/window_hub");   // cottage window, curtains
             hub.npcIdleClip = Clip("Dede/sit_idle", 2f, true, P("dede_sit_idle_01"), P("dede_sit_idle_02"));
             Clip("Dede/make_tea", 4f, true, P("dede_make_tea_01"), P("dede_make_tea_02"));
             Clip("Dede/cheer_wave", 6f, true, P("dede_cheer_wave_01"), P("dede_cheer_wave_02"), P("dede_cheer_wave_03"));

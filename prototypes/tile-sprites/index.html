@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<!-- PROTOTYPE - NOT FOR PRODUCTION: tile önizleme, Unity'e eklenmeden önce -->
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Tile önizleme — İstenmeyen Miras</title>
+<style>
+  :root { --bg:#16131a; --panel:#221d27; --ink:#eae3d6; --muted:#a59cae; --line:#3a3242; --accent:#e0a84a; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.5 system-ui, "Segoe UI", sans-serif; }
+  header { padding:24px 32px 12px; border-bottom:1px solid var(--line); position:sticky; top:0; background:var(--bg); z-index:2; }
+  h1 { margin:0 0 4px; font-size:22px; }
+  header p { margin:0; color:var(--muted); max-width:78ch; }
+  .controls { display:flex; gap:20px; margin-top:12px; flex-wrap:wrap; }
+  .controls label { display:flex; gap:6px; align-items:center; cursor:pointer; user-select:none; }
+  main { padding:16px 32px 64px; display:grid; gap:36px; }
+  section { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:18px 20px 22px; }
+  h2 { margin:0 0 2px; font-size:18px; }
+  .sub { color:var(--muted); margin:0 0 14px; }
+  canvas.level { width:100%; max-width:1536px; height:auto; display:block; border-radius:6px; image-rendering:pixelated; background:#000; }
+  .sheets { display:flex; gap:28px; margin-top:16px; flex-wrap:wrap; align-items:flex-start; }
+  figure { margin:0; }
+  figcaption { color:var(--muted); font-size:13px; margin-top:6px; }
+  .sheet { position:relative; display:inline-block; background:
+      repeating-conic-gradient(#2c2632 0 25%, #241f29 0 50%) 0 0/12px 12px; }
+  .sheet img { display:block; image-rendering:pixelated; }
+  .grid .sheet::after { content:""; position:absolute; inset:0; pointer-events:none;
+      background-image:linear-gradient(to right, rgba(255,220,140,.45) 1px, transparent 1px),
+                       linear-gradient(to bottom, rgba(255,220,140,.45) 1px, transparent 1px);
+      background-size:var(--cell) var(--cell); }
+  .tag { display:inline-block; font-size:12px; padding:1px 8px; border-radius:99px; background:#3a2f44; color:#d9c8f0; margin-left:8px; vertical-align:2px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Tile önizleme <span class="tag">Unity'e eklenmedi</span></h1>
+  <p>Her kat, kendi arka planının önünde örnek bir harita parçasıyla çizildi. Tile'lar oyundaki kuralla kesiliyor:
+     yüzeyin üstten ilk 2 tile'ı <b>zemin şeridinden</b>, altı <b>duvar dokusundan</b> (16×16, konuma göre).</p>
+  <div class="controls">
+    <label><input type="checkbox" id="old"> Şu anki (Kiler) tile'larla karşılaştır</label>
+    <label><input type="checkbox" id="grid"> 16 px ızgara</label>
+    <label><input type="checkbox" id="torun" checked> Torun (ölçek için)</label>
+  </div>
+</header>
+<main id="main"></main>
+
+<script>
+const ART = "../../Assets/_Project/Art/Sprites/";
+const FLOORS = [
+  { key:"hub",       name:"0 · Diriliş Ocağı (Hub)", note:"Yalnız yeni zemin şeridi; duvar Kiler duvarı olarak kalıyor.",
+    bg:"Tiles/Cut/bg_kiler_midground.png", wall:null, sky:"#2a2430" },
+  { key:"kiler",     name:"1 · Kiler", note:"Yalnız yeni zemin şeridi (yosunlu arnavut kaldırımı); duvar mevcut Kiler duvarı.",
+    bg:"Tiles/Cut/bg_kiler_midground.png", wall:null, sky:"#1c1d26" },
+  { key:"burokrasi", name:"2 · Bürokrasi", note:"Cilalı parke kenarı + kırmızı halı, gri-mavi taş duvarda dosya çekmecesi.",
+    bg:"Tiles/Cut/bg_burokrasi_mid.png", wall:"burokrasi", sky:"#1d1c22" },
+  { key:"teraryum",  name:"3 · Teraryum", note:"Yosun ve çimen üstü, parlayan mantarlar; köklü, çakıllı toprak.",
+    bg:"Tiles/Cut/bg_teraryum_mid.png", wall:"teraryum", sky:"#1d3324" },
+  { key:"mutfak",    name:"4 · Mutfak", note:"Tahta kenarlı dama karo zemin; isli sıcak tuğla duvar.",
+    bg:"Tiles/Cut/bg_mutfak_mid.png", wall:"mutfak", sky:"#2b1a12" },
+  { key:"cadi",      name:"5 · Cadı Odası", note:"Mor kayrak taşı, parlayan rün çatlakları, mum ve erimiş mum; rünlü taş duvar.",
+    bg:"Tiles/Cut/bg_mutfak_mid.png", bgFilter:"hue-rotate(-40deg) saturate(0.7) brightness(0.75)", wall:"cadi", sky:"#1a1220" },
+];
+const OLD = { floor:"Tiles/Cut/tile_kiler_floor.png", wall:"Tiles/Cut/tile_kiler_wall.png" };
+
+// '#' = solid. Same reading as TileWorld: row 0 at the top.
+const MAP = [
+  "................................",
+  "................................",
+  "................................",
+  "................................",
+  "......................######....",
+  "................................",
+  "..........#####.................",
+  "..........#####.........##......",
+  "#####################..#########",
+  "#####################..#########",
+  "#####################..#########",
+  "#####################..#########",
+];
+const T = 16, S = 3, W = MAP[0].length * T, H = MAP.length * T;
+
+const cache = {};
+function img(src) {
+  if (!cache[src]) cache[src] = new Promise(res => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = src; });
+  return cache[src];
+}
+const solid = (x, r) => r >= 0 && r < MAP.length && x >= 0 && x < MAP[0].length && MAP[r][x] === "#";
+
+async function drawLevel(cv, f) {
+  const useOld = document.getElementById("old").checked;
+  const [bg, floor, wall, torun] = await Promise.all([
+    img(ART + f.bg),
+    img(useOld ? ART + OLD.floor : `out/floor_${f.key}.png`),
+    img(useOld || !f.wall ? ART + OLD.wall : `out/wall_${f.wall}.png`),
+    img(ART + "Player/Cut/player_idle_01.png"),
+  ]);
+  const g = cv.getContext("2d");
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  g.fillStyle = f.sky; g.fillRect(0, 0, cv.width, cv.height);
+  if (bg) {                                     // backdrop scaled to sit on the ground line
+    const groundY = 8 * T * S, h = groundY + 2 * T * S, w = bg.width * h / bg.height;
+    g.filter = f.bgFilter || "none"; g.imageSmoothingEnabled = true;
+    for (let x = 0; x < cv.width; x += w) g.drawImage(bg, x, groundY - h * 0.92, w, h);
+    g.filter = "none";
+  }
+  g.imageSmoothingEnabled = false;
+  for (let r = 0; r < MAP.length; r++)
+    for (let x = 0; x < MAP[0].length; x++) {
+      if (!solid(x, r)) continue;
+      let depth = 0;
+      while (depth < 2 && solid(x, r - depth - 1)) depth++;
+      const art = depth < 2 && floor ? floor : wall;
+      if (!art) continue;
+      const cols = Math.max(1, Math.floor(art.width / T)), rows = Math.max(1, Math.floor(art.height / T));
+      const cx = x % cols, cy = art === floor ? depth : r % rows;
+      g.drawImage(art, cx * T, cy * T, T, T, x * T * S, r * T * S, T * S, T * S);
+    }
+  if (document.getElementById("torun").checked && torun) {
+    const th = 29 * S, tw = torun.width * th / torun.height;
+    g.imageSmoothingEnabled = true;
+    g.drawImage(torun, 3 * T * S, 8 * T * S - th, tw, th);
+    g.drawImage(torun, 12 * T * S, 6 * T * S - th, tw, th);
+  }
+  if (document.getElementById("grid").checked) {
+    g.strokeStyle = "rgba(255,220,140,.25)"; g.lineWidth = 1;
+    for (let x = 0; x <= W; x += T) { g.beginPath(); g.moveTo(x * S + .5, 0); g.lineTo(x * S + .5, H * S); g.stroke(); }
+    for (let y = 0; y <= H; y += T) { g.beginPath(); g.moveTo(0, y * S + .5); g.lineTo(W * S, y * S + .5); g.stroke(); }
+  }
+}
+
+function sheet(src, scale, caption) {
+  const fig = document.createElement("figure");
+  const box = document.createElement("div"); box.className = "sheet"; box.style.setProperty("--cell", (T * scale) + "px");
+  const im = new Image(); im.src = src;
+  im.onload = () => { im.width = im.naturalWidth * scale; im.height = im.naturalHeight * scale;
+    fig.querySelector("figcaption").textContent = `${caption} — ${im.naturalWidth}×${im.naturalHeight} px`; };
+  box.appendChild(im); fig.appendChild(box);
+  const cap = document.createElement("figcaption"); cap.textContent = caption; fig.appendChild(cap);
+  return fig;
+}
+
+const canvases = [];
+for (const f of FLOORS) {
+  const s = document.createElement("section");
+  s.innerHTML = `<h2>${f.name}</h2><p class="sub">${f.note}</p>`;
+  const cv = document.createElement("canvas"); cv.className = "level"; cv.width = W * S; cv.height = H * S;
+  s.appendChild(cv); canvases.push([cv, f]);
+  const sh = document.createElement("div"); sh.className = "sheets";
+  sh.appendChild(sheet(`out/floor_${f.key}.png`, 5, `floor_${f.key}.png (zemin şeridi)`));
+  if (f.wall) sh.appendChild(sheet(`out/wall_${f.wall}.png`, 5, `wall_${f.wall}.png (duvar)`));
+  s.appendChild(sh);
+  document.getElementById("main").appendChild(s);
+}
+const redraw = () => canvases.forEach(([cv, f]) => drawLevel(cv, f));
+["old", "torun"].forEach(id => document.getElementById(id).addEventListener("change", redraw));
+document.getElementById("grid").addEventListener("change", e => { document.body.classList.toggle("grid", e.target.checked); redraw(); });
+redraw();
+</script>
+</body>
+</html>

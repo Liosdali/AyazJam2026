@@ -68,7 +68,6 @@ MonoBehaviour:
   bossDefinition: {fileID: 11400000, guid: 492dcb5aa525eab4b9a259ae886f2601, type: 2}
   lightRadius: 96
   ambientBrightness: 0.1
-  lanternRadius: 48
   witchNote:
     speaker: 2
     text: 
@@ -79,7 +78,7 @@ MonoBehaviour:
   dedeDialogue: {fileID: 0}
   sliceEnd: 1
   backgroundSprite: {fileID: 0}
-  windowBackdropSprite: {fileID: 0}
+  windowBackdropSprite: {fileID: -4711592717845884824, guid: 0af946266cb3cb545a31e5df109071be, type: 3}
   bannerSprite: {fileID: 0}
   bossDoorSprite: {fileID: 0}
   parallaxLayers:
@@ -101,9 +100,9 @@ MonoBehaviour:
     yOffsetPx: 368
     repeatYPx: 0
     tint: {r: 0.8, g: 0.7, b: 1, a: 1}
-  tileTint: {r: 0.82, g: 0.72, b: 1, a: 1}
-  wallTileArt: {fileID: 3294311807287940388, guid: 02f3ed9cd14758442a8f4cf277071ae9, type: 3}
-  floorTileArt: {fileID: -5883451724291947454, guid: 6993cd0dfa9284043884ac158f465e8c, type: 3}
+  tileTint: {r: 1, g: 1, b: 1, a: 1}
+  wallTileArt: {fileID: -7378687090967082568, guid: b64d14f1f1112ac4895c19e5a434a4e2, type: 3}
+  floorTileArt: {fileID: 8113085927196848777, guid: 862b92a17002c58469b09eaa193c65d9, type: 3}
   npcIdleClip: {fileID: 0}
   hearthSprite: {fileID: 0}
   samovarSprite: {fileID: 0}
