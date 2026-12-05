@@ -134,7 +134,7 @@ namespace IstenmeyenMiras.Editor
             });
             var boss = GetOrCreate<BossDefinition>($"{Root}/Enemies/big_ferment.asset", b =>
             {
-                Enemy(b, "big_ferment", "Büyük Fermente", 600, new Vector2(40, 48), 30, 30, 320, 224, 10, Vector2.zero, DeathCause.Crush);
+                Enemy(b, "big_ferment", "Büyük Fermente", 600, new Vector2(40, 44), 30, 30, 320, 224, 10, Vector2.zero, DeathCause.Crush);
                 b.attacks = new[] { vinegarBall, slam, vapour, spray };
                 b.onDeath = new OnDeathEffect { dropsOrbs = false };
             });

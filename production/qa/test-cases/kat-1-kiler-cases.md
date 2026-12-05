@@ -142,13 +142,15 @@ Hata biçimi: her başarısız kenar `bölüm/x,satır/gereken px/marj` olarak y
 |---|---|---|---|
 | MARK-01 | Her ölümde çatlak taş + "N. denemede burada düştün" yazısı 48 px içinde görünür | görünür; karanlıkta okunur (telegraf katmanı) | PLAY |
 | MARK-02 | İşaret konumu katı hücreye düşerse en yakın boş hücreye taşınır | geçerli hücre | AUTO |
-| MARK-03 | İşaretler yeniden girişte (aynı koşu) kalır; yeni koşuda sıfırlanır | doc §9/§4'e göre | PLAY (UNRESOLVED: koşu arası kalıcılık belgelenmemiş) |
+| MARK-03 | Aynı koşuda dön, ardından yeni koşuya başla | İşaret aynı konum ve deneme numarasıyla geri gelir. Yeni koşuda işaret yoktur. | AUTO |
 | MARK-04 | Üst üste bindirme: 5 ölüm aynı noktada | işaret okunur kalır (sayı artar) | PLAY |
-| MARK-05 | Ölüm sonrası Kat 1'e yeniden girişte düşmanlar yeniden doğar mı? | doc §4'e göre sıfırlama; tam harita yeniden yüklenir | PLAY (UNRESOLVED: doc'ta "kat durumu" belirsiz; sor) |
+| MARK-05 | Bir düşmanı öldürüp Ocak üzerinden dön | Başlangıçtaki düşman grubu tam canla geri gelir. | AUTO |
 | MARK-06 | Yeniden girişte `x` merdiveni katı değil (boss yeniden canlı) | katı değil | AUTO |
-| MARK-07 | Boss ölümünden sonra çıkış merdiveni: ölme/yeniden başlama sonrası durum | UNRESOLVED (boss ölü kalır mı?) | PLAY |
-| MARK-08 | Yeniden girişte `o` zulası tekrar toplanabilir mi | UNRESOLVED (doc'ta yok) | PLAY |
-| MARK-09 | Yeniden girişte kutular/raf zamanlayıcıları sıfır (seeded RNG) | aynı seed aynı raf sırası (doc seeded) | AUTO |
+| MARK-07 | Boss'u yen, merdiveni kullanmadan öl ve geri dön | Boss tam can ve zırhla birinci fazdadır. Merdiven kapanmıştır. | AUTO |
+| MARK-08 | Zuladan küre topla, öl ve geri dön | Zulada yeniden bir can ve bir mana küresi vardır. Dedenin İnadı can küresi alımını engellemeye devam eder. | AUTO |
+| MARK-09 | Yeniden girişte kutular/raf zamanlayıcıları sıfır (seeded RNG) | Aynı seed ve aynı olay dizisi aynı sonucu verir. Kat yeniden kurulduğunda koşunun rastgele sayı dizisi kaldığı yerden devam eder. | AUTO |
+
+Yeniden giriş sınaması: `Assets/_Project/Tests/EditMode/Gameplay/KilerReentryTests.cs` (MARK-03, MARK-05–08).
 
 ## 7. Boss gaz fazı (44 px collider, raflar satır 9)
 
@@ -161,14 +163,14 @@ Hata biçimi: her başarısız kenar `bölüm/x,satır/gereken px/marj` olarak y
 | BOSS-05 | Gaz daralması 64 px/yan, 3 s: x41-44 ve x55-58 zehirli; iç güvenli x45-54 (160 px) | güvenli bölge raf #1 (x45-48) ve #2 (x50-52) içerir | AUTO |
 | BOSS-06 | Raf üstünde iken gaz başlar: oyuncu x45-48 / x50-52 üstünde güvenli | hasar yok (gaz yalnız dış 64 px) | PLAY |
 | BOSS-07 | Kenar kutusu ve cep gazdadır: cepte kalan oyuncu 12 hasar/s alır | çıkış gaz öncesi verilir (faz 2 kapak 1.5 s uyarı) | PLAY |
-| BOSS-08 | Ezme gölgesi raf üstü oyuncuyu takip eder; iniş 48 px yarıçap raf yüksekliğine (64 px) ulaşır mı? | raf üstünde Ezme etkisi UNRESOLVED (dikey etki alanı doc'ta yok) | PLAY |
+| BOSS-08 | Birinci rafta bekle ve Kavanoz Ezme'nin tamamlanmasını izle | Altındaki zemine inişte iki dalga çıkar. 64 px yüksekteki Torun doğrudan ezmeden hasar almaz. Sol cepte aynı saldırı hasar verir. | AUTO |
 | BOSS-09 | Zemin dalgası 12 px: raf boşluğunda ve kutuda zıplanır/dolanır | dalga katı hücreyi izler; kutuda söner | PLAY |
 | BOSS-10 | Boss sendeleme (zırh kırıldı) 2 s: boss collider raf altında takılırsa | takılmaz (BOSS-01) | AUTO |
 | BOSS-11 | Faz geçişi hp ≤ 300: 1.5 s hasar yok, 2 heal + 2 mana küre saçar; küre hücreleri katı mı | küre boş hücrede doğar | AUTO |
 | BOSS-12 | Boss ölünce `x` katılaşır (1.5 s sonra); boss collider içerideyse | boss yok edilmiş: sorun yok | AUTO |
 | BOSS-13 | Roll ile boss içinden geçiş: i-frame sırasında temas hasarı (10) yok | doğru | PLAY |
 | BOSS-14 | Raf #1 → #2 boşluk x49: roll olmadan atlanır, boss altından geçerken | geçilir | PLAY |
-| BOSS-15 | Kapak açılırken gaz ve kapak: arena genişliği 288 → 160 (doc 320 → 192 farkı) | sayılar 160 px; doc güncellemesi gerek | AUTO (doc farkı: UNRESOLVED) |
+| BOSS-15 | Gaz iki yandan tam genişliğine ulaştığında güvenli alanı ölç | 288 px iç alandan iki adet 64 px gaz şeridi çıkar. Ortada 160 px kalır. | AUTO |
 
 ## 8. Düşman ve tehlike yerleşimi
 
@@ -249,9 +251,7 @@ Kat 1 "bitmiş" sayılır ancak:
 ## 12. UNRESOLVED (belge yok veya karar yok)
 
 - Hub (Diriliş Ocağı) ve Kat 2 için `design/levels` belgesi yok: giriş/çıkış geçiş testleri yalnız mevcut `unity-slice.md` §6/§7.5'e dayanır.
-- Yeniden giriş davranışı: düşman respawn, `o` zulası tekrar toplanabilirliği, boss ölü kalıcılığı, ölüm işaretlerinin koşular arası kalıcılığı (MARK-03/05/07/08).
 - Ezme'nin raf üstü dikey etki alanı (BOSS-08).
-- Arena genişliği doc 320 px / gaz sonu 192 px ile uyuşmuyor (iç 288 → 160): doc güncellemesi gerek (BOSS-15).
 - "İlk tehlike 30-60 s" tanımı: oturum süresi mi, kat girişi mi?
 - Roll kamera/ses/girdi gecikmesi gibi roll'a özgü kenarlar roll tasarımına ait; burada yalnız zorunlu yoldan bağımsızlık test edilir.
 

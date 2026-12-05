@@ -51,6 +51,406 @@ MonoBehaviour:
   lightRadius: 96
   ambientBrightness: 0.15
   lanternRadius: 64
+  edgeBrightness: 0.35
+  props:
+  - key: kat1.prop.giris
+    tile: {x: 3, y: 27}
+    sizePixels: {x: 12, y: 16}
+    shape: 0
+    text: "KİLER. Terlikle girmeyin. Zaten terlik kalmadı."
+    followsShelf: 0
+  - key: kat1.prop.terlik
+    tile: {x: 10, y: 25}
+    sizePixels: {x: 10, y: 6}
+    shape: 1
+    text: "42 numara terlik (sol). Kayıp. Ödül: uyku."
+    followsShelf: 0
+  - key: kat1.prop.dede
+    tile: {x: 17, y: 24}
+    sizePixels: {x: 14, y: 16}
+    shape: 2
+    text: "DEDE BEY'in turşusu. Ödünç verildi. 40 yıl iade yok. 3. ihtar."
+    followsShelf: 0
+  - key: kat1.prop.sirke
+    tile: {x: 30, y: 27}
+    sizePixels: {x: 12, y: 16}
+    shape: 0
+    text: "KAYGAN. Sirke döktüm, silmedim. Saat 04:00'tü."
+    followsShelf: 0
+  - key: kat1.prop.saft
+    tile: {x: 58, y: 24}
+    sizePixels: {x: 12, y: 12}
+    shape: 3
+    text: "Duvardan duvara. Merdiven alacak param yok."
+    followsShelf: 0
+  - key: kat1.prop.sise
+    tile: {x: 38, y: 22}
+    sizePixels: {x: 12, y: 16}
+    shape: 2
+    text: ""
+    followsShelf: 1
+  - key: kat1.prop.salamura
+    tile: {x: 54, y: 19}
+    sizePixels: {x: 12, y: 16}
+    shape: 5
+    text: "Salamura, 3 yıllık. Bakmayın. Bakış mayayı bozar."
+    followsShelf: 0
+  - key: kat1.prop.fare
+    tile: {x: 29, y: 19}
+    sizePixels: {x: 12, y: 12}
+    shape: 6
+    text: "Fare yolu. Büyükler giremez. İçerideki herhangi bir şey benimdir."
+    followsShelf: 0
+  - key: kat1.prop.recel
+    tile: {x: 14, y: 19}
+    sizePixels: {x: 12, y: 12}
+    shape: 6
+    text: "Reçel kaçtı. Kapıyı kapatın. Bunu 2. kez yazıyorum."
+    followsShelf: 0
+  - key: kat1.prop.takvim
+    tile: {x: 7, y: 19}
+    sizePixels: {x: 12, y: 16}
+    shape: 7
+    text: ""
+    followsShelf: 0
+  - key: kat1.prop.tezgah
+    tile: {x: 6, y: 12}
+    sizePixels: {x: 14, y: 10}
+    shape: 8
+    text: "Pzt: muska 5 taş. Sal: 5 taş. Çar: Dede. Muska notu: 5 taş = 5 hak."
+    followsShelf: 0
+  - key: kat1.prop.iade
+    tile: {x: 21, y: 12}
+    sizePixels: {x: 14, y: 10}
+    shape: 8
+    text: "İade edilmeyen: 1 muska. Faiz: lanet."
+    followsShelf: 0
+  - key: kat1.prop.kapi
+    tile: {x: 39, y: 10}
+    sizePixels: {x: 12, y: 16}
+    shape: 0
+    text: "BÜYÜK FERMENTE. 6 ay dinlenecek. UYANDIRMAYIN."
+    followsShelf: 0
+  - key: kat1.prop.dag5
+    tile: {x: 5, y: 28}
+    sizePixels: {x: 16, y: 16}
+    shape: 2
+    text: ""
+    followsShelf: 0
+  - key: kat1.prop.dag6
+    tile: {x: 6, y: 28}
+    sizePixels: {x: 16, y: 16}
+    shape: 2
+    text: ""
+    followsShelf: 0
+  - key: kat1.prop.dag7
+    tile: {x: 7, y: 26}
+    sizePixels: {x: 16, y: 16}
+    shape: 2
+    text: ""
+    followsShelf: 0
+  - key: kat1.prop.dag8
+    tile: {x: 8, y: 26}
+    sizePixels: {x: 16, y: 16}
+    shape: 2
+    text: ""
+    followsShelf: 0
+  - key: kat1.prop.dag9
+    tile: {x: 9, y: 26}
+    sizePixels: {x: 16, y: 16}
+    shape: 2
+    text: ""
+    followsShelf: 0
+  - key: kat1.prop.dag10
+    tile: {x: 10, y: 26}
+    sizePixels: {x: 16, y: 16}
+    shape: 2
+    text: ""
+    followsShelf: 0
+  - key: kat1.prop.dag11
+    tile: {x: 11, y: 26}
+    sizePixels: {x: 16, y: 16}
+    shape: 2
+    text: ""
+    followsShelf: 0
+  - key: kat1.prop.dag12
+    tile: {x: 12, y: 26}
+    sizePixels: {x: 16, y: 16}
+    shape: 2
+    text: ""
+    followsShelf: 0
+  - key: kat1.prop.dag13
+    tile: {x: 13, y: 26}
+    sizePixels: {x: 16, y: 16}
+    shape: 2
+    text: ""
+    followsShelf: 0
+  - key: kat1.prop.orgu35
+    tile: {x: 35, y: 23}
+    sizePixels: {x: 8, y: 24}
+    shape: 4
+    text: ""
+    followsShelf: 1
+  - key: kat1.prop.orgu36
+    tile: {x: 36, y: 23}
+    sizePixels: {x: 8, y: 24}
+    shape: 4
+    text: ""
+    followsShelf: 1
+  - key: kat1.prop.orgu37
+    tile: {x: 37, y: 23}
+    sizePixels: {x: 8, y: 24}
+    shape: 4
+    text: ""
+    followsShelf: 1
+  - key: kat1.prop.orgu39
+    tile: {x: 39, y: 23}
+    sizePixels: {x: 8, y: 24}
+    shape: 4
+    text: ""
+    followsShelf: 1
+  - key: kat1.prop.orgu40
+    tile: {x: 40, y: 23}
+    sizePixels: {x: 8, y: 24}
+    shape: 4
+    text: ""
+    followsShelf: 1
+  - key: kat1.prop.orgu41
+    tile: {x: 41, y: 23}
+    sizePixels: {x: 8, y: 24}
+    shape: 4
+    text: ""
+    followsShelf: 1
+  - key: kat1.prop.fici12
+    tile: {x: 12, y: 20}
+    sizePixels: {x: 16, y: 16}
+    shape: 9
+    text: ""
+    followsShelf: 0
+  - key: kat1.prop.fici13
+    tile: {x: 13, y: 20}
+    sizePixels: {x: 16, y: 16}
+    shape: 9
+    text: ""
+    followsShelf: 0
+  - key: kat1.prop.fici14
+    tile: {x: 14, y: 20}
+    sizePixels: {x: 16, y: 16}
+    shape: 9
+    text: ""
+    followsShelf: 0
+  - key: kat1.prop.fici15
+    tile: {x: 15, y: 20}
+    sizePixels: {x: 16, y: 16}
+    shape: 9
+    text: ""
+    followsShelf: 0
+  - key: kat1.prop.fici16
+    tile: {x: 16, y: 20}
+    sizePixels: {x: 16, y: 16}
+    shape: 9
+    text: ""
+    followsShelf: 0
+  - key: kat1.prop.fici17
+    tile: {x: 17, y: 20}
+    sizePixels: {x: 16, y: 16}
+    shape: 9
+    text: ""
+    followsShelf: 0
+  - key: kat1.prop.fici18
+    tile: {x: 18, y: 20}
+    sizePixels: {x: 16, y: 16}
+    shape: 9
+    text: ""
+    followsShelf: 0
+  - key: kat1.prop.fici19
+    tile: {x: 19, y: 20}
+    sizePixels: {x: 16, y: 16}
+    shape: 9
+    text: ""
+    followsShelf: 0
+  - key: kat1.prop.baca
+    tile: {x: 20, y: 8}
+    sizePixels: {x: 144, y: 80}
+    shape: 10
+    text: ""
+    followsShelf: 0
+  - key: kat1.prop.cerceve
+    tile: {x: 40, y: 12}
+    sizePixels: {x: 16, y: 112}
+    shape: 11
+    text: ""
+    followsShelf: 0
+  - key: kat1.prop.iksir6
+    tile: {x: 6, y: 11}
+    sizePixels: {x: 8, y: 12}
+    shape: 2
+    text: ""
+    followsShelf: 0
+  - key: kat1.prop.iksir12
+    tile: {x: 12, y: 10}
+    sizePixels: {x: 8, y: 12}
+    shape: 2
+    text: ""
+    followsShelf: 0
+  - key: kat1.prop.iksir18
+    tile: {x: 18, y: 8}
+    sizePixels: {x: 8, y: 12}
+    shape: 2
+    text: ""
+    followsShelf: 0
+  - key: kat1.prop.iksir24
+    tile: {x: 24, y: 8}
+    sizePixels: {x: 8, y: 12}
+    shape: 2
+    text: ""
+    followsShelf: 0
+  - key: kat1.prop.iksir28
+    tile: {x: 28, y: 11}
+    sizePixels: {x: 8, y: 12}
+    shape: 2
+    text: ""
+    followsShelf: 0
+  - key: kat1.prop.iksir34
+    tile: {x: 34, y: 11}
+    sizePixels: {x: 8, y: 12}
+    shape: 2
+    text: ""
+    followsShelf: 0
+  lights:
+  - tile: {x: 10, y: 24}
+    tint: {r: 0.9098, g: 0.6392, b: 0.2353, a: 1}
+    radius: 64
+    coneWidth: 0
+    intensity: 0.98
+    modulation: 0.08
+    frequency: 7
+  - tile: {x: 42, y: 24}
+    tint: {r: 0.9098, g: 0.6392, b: 0.2353, a: 1}
+    radius: 64
+    coneWidth: 0
+    intensity: 0.98
+    modulation: 0.08
+    frequency: 8
+  - tile: {x: 53, y: 16}
+    tint: {r: 0.8510, g: 0.6431, b: 0.2549, a: 1}
+    radius: 64
+    coneWidth: 0
+    intensity: 0.98
+    modulation: 0.08
+    frequency: 6
+  - tile: {x: 6, y: 16}
+    tint: {r: 0.8510, g: 0.6431, b: 0.2549, a: 1}
+    radius: 64
+    coneWidth: 0
+    intensity: 0.98
+    modulation: 0.08
+    frequency: 9
+  - tile: {x: 38, y: 8}
+    tint: {r: 0.6039, g: 0.4392, b: 0.8784, a: 1}
+    radius: 64
+    coneWidth: 0
+    intensity: 0.98
+    modulation: 0.05
+    frequency: 7
+  - tile: {x: 4, y: 24}
+    tint: {r: 0.4784, g: 0.6118, b: 0.7843, a: 1}
+    radius: 48
+    coneWidth: 30
+    intensity: 0.84
+    modulation: 0
+    frequency: 0
+  - tile: {x: 22, y: 24}
+    tint: {r: 0.4784, g: 0.6118, b: 0.7843, a: 1}
+    radius: 48
+    coneWidth: 30
+    intensity: 0.84
+    modulation: 0
+    frequency: 0
+  - tile: {x: 34, y: 24}
+    tint: {r: 0.4784, g: 0.6118, b: 0.7843, a: 1}
+    radius: 48
+    coneWidth: 30
+    intensity: 0.84
+    modulation: 0
+    frequency: 0
+  - tile: {x: 48, y: 24}
+    tint: {r: 0.4784, g: 0.6118, b: 0.7843, a: 1}
+    radius: 48
+    coneWidth: 30
+    intensity: 0.84
+    modulation: 0
+    frequency: 0
+  - tile: {x: 30, y: 15}
+    tint: {r: 0.6235, g: 0.7216, b: 0.8471, a: 1}
+    radius: 96
+    coneWidth: 32
+    intensity: 0.95
+    modulation: 0
+    frequency: 0
+  - tile: {x: 50, y: 19}
+    tint: {r: 0.6078, g: 0.7059, b: 0.2353, a: 1}
+    radius: 40
+    coneWidth: 0
+    intensity: 0.66
+    modulation: 0.08
+    frequency: 0.5
+  - tile: {x: 13, y: 19}
+    tint: {r: 0.6078, g: 0.7059, b: 0.2353, a: 1}
+    radius: 40
+    coneWidth: 0
+    intensity: 0.66
+    modulation: 0.08
+    frequency: 0.5
+  - tile: {x: 6, y: 11}
+    tint: {r: 0.5412, g: 0.3608, b: 0.8392, a: 1}
+    radius: 40
+    coneWidth: 0
+    intensity: 0.78
+    modulation: 0.09
+    frequency: 0.5
+  - tile: {x: 12, y: 10}
+    tint: {r: 0.5412, g: 0.3608, b: 0.8392, a: 1}
+    radius: 40
+    coneWidth: 0
+    intensity: 0.78
+    modulation: 0.09
+    frequency: 0.5
+  - tile: {x: 18, y: 8}
+    tint: {r: 0.5412, g: 0.3608, b: 0.8392, a: 1}
+    radius: 40
+    coneWidth: 0
+    intensity: 0.78
+    modulation: 0.09
+    frequency: 0.5
+  - tile: {x: 24, y: 8}
+    tint: {r: 0.5412, g: 0.3608, b: 0.8392, a: 1}
+    radius: 40
+    coneWidth: 0
+    intensity: 0.78
+    modulation: 0.09
+    frequency: 0.5
+  - tile: {x: 28, y: 11}
+    tint: {r: 0.5412, g: 0.3608, b: 0.8392, a: 1}
+    radius: 40
+    coneWidth: 0
+    intensity: 0.78
+    modulation: 0.09
+    frequency: 0.5
+  - tile: {x: 34, y: 11}
+    tint: {r: 0.5412, g: 0.3608, b: 0.8392, a: 1}
+    radius: 40
+    coneWidth: 0
+    intensity: 0.78
+    modulation: 0.09
+    frequency: 0.5
+  - tile: {x: 20, y: 6}
+    tint: {r: 0.6627, g: 0.4784, b: 0.9412, a: 1}
+    radius: 72
+    coneWidth: 0
+    intensity: 0.9
+    modulation: 0.1
+    frequency: 0.7
   witchNote:
     speaker: 2
     text: 

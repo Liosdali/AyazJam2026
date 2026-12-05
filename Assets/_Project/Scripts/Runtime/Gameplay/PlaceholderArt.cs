@@ -11,6 +11,8 @@ namespace IstenmeyenMiras.Gameplay
     {
         static readonly Dictionary<string, Sprite> Cache = new Dictionary<string, Sprite>();
 
+        static bool TryGetSprite(string key, out Sprite sprite) => Cache.TryGetValue(key, out sprite) && sprite != null;
+
         static readonly Dictionary<char, Color32> Pal = new Dictionary<char, Color32>
         {
             { 'k', new Color32(22, 16, 26, 255) }, { 's', new Color32(232, 180, 140, 255) }, { 'h', new Color32(96, 58, 30, 255) },
@@ -42,7 +44,7 @@ namespace IstenmeyenMiras.Gameplay
         /// <summary>Sprite from ASCII rows (top first). Rows are padded to the widest.</summary>
         public static Sprite Pattern(string key, string[] rows, Vector2 pivot)
         {
-            if (Cache.TryGetValue(key, out var c)) return c;
+            if (TryGetSprite(key, out var c)) return c;
             int w = 0; foreach (var r in rows) w = Mathf.Max(w, r.Length);
             int h = rows.Length;
             var t = Blank(w, h);
@@ -56,10 +58,73 @@ namespace IstenmeyenMiras.Gameplay
 
         public static Sprite White => Box("white", 1, 1, Color.white, Color.white, Center);
 
+        public static Sprite FloorDecoration(PropShape shape)
+        {
+            switch (shape)
+            {
+                case PropShape.Sign: return Pattern("propSign", new[] { "NnnnnnnN", "nsUUUusn", "nsNNnnun", "nsuUUusn", "NnnnnnnN", "...nn...", "...NN..." }, Bottom);
+                case PropShape.Slipper: return Pattern("propSlipper", new[] { "....mmm...", "...mzzzm..", "..mzzzzm..", "mmzzzmmm..", "RRRRRRRRR." }, Bottom);
+                case PropShape.Jar: return Pattern("propJar", new[] { "..UUUU..", "..NnnN..", ".aAAAAa.", "aGgggGgA", "alGGglgA", "aUUssUuA", "aGggGglA", ".AAAAAA." }, Bottom);
+                case PropShape.Writing: return Pattern("propWriting", new[] { "s..s..s.", ".ss..ss.", "...s....", "ss..sss.", "..ss...." }, Bottom);
+                case PropShape.Garlic: return Pattern("propGarlic", new[] { "...n....", "...Gn...", "..xsn...", "..wwGn..", "...wxsn.", "..nsww..", ".xsn....", ".www....", "..s....." }, Bottom);
+                case PropShape.Label: return Pattern("propLabel", new[] { "NNnnnnNN", "nUssssUn", "nsNNNnsn", "nUsssusn", "NNnnnnNN" }, Bottom);
+                case PropShape.Note: return Pattern("propNote", new[] { "..n....", ".ussuss", "uNNNssu", "ussNssu", "uNNNNsu", "uuuuuu." }, Bottom);
+                case PropShape.Calendar: return Pattern("propCalendar", new[] { "rkrkrkr", "RRRRRRR", "sCscsCs", "CCCcCCs", "sCscsCs", "ssCCCss", "uuuuuuu" }, Bottom);
+                case PropShape.Book: return Pattern("propBook", new[] { "nnnsnnnn", "sUssuUus", "sNssuNns", "sNnsuNss", "susssuus", "NNnnnnNN" }, Bottom);
+                case PropShape.Barrel: return Pattern("propBarrel", new[] { "..nnnn..", ".nunnun.", "CCCCCCCC", "nunnunnN", "nunnunnN", "CCCCCCCC", ".nunnuN.", "..NNNN.." }, Bottom);
+                case PropShape.Pipe: return Alembic();
+                case PropShape.Gate: return Pattern("propGate", new[] { "..UUUU..", ".UununU.", "UuUUUUuU", "uN....Nu", "un....nu", "un....nu", "un....nu", "uN....Nu", "UU....UU" }, Bottom);
+                default: return White;
+            }
+        }
+
+        static Sprite Alembic()
+        {
+            if (TryGetSprite("alembic", out var cached)) return cached;
+            var texture = Blank(144, 80);
+            for (int x = 0; x < 144; x++)
+            for (int y = 0; y < 80; y++)
+            {
+                float bulb = new Vector2((x - 43) / 24f, (y - 19) / 20f).magnitude;
+                bool neck = x >= 38 && x <= 48 && y >= 33;
+                bool arm = x >= 48 && x <= 116 && y >= 55 && y <= 61;
+                bool outlet = x >= 110 && x <= 116 && y >= 12 && y <= 61;
+                if (bulb > 1f && !neck && !arm && !outlet) continue;
+                Color c = new Color(0.42f, 0.63f, 0.73f, 0.52f);
+                if (bulb > 0.9f && bulb <= 1f || neck && (x == 38 || x == 48) ||
+                    arm && (y == 55 || y == 61) || outlet && (x == 110 || x == 116))
+                    c = new Color(0.65f, 0.8f, 0.86f);
+                else if (bulb <= 0.91f && y < 19 + Mathf.Sin(x * 0.3f) * 1.5f)
+                    c = Color.Lerp(Pal['v'], Pal['V'], y / 22f);
+                if (arm && (x % 19 < 3) || neck && (y == 40 || y == 71)) c = Pal['u'];
+                texture.SetPixel(x, y, c);
+            }
+            return Make("alembic", texture, Bottom);
+        }
+
+        // Dust in window shafts is drawn behind platforms so the shelf silhouettes stay intact.
+        public static Sprite WindowShaft(int width, int depth)
+        {
+            string key = "shaft" + width + "x" + depth;
+            if (TryGetSprite(key, out var cached)) return cached;
+            var t = Blank(width, depth);
+            for (int y = 0; y < depth; y++)
+            for (int x = 0; x < width; x++)
+            {
+                float down = 1f - y / (float)depth;
+                float half = Mathf.Lerp(3, width * 0.5f, down);
+                float side = Mathf.Clamp01(1f - Mathf.Abs(x + 0.5f - width * 0.5f) / half);
+                float alpha = side * (0.25f + 0.25f * (1f - down));
+                if (side > 0.25f && (x * 11 + y * 17) % 113 == 0) alpha += 0.25f;
+                t.SetPixel(x, y, new Color(1, 1, 1, alpha));
+            }
+            return Make(key, t, new Vector2(0.5f, 1));
+        }
+
         /// <summary>Filled box with an outline.</summary>
         public static Sprite Box(string key, int w, int h, Color fill, Color outline, Vector2 pivot)
         {
-            if (Cache.TryGetValue(key, out var c)) return c;
+            if (TryGetSprite(key, out var c)) return c;
             var t = Blank(w, h);
             for (int y = 0; y < h; y++) for (int x = 0; x < w; x++)
                 t.SetPixel(x, y, x == 0 || y == 0 || x == w - 1 || y == h - 1 ? outline : fill);
@@ -69,7 +134,7 @@ namespace IstenmeyenMiras.Gameplay
         /// <summary>Filled circle, optionally soft-edged.</summary>
         public static Sprite Circle(string key, int radius, Color col, bool soft)
         {
-            if (Cache.TryGetValue(key, out var c)) return c;
+            if (TryGetSprite(key, out var c)) return c;
             int s = radius * 2; var t = Blank(s, s);
             for (int y = 0; y < s; y++) for (int x = 0; x < s; x++)
             {
@@ -84,7 +149,7 @@ namespace IstenmeyenMiras.Gameplay
         /// <summary>Circle sector pointing +x (pivot at centre): an arc band when inner &gt; 0, a cone otherwise.</summary>
         public static Sprite Sector(string key, int radius, float halfAngleDeg, float inner01, Color col)
         {
-            if (Cache.TryGetValue(key, out var c)) return c;
+            if (TryGetSprite(key, out var c)) return c;
             int s = radius * 2; var t = Blank(s, s);
             for (int y = 0; y < s; y++) for (int x = 0; x < s; x++)
             {
@@ -106,7 +171,7 @@ namespace IstenmeyenMiras.Gameplay
         public static Sprite Darkness()
         {
             const string key = "darkness";
-            if (Cache.TryGetValue(key, out var c)) return c;
+            if (TryGetSprite(key, out var c)) return c;
             const int s = 512; float r = DarknessHoleRadius; var t = Blank(s, s);
             for (int y = 0; y < s; y++) for (int x = 0; x < s; x++)
             {
@@ -122,7 +187,7 @@ namespace IstenmeyenMiras.Gameplay
         public static Sprite Brick(int variant, bool background)
         {
             string key = "brick" + variant + background;
-            if (Cache.TryGetValue(key, out var c)) return c;
+            if (TryGetSprite(key, out var c)) return c;
             var t = Blank(16, 16);
             Color baseC = background ? new Color(0.17f, 0.14f, 0.16f) : new Color(0.38f, 0.33f, 0.31f);
             Color mortar = background ? new Color(0.10f, 0.08f, 0.10f) : new Color(0.20f, 0.17f, 0.17f);
@@ -141,7 +206,7 @@ namespace IstenmeyenMiras.Gameplay
 
         public static Sprite Window()
         {
-            if (Cache.TryGetValue("window", out var c)) return c;
+            if (TryGetSprite("window", out var c)) return c;
             var t = Blank(16, 16);
             for (int y = 0; y < 16; y++) for (int x = 0; x < 16; x++)
             {
@@ -225,7 +290,7 @@ namespace IstenmeyenMiras.Gameplay
 
         public static Sprite Door()
         {
-            if (Cache.TryGetValue("door", out var c)) return c;
+            if (TryGetSprite("door", out var c)) return c;
             var t = Blank(32, 48);
             for (int y = 0; y < 48; y++) for (int x = 0; x < 32; x++)
             {
@@ -243,7 +308,7 @@ namespace IstenmeyenMiras.Gameplay
 
         public static Sprite Stairs()
         {
-            if (Cache.TryGetValue("stairs", out var c)) return c;
+            if (TryGetSprite("stairs", out var c)) return c;
             var t = Blank(48, 80);
             for (int y = 0; y < 80; y++) for (int x = 0; x < 48; x++)
             {
@@ -258,11 +323,11 @@ namespace IstenmeyenMiras.Gameplay
         public static Sprite Golem(bool armored, bool lidOpen)
         {
             string key = "golem" + armored + lidOpen;
-            if (Cache.TryGetValue(key, out var c)) return c;
-            var t = Blank(48, 56);
+            if (TryGetSprite(key, out var c)) return c;
+            var t = Blank(48, 48);
             var glass = armored ? new Color(0.62f, 0.8f, 0.88f, 0.85f) : new Color(0.62f, 0.8f, 0.6f, 0.55f);
             var brine = new Color(0.75f, 0.78f, 0.35f, 0.9f);
-            for (int y = 0; y < 56; y++) for (int x = 0; x < 48; x++)
+            for (int y = 0; y < 48; y++) for (int x = 0; x < 48; x++)
             {
                 Color k = Color.clear;
                 bool body = x >= 6 && x <= 41 && y >= 4 && y <= 44;
@@ -278,8 +343,8 @@ namespace IstenmeyenMiras.Gameplay
                     if (p1 < 1f || p2 < 1f) k = new Color(0.25f, 0.55f, 0.2f);
                     if ((x == 22 || x == 26) && y == 30) k = new Color(0.95f, 0.9f, 0.2f);
                 }
-                if (y >= 45 && y <= 49 && x >= 8 && x <= 39 && !lidOpen) k = (x + y) % 4 == 0 ? new Color(0.5f, 0.25f, 0.12f) : new Color(0.68f, 0.35f, 0.15f);
-                if (lidOpen && y >= 48 && y <= 52 && x >= 30 && x <= 46) k = new Color(0.68f, 0.35f, 0.15f);
+                if (y >= 45 && x >= 8 && x <= 39 && !lidOpen) k = (x + y) % 4 == 0 ? new Color(0.5f, 0.25f, 0.12f) : new Color(0.68f, 0.35f, 0.15f);
+                if (lidOpen && y >= 45 && x >= 30 && x <= 46) k = new Color(0.68f, 0.35f, 0.15f);
                 if ((x < 6 && x >= 1 && y > 16 && y < 30) || (x > 41 && x <= 46 && y > 16 && y < 30)) k = new Color(0.22f, 0.45f, 0.18f);
                 if ((x >= 10 && x <= 16 || x >= 31 && x <= 37) && y < 4) k = new Color(0.22f, 0.4f, 0.16f);
                 if (k.a > 0f) t.SetPixel(x, y, k);

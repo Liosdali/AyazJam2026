@@ -4,7 +4,7 @@
 > `production/levels/kat-1-kiler/layout.md` (ayrıntılı kanıt tabloları, ışık/prop listesi) ve
 > `production/qa/test-cases/kat-1-kiler-cases.md` (test vakaları). Ekip: `team.size: individual`;
 > anlatı, sanat, sistem ve erişilebilirlik girdileri level-designer tarafından verildi, uzman ajan çağrılmadı.
-> Durum: tasarım onaylandı, **henüz koda işlenmedi** (`FloorMaps.cs` eski haritayı taşıyor).
+> Durum: onaylanan harita, karşılaşmalar, kamera, boss çarpışma ölçüsü, çevresel hikâye ve ışıklar oyuna aktarıldı. Revize rotanın oynanış doğrulaması bekliyor.
 
 ## Quick Reference
 
@@ -203,16 +203,14 @@ sayılınca Turşu #1'e ~0:25'te varılır.
 
 ## Technical Notes
 
-**Uygulama (henüz yapılmadı, ayrı onayla):**
-1. `FloorMaps.Kiler` dizisini yukarıdaki haritayla değiştir. `x` artık çok hücreli bir yığın: ayrıştırıcının
-   bunu kabul ettiği doğrulanmalı.
-2. `FloorDefinition`'a `props[]` (12 hikaye detayı + yer işaretleri) ve `lights[]` eklenir; değerler kodda değil,
-   veri dosyasında: ortam %15, kenar ışığı %35, oyuncu ışığı 96 px, fener 64 px, raf tetik 160 px / 4-7 s / 0.7 s.
-3. Boss `size` yüksekliği 44 px (çarpışma), görsel 48 px.
-4. Kamera ortografik boyutu ~22 × 12.5 tile.
-5. Testler: `production/qa/test-cases/kat-1-kiler-cases.md` içindeki AUTO vakalar EditMode olarak
-   (`KilerMapTests`, `KilerReachabilityTests`, `KilerEncounterLayoutTests`), en kötü durum jumpEff 0.6 /
-   49 px/s / kambur 10×10 ile.
+**Uygulama durumu**
+1. `FloorMaps.Kiler` yukarıdaki haritayı kullanıyor. Boss yenilince her `x` hücresi görünür ve katı olur.
+2. Kiler verisindeki `props[]` 12 çevresel hikâye ayrıntısını ve yer işaretlerini, `lights[]` 19 ışık kaynağını yerleştirir.
+   Son ayrıntının defteri ve kapı tabelası ayrı ayrı okunur. Okunur nesnelere yaklaşınca E ile metin iki saniyeliğine açılır.
+   Ortam %15, yüzey kenarı %35, oyuncu ışığı 96 px, fenerler 64 px. Açılan merdivenler ışık ve kenar hesabına katılır.
+3. Boss çarpışma yüksekliği 44 px, geçici sprite yüksekliği 48 px olarak uygulandı.
+4. Kiler kamerası 12,5 karo yüksekliğinde. 16:9 ekranda yaklaşık 22 karo genişlik gösteriyor.
+5. `KilerRouteTests` oyuncunun hareket kodunu klavye girdisiyle çalıştırır. 49 px/sn ve 0,6 zıplama veriminde başlangıçtan iki şafta, arena raflarına, açılan merdivene ve E ile dilim sonuna gider. Normal gövde, Kambur ve yapışkan zemin ayrı ayrı sınanır. Rota kontrolünde düşmanlar ilerletilmez. Arena davranışları ayrı karşılaşmada sınanır.
 
 **Kabul kriterleri (8):** test vakaları belgesindeki liste: otomatik paketler geçer, zorunlu yol roll'a
 bağlı değil, sıkışma ve açık sıra kırma yok, boss ve gaz fazı çalışır, ≥ 5 yeni oyuncu zaman hedeflerini
@@ -222,12 +220,18 @@ tutturur, `production/qa/evidence/kat1/` altında görsel kanıt, kat çıkış�
 - §7.1: A şaftı 4 → 2 tile; B→C "kırık raf merdiveni" → ikinci wall jump şaftı; C'de Alembik Bacası ve tezgâh.
 - §7.1: "ilk tehlike 30-60 s" = oturum süresi.
 - §7.3: düşme hasarı yok; zemin kenar ışığı.
-- §7.4: arena iç alanı 288 px (320 duvarlar dahil), gaz 160 px'e daralır (192 değil); kenar kutusu eklendi.
 - Kamera ~22 × 12.5 tile.
 
-**Açık sorular:**
-1. Yeniden girişte ne sıfırlanır: düşmanlar, küre zulası, ölü boss, ölüm işaretleri (run'lar arası)?
-2. Kavanoz Ezme'nin 48 px yarıçapı, 64 px yükseklikteki raftaki oyuncuya ulaşıyor mu?
-3. Arenadaki kasa köşesi (x41-42) 1. fazda boss'u güvenle dövmeye izin veriyor, gaz fazında ölümcül:
-   playtest'te bakılacak.
-4. Komşu alanlar: Diriliş Ocağı ve Kat 2 için seviye belgesi (UNRESOLVED).
+### Ölümden sonra Kiler'e dönüş
+
+İlk dört ölümün ardından çark ve Diriliş Ocağı üzerinden Kiler'in A girişine dönülür. Düşmanlar başlangıç yerlerine, Büyük Fermente tam can ve zırhla birinci faza döner. Boss yenildikten sonra merdivene ulaşamadan ölünürse de merdiven kapanır. Zula yeniden bir can ve bir mana küresi içerir. Aynı koşuda kalan taşlar, yadigarlar ve önceki denemelerin ölüm işaretleri korunur.
+
+Beşinci ölüm koşuyu bitirir. Yeni koşuda beş taş ve Dedenin İnadı ile başlanır. Önceki koşuda çarktan gelen yadigarlar ve ölüm işaretleri temizlenir. Ana kural `design/unity-slice.md` §4.1'de tanımlıdır.
+
+### Arena doğrulaması
+
+Torun raf üzerinde durduğunda, doğrudan altındaki arena zeminine inen Kavanoz Ezme'nin 48 px yarıçapı 64 px yükseklikteki ayaklarına ulaşmaz. Soldaki dar cepte faz 1 ezmesi hasar verir. Gölge boss'un sığabileceği iniş yüzeyini gösterir. Faz 2'de sol cep gaz içindedir. İki raf da ortadaki 160 px güvenli alan içinde kalır.
+
+**Açık sorular**
+
+Oyuncuların kasa köşesini nasıl kullandığı oynanış oturumlarında izlenecek. Diriliş Ocağı ve Kat 2 için ayrı seviye belgeleri bekliyor.

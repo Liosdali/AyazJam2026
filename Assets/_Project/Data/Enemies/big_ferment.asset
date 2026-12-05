@@ -15,7 +15,7 @@ MonoBehaviour:
   id: big_ferment
   displayName: "B\xFCy\xFCk Fermente"
   hp: 600
-  size: {x: 40, y: 48}
+  size: {x: 40, y: 44}
   patrolSpeed: 30
   chaseSpeed: 30
   sightX: 320

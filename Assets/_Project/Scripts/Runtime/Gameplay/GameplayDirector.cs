@@ -9,8 +9,9 @@ namespace IstenmeyenMiras.Gameplay
     /// </summary>
     public sealed class GameplayDirector : MonoBehaviour
     {
-        [Header("Kamera (16 px = 1 birim; 15 tile yükseklik = 720p'de 3x)")]
+        [Header("Kamera (16 px = 1 birim)")]
         public float viewHeightTiles = 15f;
+        public float kilerViewHeightTiles = 12.5f;
         [Tooltip("Bakış yönünde ileri kayma (px)")] public float lookAhead = 48f;
         [Tooltip("Tırmanış için yukarı kayma (px)")] public float verticalBias = 24f;
         [Tooltip("Takip yumuşaklığı (1/s)")] public float followSharpness = 6f;
@@ -38,7 +39,7 @@ namespace IstenmeyenMiras.Gameplay
             camGo.transform.SetParent(transform, false);
             camGo.tag = "MainCamera";
             _cam = camGo.AddComponent<Camera>();
-            _cam.orthographic = true; _cam.orthographicSize = viewHeightTiles * 0.5f;
+            _cam.orthographic = true;
             _cam.clearFlags = CameraClearFlags.SolidColor; _cam.backgroundColor = new Color(0.05f, 0.04f, 0.06f);
             _cam.nearClipPlane = -50f; _cam.farClipPlane = 50f;
             camGo.transform.position = new Vector3(0f, 0f, -10f);
@@ -61,6 +62,7 @@ namespace IstenmeyenMiras.Gameplay
         void Build(int index, bool report)
         {
             _level?.Destroy();
+            _cam.orthographicSize = (index == 1 ? kilerViewHeightTiles : viewHeightTiles) * 0.5f;
             _level = new Level(_session, _data, index, transform, _input, _cam);
             _camPx = _level.Player.Center; _look = 0f;
             UpdateCamera(1f);
@@ -125,6 +127,12 @@ namespace IstenmeyenMiras.Gameplay
             _dark.enabled = true;
             float r = f.lightRadius > 0f ? f.lightRadius : 96f;
             if (_level.Has(HeirloomBehaviour.WideLight)) r *= _level.P(HeirloomBehaviour.WideLight).lightRadiusMult;
+            if (_level.Lighting != null)
+            {
+                _dark.enabled = false;
+                _level.Lighting.Update(_level.Player.Center, r);
+                return;
+            }
             _dark.transform.position = Vis.ToWorld(_level.Player.Center);
             _dark.transform.localScale = Vector3.one * (r / PlaceholderArt.DarknessHoleRadius);
             _dark.color = new Color(0f, 0f, 0f, 1f - f.ambientBrightness);

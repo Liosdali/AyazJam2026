@@ -28,7 +28,7 @@ namespace IstenmeyenMiras.Gameplay
         public bool Active;
         S _s = S.Dormant; float _t, _invuln, _lift; float _facing = -1f;
         readonly Dictionary<AttackDefinition, float> _cd = new Dictionary<AttackDefinition, float>();
-        float _shadowX; SpriteRenderer _shadow, _tele;
+        Vector2 _landing; SpriteRenderer _shadow, _tele;
         Vector2 _sprayDir;
         bool _vapourOn; float _vapourT; HazardZone _vapL, _vapR;
         readonly float _groundY;
@@ -77,7 +77,12 @@ namespace IstenmeyenMiras.Gameplay
             {
                 case S.Walk: break;
                 case S.Throw: _t = _d.VinegarThrow.telegraph; break;
-                case S.Slam: _t = _d.JarSlam.telegraph; _shadowX = P.Pos.x; _shadow = Vis.Sprite(L.Root, "SlamShadow", Vis.Pick(_d.JarSlam.telegraphSprite, PlaceholderArt.Shadow), Order.Telegraph, new Vector2(_shadowX, _groundY)); _shadow.transform.localScale = new Vector3(_d.JarSlam.radius * 2f / 16f, 1f, 1f); break;
+                case S.Slam:
+                    _t = _d.JarSlam.telegraph;
+                    _landing = SlamLanding(P.Pos.x);
+                    _shadow = Vis.Sprite(L.Root, "SlamShadow", Vis.Pick(_d.JarSlam.telegraphSprite, PlaceholderArt.Shadow), Order.Telegraph, _landing);
+                    _shadow.transform.localScale = new Vector3(_d.JarSlam.radius * 2f / 16f, 1f, 1f);
+                    break;
                 case S.Spray:
                     _t = _d.GarlicSpray.telegraph;
                     _sprayDir = (P.Center - Mouth).normalized;
@@ -212,22 +217,50 @@ namespace IstenmeyenMiras.Gameplay
             }
         }
 
+        // Keep the strike underneath a shelf. At a crate lip, slide the footprint along the floor
+        // if it still covers the target. In the narrow pocket the first landing that fits is on the crate.
+        Vector2 SlamLanding(float targetX)
+        {
+            float half = Size.x * 0.5f;
+            float min = L.ArenaPx.xMin + TileWorld.Tile + half;
+            float max = L.ArenaPx.xMax - TileWorld.Tile - half;
+            float x = Mathf.Clamp(targetX, min, max);
+            for (float y = _groundY; y <= _groundY + slamLift; y += TileWorld.Tile)
+            {
+                for (int offset = 0; offset <= half; offset++)
+                {
+                    if (Fits(x + offset, y)) return new Vector2(x + offset, y);
+                    if (offset > 0 && Fits(x - offset, y)) return new Vector2(x - offset, y);
+                }
+            }
+            return Pos;
+
+            bool Fits(float center, float bottom)
+            {
+                if (center < min || center > max) return false;
+                var box = new Rect(center - half, bottom, Size.x, Size.y);
+                if (L.Map.Overlaps(box)) return false;
+                box.y -= 1f;
+                return L.Map.Overlaps(box);
+            }
+        }
+
         /// <summary>Kavanoz Ezme: rises, shadow tracks Torun's x (locked for telegraphLock), lands: radius damage + two ground waves.</summary>
         void TickSlam(float dt)
         {
             var a = _d.JarSlam;
             _t -= dt;
             _lift = Mathf.MoveTowards(_lift, slamLift, slamLift / Mathf.Max(0.05f, a.telegraph * 0.3f) * dt);
-            if (_t > a.telegraphLock) _shadowX = Mathf.Clamp(P.Pos.x, L.ArenaPx.xMin + 16f + Size.x * 0.5f, L.ArenaPx.xMax - 16f - Size.x * 0.5f);
+            if (_t > a.telegraphLock) _landing = SlamLanding(P.Pos.x);
             if (_shadow != null)
             {
-                _shadow.transform.position = Vis.ToWorld(new Vector2(_shadowX, _groundY));
+                _shadow.transform.position = Vis.ToWorld(_landing);
                 _shadow.color = _t <= a.telegraphLock ? new Color(1f, 0.3f, 0.3f, 0.9f) : new Color(1f, 1f, 1f, 0.8f);
             }
-            Pos.x = Mathf.MoveTowards(Pos.x, _shadowX, 400f * dt);
+            Pos.x = Mathf.MoveTowards(Pos.x, _landing.x, 400f * dt);
             if (_t > 0f) return;
-            Pos.x = _shadowX; _lift = 0f;
-            var c = new Vector2(_shadowX, _groundY);
+            Pos = _landing; _lift = 0f;
+            var c = _landing;
             L.Burst(PlaceholderArt.Ring(Mathf.RoundToInt(a.radius)), c, 0.3f, new Color(1f, 0.85f, 0.5f));
             L.Feedback(0f, _d.Tuning.shakeSlamPx, _d.Tuning.shakeSlamDur); // slam landing shake, no hit-stop (design/gdd/dynamic-flow.md §3.4)
             if (Level.CircleBox(c, a.radius, P.Box)) P.Hurt(a.damage, a.deathCause, c, new Vector2(220f, -160f), true);

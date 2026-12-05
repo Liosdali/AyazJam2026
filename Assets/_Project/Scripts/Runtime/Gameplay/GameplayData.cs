@@ -72,7 +72,7 @@ namespace IstenmeyenMiras.Gameplay
             {
                 d.Boss = Warn(ScriptableObject.CreateInstance<BossDefinition>(), "big_ferment");
                 d.Boss.id = "big_ferment";
-                Set(d.Boss, "Büyük Fermente", 600, new Vector2(40, 48), 30, 30, 320, 224, 10, Vector2.zero, DeathCause.Crush);
+                Set(d.Boss, "Büyük Fermente", 600, new Vector2(40, 44), 30, 30, 320, 224, 10, Vector2.zero, DeathCause.Crush);
                 d.Boss.onDeath = new OnDeathEffect { dropsOrbs = false };
             }
             d.VinegarThrow = Attack(d.Boss, "vinegar_throw", a =>

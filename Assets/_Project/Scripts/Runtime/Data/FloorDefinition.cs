@@ -6,6 +6,30 @@ namespace IstenmeyenMiras
     /// <summary>Horizontal travel direction of a floor section.</summary>
     public enum SectionDirection { LeftToRight = 0, RightToLeft = 1 }
 
+    public enum PropShape { Sign, Slipper, Jar, Writing, Garlic, Label, Note, Calendar, Book, Barrel, Pipe, Gate }
+
+    [Serializable]
+    public class FloorProp
+    {
+        public string key;
+        public Vector2Int tile, sizePixels;
+        public PropShape shape;
+        public Sprite sprite;
+        [TextArea] public string text;
+        public bool followsShelf;
+    }
+
+    [Serializable]
+    public class FloorLight
+    {
+        public Vector2Int tile;
+        public Color tint = Color.white;
+        public float radius;
+        [Tooltip("Aşağı doğru koninin tam genişliği (px). Sıfır: dairesel ışık.")] public float coneWidth;
+        [Range(0, 1)] public float intensity = 1f, modulation;
+        public float frequency;
+    }
+
     /// <summary>One placed enemy or hazard inside a section (tile coordinates, y down).</summary>
     [Serializable]
     public class SpawnEntry
@@ -42,6 +66,9 @@ namespace IstenmeyenMiras
         [Tooltip("Torun ışık yarıçapı (px)")] public float lightRadius = 96f;
         [Tooltip("Işık dışı parlaklık")] [Range(0f, 1f)] public float ambientBrightness = 0.15f;
         public float lanternRadius = 64f;
+        [Range(0, 1)] public float edgeBrightness = 0.35f;
+        public FloorLight[] lights = Array.Empty<FloorLight>();
+        public FloorProp[] props = Array.Empty<FloorProp>();
 
         [Header("Anlatı")]
         [Tooltip("Boşsa WitchNotes.floorNotes kullanılır")] public DialogueLine witchNote = new DialogueLine(Speaker.Cadi, "");

@@ -142,6 +142,7 @@ namespace IstenmeyenMiras.Gameplay
         enum S { Wait, Telegraph, Falling }
         readonly Level _l; readonly HazardDefinition _def; readonly Vector2 _anchor; readonly float _floorY;
         readonly SpriteRenderer _shelf; SpriteRenderer _shadow, _bottle;
+        public Transform Visual => _shelf.transform;
         S _s = S.Wait; float _t; Vector2 _bPos; float _bVy;
 
         public BottleShelf(Level l, HazardDefinition def, Vector2 anchorTop)

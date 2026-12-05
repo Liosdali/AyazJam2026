@@ -45,6 +45,9 @@ namespace IstenmeyenMiras.Gameplay
         TextMesh _prompt;
         SpriteRenderer _stairs;
         Tilemap _front;
+        Tilemap _edges;
+        Tile _edgeTile;
+        internal FloorLighting Lighting { get; private set; }
         Tile _stepTile;
 
         public SeededRandom Rng => Session.Run.Random;
@@ -75,6 +78,12 @@ namespace IstenmeyenMiras.Gameplay
             ArenaPx = Map.TileRectToWorld(Floor != null && Floor.bossArena.width > 0 ? Floor.bossArena : new RectInt(40, 0, 20, 14));
             BuildTiles();
             BuildObjects();
+            if (Floor != null)
+            {
+                BuildProps();
+                if (Floor.lights != null && Floor.lights.Length > 0)
+                    Lighting = new FloorLighting(this, Resources.Load<Shader>("FloorLighting"));
+            }
             BuildMarkers();
             _prompt = Vis.Text(Root, "", Vector2.zero, 6f, new Color(1f, 0.95f, 0.75f));
         }
@@ -88,6 +97,14 @@ namespace IstenmeyenMiras.Gameplay
             gridGo.AddComponent<Grid>();
             var back = MakeTilemap(gridGo.transform, "Back", Order.BackTile);
             _front = MakeTilemap(gridGo.transform, "Front", Order.Tile);
+            if (Floor != null && Floor.edgeBrightness > 0)
+            {
+                _edges = MakeTilemap(gridGo.transform, "SurfaceEdges", Order.Darkness + 1);
+                _edges.color = new Color(Floor.edgeBrightness, Floor.edgeBrightness, Floor.edgeBrightness, 1f);
+                _edgeTile = MakeTile(PlaceholderArt.Pattern("surfaceEdge", new[] { "wwwwwwwwwwwwwwww",
+                    ".", ".", ".", ".", ".", ".", ".", ".", ".", ".", ".", ".", ".", ".", "." }, Vector2.zero));
+                RefreshEdges();
+            }
             var solid = new Tile[3]; var bg = new Tile[3];
             for (int i = 0; i < 3; i++) { solid[i] = MakeTile(PlaceholderArt.Brick(i, false)); bg[i] = MakeTile(PlaceholderArt.Brick(i, true)); }
             var beam = MakeTile(PlaceholderArt.Beam); var window = MakeTile(Vis.Pick(Floor != null ? Floor.windowBackdropSprite : null, PlaceholderArt.Window()));
@@ -100,7 +117,7 @@ namespace IstenmeyenMiras.Gameplay
                     int v = (x * 7 + row * 13) % 3;
                     back.SetTile(cell, c == 'w' ? window : bg[v]);
                     if (c == '#') _front.SetTile(cell, solid[v]);
-                    else if (c == 'n') _front.SetTile(cell, beam);
+                    else if (TileWorld.IsBeam(c)) _front.SetTile(cell, beam);
                 }
             if (Floor != null && Floor.backgroundSprite != null)
                 Vis.Sprite(Root, "Background", Floor.backgroundSprite, Order.Backdrop, new Vector2(Map.WidthPx * 0.5f, Map.HeightPx * 0.5f));
@@ -120,6 +137,48 @@ namespace IstenmeyenMiras.Gameplay
 
         static Tile MakeTile(Sprite s) { var t = ScriptableObject.CreateInstance<Tile>(); t.sprite = s; t.colliderType = Tile.ColliderType.None; return t; }
 
+        void RefreshEdges()
+        {
+            if (_edges == null) return;
+            for (int row = 1; row < Map.Height; row++)
+            for (int x = 0; x < Map.Width; x++)
+            {
+                bool exposed = Map.IsSolidChar(Map.At(x, row)) && !Map.IsSolidChar(Map.At(x, row - 1));
+                _edges.SetTile(new Vector3Int(x, Map.Height - 1 - row, 0), exposed ? _edgeTile : null);
+            }
+        }
+
+        void BuildProps()
+        {
+            foreach (var prop in Floor.props)
+            {
+                if (prop == null) continue;
+                var pos = Map.TileBottom(prop.tile.x, prop.tile.y);
+                var sprite = prop.sprite != null ? prop.sprite : PlaceholderArt.FloorDecoration(prop.shape);
+                var sr = Vis.Sprite(Root, prop.key, sprite, Order.Prop, pos);
+                if (prop.sizePixels.x > 0 && prop.sizePixels.y > 0)
+                    sr.transform.localScale = new Vector3(prop.sizePixels.x / (TileWorld.Tile * sprite.bounds.size.x),
+                        prop.sizePixels.y / (TileWorld.Tile * sprite.bounds.size.y), 1f);
+                if (prop.shape == PropShape.Calendar && prop.sprite == null)
+                {
+                    var caption = Vis.Text(Root, "UYKU", pos + Vector2.up * 4f, 3f, new Color(0.18f, 0.12f, 0.12f));
+                    caption.GetComponent<MeshRenderer>().sortingOrder = Order.Prop + 1;
+                    var strike = Vis.Sprite(Root, "TakvimÇizgisi", PlaceholderArt.White, Order.Prop + 2, pos + Vector2.up * 6f);
+                    strike.color = new Color(0.5f, 0.15f, 0.15f);
+                    strike.transform.localScale = new Vector3(10, 1, 1);
+                    strike.transform.rotation = Quaternion.Euler(0, 0, 12);
+                }
+                if (prop.followsShelf && _shelves.Count > 0)
+                {
+                    var nearest = _shelves[0].Visual;
+                    foreach (var shelf in _shelves)
+                        if ((shelf.Visual.position - sr.transform.position).sqrMagnitude < (nearest.position - sr.transform.position).sqrMagnitude)
+                            nearest = shelf.Visual;
+                    sr.transform.SetParent(nearest, true);
+                }
+            }
+        }
+
         void BuildObjects()
         {
             Vector2 start = new Vector2(Map.WidthPx * 0.5f, 32f);
@@ -138,8 +197,8 @@ namespace IstenmeyenMiras.Gameplay
                         case 'L': AddLantern(Map.TileCenter(x, row)); break;
                         case 'K': Boss = new BossFerment(this, Data, bottom); break;
                         case 'o':
-                            SpawnOrb(true, bottom + new Vector2(-3f, 0f), Vector2.zero).Life = float.MaxValue;
-                            SpawnOrb(false, bottom + new Vector2(3f, 0f), Vector2.zero).Life = float.MaxValue;
+                            // The paired stash markers hold one heal orb followed by one mana orb.
+                            SpawnOrb(Map.At(x - 1, row) != 'o', bottom, Vector2.zero).Life = float.MaxValue;
                             break;
                         case 'X': _exitPx = _hasExit ? Rect.MinMaxRect(Mathf.Min(_exitPx.xMin, bottom.x - 8f), Mathf.Min(_exitPx.yMin, bottom.y), Mathf.Max(_exitPx.xMax, bottom.x + 8f), Mathf.Max(_exitPx.yMax, bottom.y + 16f)) : new Rect(bottom.x - 8f, bottom.y, 16f, 16f); _hasExit = true; break;
                         case 'H':
@@ -179,6 +238,7 @@ namespace IstenmeyenMiras.Gameplay
         {
             Lanterns.Add(c);
             Vis.Sprite(Root, "Lantern", PlaceholderArt.Lantern, Order.Lantern, c);
+            if (Floor != null && Floor.lights != null && Floor.lights.Length > 0) return;
             float r = Floor != null && Floor.lanternRadius > 0f ? Floor.lanternRadius : 64f;
             var glow = Vis.Sprite(Root, "LanternGlow", PlaceholderArt.Circle("glow", 32, new Color(1f, 0.75f, 0.35f, 0.22f), true), Order.Lantern, c);
             glow.transform.localScale = Vector3.one * (r / 32f);
@@ -282,6 +342,8 @@ namespace IstenmeyenMiras.Gameplay
         public void OpenStairs()
         {
             StairsOpen = true; Map.HiddenStepsSolid = true;
+            RefreshEdges();
+            Lighting?.Bake();
             for (int row = 0; row < Map.Height; row++)
                 for (int x = 0; x < Map.Width; x++)
                     if (Map.At(x, row) == 'x') _front.SetTile(new Vector3Int(x, Map.Height - 1 - row, 0), _stepTile);
@@ -507,11 +569,29 @@ namespace IstenmeyenMiras.Gameplay
             }
             if (_prompt != null)
             {
+                if (prompt == null && Floor != null && !p.Dead)
+                {
+                    FloorProp nearest = null;
+                    float best = 32f * 32f;
+                    foreach (var prop in Floor.props)
+                    {
+                        if (prop == null || string.IsNullOrEmpty(prop.text)) continue;
+                        var point = Map.TileCenter(prop.tile.x, prop.tile.y);
+                        float distance = (point - p.Center).sqrMagnitude;
+                        if (distance >= best) continue;
+                        nearest = prop; at = point; best = distance;
+                    }
+                    if (nearest != null)
+                    {
+                        prompt = "E: Oku"; at += Vector2.up * 8f;
+                        if (interact) Session.ReportToast(nearest.text);
+                    }
+                }
                 _prompt.gameObject.SetActive(prompt != null);
                 if (prompt != null) { _prompt.text = prompt; _prompt.transform.position = Vis.ToWorld(at); }
             }
         }
 
-        public void Destroy() { Boss?.ClearSessionBar(); if (Root != null) Object.Destroy(Root.gameObject); }
+        public void Destroy() { Lighting?.Destroy(); Boss?.ClearSessionBar(); if (Root != null) Object.Destroy(Root.gameObject); }
     }
 }

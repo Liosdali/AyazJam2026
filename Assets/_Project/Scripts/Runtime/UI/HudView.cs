@@ -54,6 +54,9 @@ namespace IstenmeyenMiras.UI
             _banner = banner.gameObject.AddComponent<CanvasGroup>();
             _banner.alpha = 0f; _banner.blocksRaycasts = false;
             _bannerText = UIKit.Text(banner, "Text", "", 34, UIColors.Seal, TextAnchor.MiddleCenter, FontStyle.Bold, 10f);
+            _bannerText.resizeTextForBestFit = true;
+            _bannerText.resizeTextMinSize = 18;
+            _bannerText.resizeTextMaxSize = 34;
 
             // Hints.
             _hint = UIKit.Rect(Root, "Hint", new Vector2(0f, 0f), new Vector2(0.5f, 0f), new Vector2(16f, 8f), new Vector2(0f, 40f));

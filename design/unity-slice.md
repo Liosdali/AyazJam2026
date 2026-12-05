@@ -82,13 +82,15 @@ Boss faz geçişinde 2 heal + 2 mana orb. Kürenin ömrü 12 s, toplama yarıça
 ### 4.1 Çözümleme sırası (kesin)
 
 1. Can ≤ 0: oyun durur (hitstop 0.25 s). `cause` (DeathCause), `floorId`, ölüm konumu kaydedilir.
-2. `deathCount += 1`, `stones = 5 - deathCount`. Ölüm işareti konumda kalıcı olarak yaratılır.
+2. `deathCount += 1`, `stones = 5 - deathCount`. Ölüm işareti düşülen katta, aynı koşunun sonuna kadar konumunu ve deneme numarasını korur.
 3. `stones == 0` → Game Over: cadının "Son ölüm" notu, iskelet ekranı, "Yeniden başla" (yeni seed değil, `seed+run`). Bitti.
 4. Cadının notu ekranı (4.3 seçim kuralı). Taş çatlama animasyonu (0.8 s). Tıkla / 2.5 s.
 5. Vasiyet Ruleti: dilimler kurulur (4.2), sonuç RNG ile seçilir, çark `wheelSpin` süresince döner ve seçilen dilimde durur. Kart: ad, buff, debuff, tooltip, "Yeni miras eklendiğinde" notu.
 6. Yadigar listeye eklenir, stat yeniden hesaplanır (tabanlar uygulanır), görsel iz sprite katmanı açılır.
 7. Sahne Diriliş Ocağı'na geçer. Can ve mana dolu. Dede replikleri (4.3).
-8. Kule kapısı (E) Torun'u ulaşılan en yüksek katın başına götürür. Kat düşmanları ve boss sıfırlanır; ölüm işaretleri kalır.
+8. Kule kapısı (E) Torun'u ulaşılan en yüksek katın başına götürür. Kiler'de tüm düşmanlar başlangıç yerleşiminde yeniden doğar. Büyük Fermente daha önce yenilmiş olsa bile tam can ve zırhla birinci fazda başlar. Çıkış merdiveni tekrar kapanır. Kambur tünelindeki zula bir can ve bir mana küresiyle yenilenir. Yadigarların küre toplama kuralları geçerlidir.
+
+Ocak'a dönüşte kalan taşlar, kazanılan yadigarlar ve ölüm işaretleri korunur. Yeni koşu beş taş, ilk deneme ve yalnız başlangıç yadigarıyla (Dedenin İnadı) açılır. Önceki koşunun ölüm işaretleri temizlenir.
 
 Rulet asla Game Over tetiklemez; Game Over yalnız 3. adımda olur (Adalet Kuralı). Hiçbir yadigar ölüm
 şartı taşımaz (prototipteki Çatlak Omurga / Çürüyen İlik tipi kurallar kaldırıldı).
@@ -245,7 +247,7 @@ havadayken mermi; dar koridorda değil açık alanda öldür, parçaları yapı�
 | Sirke Fırlatma | 1, 2 | 0.6 s kol kalkar | 3 sirke topu yay çizerek, oyuncu x'ine ±40 px dağılım, her biri 12 hasar (Splash), düştüğü yerde 32 px birikinti 6 s | 3.5 s |
 | Kavanoz Ezme | 1, 2 | 0.8 s havaya zıplar, yerde gölge oyuncu x'ini izler (son 0.3 s kilitli) | İnişte 48 px yarıçap 25 hasar (Crush) + iki yana 140 px/s zemin dalgası, 10 hasar, 12 px yüksek (zıplanır) | 6.0 s |
 | Kapak Açma (faz geçişi) | 1 → 2 | hp ≤ 300: 1.5 s hasar almaz, kapak açılır | 2 heal + 2 mana küre saçar | bir kez |
-| Sarımsak Buharı | 2 | sürekli | Arena iki yandan 64'er px daralır (3 s'de); buhar içinde 12 hasar/s (Poison). Arena 320 → 192 px. | kalıcı |
+| Sarımsak Buharı | 2 | sürekli | Duvarlar dahil genişlik 320 px. Oynanabilir 288 px iç alanda gaz 3 saniyede her iki yandan 64 px ilerler. Ortada 160 px güvenli alan kalır. Gaz saniyede 12 Poison hasarı verir. | kalıcı |
 | Sarımsak Püskürtme | 2 | 0.9 s kapak titrer, koni yönü işaretlenir | 96 px koni ±30°, 18 hasar (Poison) | 5.0 s |
 
 Faz 2'de tüm cooldownlar ×0.8. Saldırı seçimi: ikisi de hazırsa seeded eşit. Hedef dövüş süresi

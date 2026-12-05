@@ -47,14 +47,16 @@ namespace IstenmeyenMiras.Gameplay
         public Rect TileRectToWorld(RectInt r) => new Rect(r.x * Tile, (Height - r.y - r.height) * Tile, r.width * Tile, r.height * Tile);
 
         /// <summary>True if the char collides.</summary>
-        public bool IsSolidChar(char c) => c == '#' || c == 'n' || (c == 'x' && HiddenStepsSolid);
+        public bool IsSolidChar(char c) => c == '#' || IsBeam(c) || (c == 'x' && HiddenStepsSolid);
+
+        public static bool IsBeam(char c) => c == 'n' || c == 'o';
 
         /// <summary>Solid part of a tile, if any.</summary>
         public bool SolidRect(int x, int row, out Rect r)
         {
             char c = At(x, row);
             float x0 = x * Tile, y0 = (Height - 1 - row) * Tile;
-            if (c == 'n') { r = new Rect(x0, y0 + Tile - BeamThickness, Tile, BeamThickness); return true; }
+            if (IsBeam(c)) { r = new Rect(x0, y0 + Tile - BeamThickness, Tile, BeamThickness); return true; }
             if (IsSolidChar(c)) { r = new Rect(x0, y0, Tile, Tile); return true; }
             r = default; return false;
         }
