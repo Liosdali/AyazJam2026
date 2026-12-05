@@ -159,7 +159,8 @@ namespace IstenmeyenMiras.Gameplay
             }
             if (overhead && L.Has(HeirloomBehaviour.Hunch)) dmg *= L.P(HeirloomBehaviour.Hunch).overheadDamageMult;
             Hp -= dmg; _lastCause = cause;
-            L.Burst(PlaceholderArt.Ring(6), Center, 0.15f, new Color(1f, 0.3f, 0.3f));
+            if (!dot) L.HitSpark(Center, Center - from);
+            else L.Burst(PlaceholderArt.Ring(6), Center, 0.15f, new Color(1f, 0.3f, 0.3f));
             if (!dot)
             {
                 _invuln = _t.invuln;

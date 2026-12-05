@@ -531,6 +531,49 @@ namespace IstenmeyenMiras.Gameplay
             return fx;
         }
 
+        public void HitSpark(Vector2 pos, Vector2 dir, bool bolt = false)
+        {
+            var sprite = PlaceholderArt.Pattern("hit_spark", new[] {
+                "...w...", "w..w..w", ".w.w.w.", "..www..", "wwwwwww", "..www..", ".w.w.w.", "w..w..w", "...w..."
+            }, new Vector2(0.5f, 0.5f));
+            float angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
+            Burst(sprite, pos, 0.24f, bolt ? new Color(0.8f, 0.6f, 1f) : new Color(1f, 0.85f, 0.45f), angle);
+        }
+
+        public void Shards(Vector2 pos, Vector2 size, Color color, int count = 10)
+        {
+            var sprite = PlaceholderArt.Pattern("shard", new[] { ".ww", "www", "ww." }, new Vector2(0.5f, 0.5f));
+            for (int i = 0; i < count; i++)
+            {
+                float angle = (i + 0.5f) * 2f * Mathf.PI / count;
+                var dir = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle));
+                var fx = Burst(sprite, pos + Vector2.Scale(dir, size * 0.25f), 0.5f, color);
+                fx.Velocity = Vector2.Scale(dir, size * 1.3f);
+                fx.Spin = (i % 2 == 0 ? 1f : -1f) * 240f;
+            }
+        }
+
+        public void EnemyDeath(Sprite sprite, AnimationClip clip, Vector2 pos, Vector2 size, float facing, float scale, Color tint)
+        {
+            var fx = Burst(sprite, pos, clip != null ? Mathf.Max(0.3f, clip.length) : 0.4f, tint, 0f, Order.Enemy);
+            fx.Sr.transform.localScale = new Vector3(facing * scale, scale, 1f);
+            if (clip != null) { fx.Clip = clip; fx.Player = new ClipPlayer(fx.Sr.gameObject); fx.Player.Play(clip, 0f); fx.Fade = false; }
+            Shards(pos + Vector2.up * size.y * 0.5f, size, tint, 8);
+        }
+
+        public void PaperGust(Vector2 origin, Vector2 dir, float range, float halfAngle)
+        {
+            var paper = PlaceholderArt.Pattern("gust_paper", new[] { "wwwww", "wxxxw", "wwwww", "wwwww" }, new Vector2(0.5f, 0.5f));
+            for (int i = 0; i < 12; i++)
+            {
+                float angle = Mathf.Lerp(-halfAngle, halfAngle, (i % 5) / 4f);
+                var travel = Quaternion.Euler(0f, 0f, angle) * (Vector3)dir;
+                var fx = Burst(paper, origin + (Vector2)travel * (range * (i / 5) * 0.12f), 0.65f, Color.white, angle);
+                fx.Velocity = (Vector2)travel * (range * 1.15f);
+                fx.Spin = (i % 2 == 0 ? 1f : -1f) * 200f;
+            }
+        }
+
         /// <summary>Called by the boss on death: steps become solid, stairs appear (design §7.4 "1.5 s sonra merdiven açılır").</summary>
         public void OpenStairs()
         {
@@ -673,7 +716,7 @@ namespace IstenmeyenMiras.Gameplay
                         pr.Vel = new Vector2(Mathf.Cos(ang), Mathf.Sin(ang)) * pr.Vel.magnitude;
                     }
                     var next = pr.Pos + pr.Vel * dt;
-                    if (pr.Kind == ProjKind.Bolt && HitEnemyAt(pr, next)) { pr.Destroy(); continue; }
+                    if (pr.Kind == ProjKind.Bolt && HitEnemyAt(pr, next)) { HitSpark(next, pr.Vel, true); pr.Destroy(); continue; }
                     if (pr.Kind == ProjKind.Vinegar && p != null && !p.Dead && CircleBox(next, pr.Radius, p.Box))
                     {
                         p.Hurt(pr.Damage, pr.Cause, pr.Pos, new Vector2(80f, -60f), pr.Vel.y < 0f);
@@ -683,7 +726,18 @@ namespace IstenmeyenMiras.Gameplay
                     {
                         if (pr.Kind == ProjKind.Vinegar && pr.Attack != null && pr.Attack.hazardSpawn != null && pr.Vel.y < 0f)
                             SpawnZone(pr.Attack.hazardSpawn, new Vector2(next.x, Mathf.Floor(next.y / 16f) * 16f + 16f), pr.Attack.hazardSize > 0f ? pr.Attack.hazardSize : 32f, pr.Attack.hazardLifetime > 0f ? pr.Attack.hazardLifetime : 6f);
-                        Burst(PlaceholderArt.Ring(4), pr.Pos, 0.15f, Color.white);
+                        if (pr.Kind == ProjKind.Bolt)
+                        {
+                            var outside = pr.Pos; var inside = next;
+                            if (!Map.IsSolidPoint(outside))
+                                for (int step = 0; step < 8; step++)
+                                {
+                                    var mid = (outside + inside) * 0.5f;
+                                    if (Map.IsSolidPoint(mid)) inside = mid; else outside = mid;
+                                }
+                            HitSpark(outside, pr.Vel, true);
+                        }
+                        else Burst(PlaceholderArt.Ring(4), pr.Pos, 0.15f, Color.white);
                         pr.Destroy(); continue;
                     }
                     pr.Pos = next;

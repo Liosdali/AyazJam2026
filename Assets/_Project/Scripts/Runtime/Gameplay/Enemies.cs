@@ -82,6 +82,7 @@ namespace IstenmeyenMiras.Gameplay
         {
             if (!Hittable) return;
             Hp -= h.Damage; Flash = 0.1f;
+            if (h.Kind != HitKind.Bolt) L.HitSpark(Center - h.Dir.normalized * Size.x * 0.35f, h.Dir);
             if (h.Knock > 0f) { Vel.x = Mathf.Sign(h.Dir.x == 0f ? DirToPlayer * -1f : h.Dir.x) * h.Knock; Vel.y = h.Knock * 0.4f; Stun = 0.2f; }
             if (Hp <= 0f) { Die(); if (h.FromPlayer) CreditKill(); }
         }
@@ -115,7 +116,7 @@ namespace IstenmeyenMiras.Gameplay
                     }
                 if (od.dropsOrbs) L.DropOrbs(Center);
             }
-            L.Burst(PlaceholderArt.Ring(8), Center, 0.25f, new Color(1f, 1f, 1f, 0.8f));
+            L.EnemyDeath(Sr != null ? Sr.sprite : null, Def.deathClip, Pos, Size, Facing, Def.visualScale, Def.tint);
         }
 
         public void Tick(float dt)
@@ -191,6 +192,7 @@ namespace IstenmeyenMiras.Gameplay
             if (!Hittable) return;
             if (_s == S.Fuse || _s == S.Launched)
             {
+                if (h.Kind != HitKind.Bolt) L.HitSpark(Center - h.Dir.normalized * Size.x * 0.35f, h.Dir);
                 if (h.Kind == HitKind.Melee) // "Fuse'da Ters C yerse geri savrulur ve indiği yerde patlar"
                 {
                     _s = S.Launched; _airTime = 0f; ClearWarn();

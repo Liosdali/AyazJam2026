@@ -70,12 +70,19 @@ namespace IstenmeyenMiras.Gameplay
     public sealed class Fx
     {
         public SpriteRenderer Sr; public float Life, MaxLife; public Body Follow; public Vector2 Offset; public bool Fade = true;
+        public Vector2 Velocity; public float Spin;
+        public AnimationClip Clip; public ClipPlayer Player;
+        float _startAlpha = -1f;
         public bool Tick(float dt)
         {
             Life -= dt;
             if (Sr == null) return false;
+            if (_startAlpha < 0f) _startAlpha = Sr.color.a;
             if (Follow != null) Sr.transform.position = Vis.ToWorld(Follow.Center + Offset);
-            if (Fade) { var c = Sr.color; c.a = Mathf.Clamp01(Life / Mathf.Max(0.01f, MaxLife)) * c.a + 0f; Sr.color = c; }
+            Sr.transform.position += Vis.ToWorld(Velocity * dt);
+            Sr.transform.Rotate(0f, 0f, Spin * dt);
+            if (Clip != null) Player.Play(Clip, dt);
+            if (Fade) { var c = Sr.color; c.a = Mathf.Clamp01(Life / Mathf.Max(0.01f, MaxLife)) * _startAlpha; Sr.color = c; }
             if (Life <= 0f) { Object.Destroy(Sr.gameObject); return false; }
             return true;
         }
