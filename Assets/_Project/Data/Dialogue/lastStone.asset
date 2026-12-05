@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 19c497c300e2c81459f3e536b9947841, type: 3}
+  m_Name: lastStone
+  m_EditorClassIdentifier: IstenmeyenMiras.Runtime::IstenmeyenMiras.DialogueSet
+  id: lastStone
+  lines:
+  - speaker: 0
+    text: "Bak evlad\u0131m, ta\u015Flar\u0131n d\xF6rd\xFC gitti, elimizde tek kur\u015Fun
+      kald\u0131. E\u011Fer bu sefer de \xF6l\xFCrsen, o kulede kadrolu iskelet olursun.
+      Bana da tarlay\u0131 s\xFCrecek kimse kalmaz."
+    stageDirection: 
+    portraitSprite: {fileID: 0}
+    panelArt: {fileID: 0}
+  - speaker: 1
+    text: "Dede, \xF6l\xFCrsem bana \xFCz\xFClmeyecek misin?!"
+    stageDirection: 
+    portraitSprite: {fileID: 0}
+    panelArt: {fileID: 0}
+  - speaker: 0
+    text: "\xDCz\xFCl\xFCr\xFCm tabii aslan\u0131m, trakt\xF6r\xFCn kredisini tek
+      ba\u015F\u0131ma nas\u0131l \xF6deyece\u011Fim? Hadi g\xF6reyim seni, al \u015Fu
+      muskay\u0131 da bitir bu i\u015Fi!"
+    stageDirection: 
+    portraitSprite: {fileID: 0}
+    panelArt: {fileID: 0}

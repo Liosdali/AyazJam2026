@@ -1,0 +1,54 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6c31c2320a0576843a561f2fe7e6d3f5, type: 3}
+  m_Name: PlayerTuning
+  m_EditorClassIdentifier: IstenmeyenMiras.Runtime::IstenmeyenMiras.PlayerTuning
+  hpBase: 100
+  hpRegen: 1.5
+  invuln: 0.8
+  speedBase: 140
+  accelGround: 1800
+  accelAir: 1100
+  gravity: 1100
+  fallGravMult: 1.6
+  maxFall: 520
+  jumpHeight: 66
+  jumpCut: 0.45
+  coyote: 0.1
+  jumpBuffer: 0.12
+  wallSlide: 70
+  wallJumpUp: 0.95
+  wallJumpPush: 170
+  wallJumpLock: 0.16
+  meleeDmg: 22
+  meleeRange: 34
+  meleeArc: 75
+  meleeCooldown: 0.34
+  meleeKnock: 230
+  boltDmg: 12
+  boltSpeed: 320
+  boltCooldown: 0.28
+  manaMax: 100
+  manaCost: 25
+  manaRegen: 15
+  hitboxSize: {x: 10, y: 14}
+  orbPickupRadius: 10
+  idleClip: {fileID: 0}
+  runClip: {fileID: 0}
+  jumpClip: {fileID: 0}
+  fallClip: {fileID: 0}
+  wallSlideClip: {fileID: 0}
+  meleeClip: {fileID: 0}
+  castClip: {fileID: 0}
+  hurtClip: {fileID: 0}
+  deathClip: {fileID: 0}
+  skeletonSprite: {fileID: 0}

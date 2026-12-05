@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 19c497c300e2c81459f3e536b9947841, type: 3}
+  m_Name: floorDeath4
+  m_EditorClassIdentifier: IstenmeyenMiras.Runtime::IstenmeyenMiras.DialogueSet
+  id: floorDeath4
+  lines:
+  - speaker: 0
+    text: "Kokusu buraya kadar geldi, ma\u015Fallah g\xFCzel de kayn\u0131yormu\u015F.
+      Ne pi\u015Firiyordu cad\u0131, tarhana m\u0131?"
+    stageDirection: 
+    portraitSprite: {fileID: 0}
+    panelArt: {fileID: 0}
+  - speaker: 1
+    text: "Beni pi\u015Firiyordu dede! Kazan canl\u0131yd\u0131, \xFCst\xFCme mor
+      \xE7orba f\u0131rlatt\u0131!"
+    stageDirection: 
+    portraitSprite: {fileID: 0}
+    panelArt: {fileID: 0}
+  - speaker: 0
+    text: "Aman abartma, biraz sal\xE7as\u0131 fazla ka\xE7m\u0131\u015Ft\u0131r.
+      Sen de elin bo\u015F d\xF6nm\xFC\u015Fs\xFCn, insan bir kep\xE7e tad\u0131ml\u0131k
+      getirir. Benim romatizmalar\u0131m olmasa \xE7\u0131k\u0131p ben kar\u0131\u015Ft\u0131r\u0131rd\u0131m
+      o kazan\u0131."
+    stageDirection: 
+    portraitSprite: {fileID: 0}
+    panelArt: {fileID: 0}

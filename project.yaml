@@ -25,3 +25,31 @@ framework:
 # here. `/project-settings --local <key>=<value>` writes there; `/project-settings <key>=<value>`
 # edits this file. See `.claude/docs/config-resolution.md` for the full
 # precedence order.
+
+engine:
+  name: "Unity"
+  version: "6000.3.30f1"
+  language: "C#"
+  rendering: "URP"
+  physics: "PhysX"  # 2D game: gameplay uses Unity's 2D physics (Box2D) or custom tile physics, not PhysX
+  path: "C:/Program Files/Unity 6000.3.30f1/Editor/Unity.exe"
+
+specialists:
+  code: "unity-specialist"
+  shader: "unity-shader-specialist"
+  ui: "unity-ui-specialist"
+  additional: ["unity-dots-specialist", "unity-addressables-specialist"]
+
+naming:
+  classes: PascalCase
+  variables: _camelCase   # private fields; public members PascalCase
+  constants: PascalCase   # unverified for Unity: no SCREAMING_SNAKE convention sourced in docs/engine-reference/unity/
+  signals: PascalCase     # C# events, e.g. OnPlayerDied
+  files: PascalCase       # matches the class, e.g. PlayerController.cs
+  scenes: PascalCase      # scenes and prefabs, e.g. Tower.unity
+
+commands:
+  build: '"C:/Program Files/Unity 6000.3.30f1/Editor/Unity.exe" -batchmode -quit -projectPath . -buildTarget StandaloneWindows64 -buildWindows64Player Builds/Windows/IstenmeyenMiras.exe'
+  test: '"C:/Program Files/Unity 6000.3.30f1/Editor/Unity.exe" -batchmode -runTests -projectPath . -testPlatform EditMode -testResults test-results/editmode.xml'
+  run: 'Builds/Windows/IstenmeyenMiras.exe -screen-width 1280 -screen-height 720 -screen-fullscreen 0'
+  smoke: '"C:/Program Files/Unity 6000.3.30f1/Editor/Unity.exe" -batchmode -quit -projectPath . -logFile -'

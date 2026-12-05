@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 19c497c300e2c81459f3e536b9947841, type: 3}
+  m_Name: floorDeath3
+  m_EditorClassIdentifier: IstenmeyenMiras.Runtime::IstenmeyenMiras.DialogueSet
+  id: floorDeath3
+  lines:
+  - speaker: 0
+    text: "O\u011Flum bu ne hal, her yerin s\xFCm\xFCk olmu\u015F... Kurba\u011Fa
+      m\u0131 \xF6pt\xFCn sen yukar\u0131da?"
+    stageDirection: "Torunu ba\u015Ftan a\u015Fa\u011F\u0131 s\xFCz\xFCp y\xFCz\xFCn\xFC
+      buru\u015Fturur"
+    portraitSprite: {fileID: 0}
+    panelArt: {fileID: 0}
+  - speaker: 1
+    text: "\xD6pmedim dede, zorla diliyle yakalad\u0131!"
+    stageDirection: 
+    portraitSprite: {fileID: 0}
+    panelArt: {fileID: 0}
+  - speaker: 0
+    text: "Valla ben bilmem, k\xF6yde ad\u0131n 'kurba\u011Fa \xF6pen'e \xE7\u0131karsa
+      k\u0131z vermezler sana. \xC7abuk y\u0131kan da \u015Fu cad\u0131n\u0131n i\u015Fini
+      bitir, elalem duymas\u0131n."
+    stageDirection: 
+    portraitSprite: {fileID: 0}
+    panelArt: {fileID: 0}

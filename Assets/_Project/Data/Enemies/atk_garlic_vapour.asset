@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0328843f6afd1c9489db14e7bf5f2555, type: 3}
+  m_Name: atk_garlic_vapour
+  m_EditorClassIdentifier: IstenmeyenMiras.Runtime::IstenmeyenMiras.AttackDefinition
+  id: garlic_vapour
+  phases: 02000000
+  telegraph: 3
+  telegraphLock: 0
+  damage: 12
+  cooldown: 0
+  radius: 0
+  coneAngle: 0
+  range: 64
+  projectileCount: 0
+  spread: 0
+  projectileSpeed: 0
+  hazardSpawn: {fileID: 11400000, guid: 79a7860b09d81424cb1e2bb88f56e1ee, type: 2}
+  hazardSize: 0
+  hazardLifetime: 0
+  secondaryDamage: 0
+  secondarySpeed: 0
+  secondaryHeight: 0
+  deathCause: 0
+  telegraphSprite: {fileID: 0}
+  attackClip: {fileID: 0}
+  projectileSprite: {fileID: 0}
+  vfxClip: {fileID: 0}

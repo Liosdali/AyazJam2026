@@ -1,0 +1,114 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 19c497c300e2c81459f3e536b9947841, type: 3}
+  m_Name: closing
+  m_EditorClassIdentifier: IstenmeyenMiras.Runtime::IstenmeyenMiras.DialogueSet
+  id: closing
+  lines:
+  - speaker: 3
+    text: "Cad\u0131'n\u0131n yatak odas\u0131. Havada u\xE7u\u015Fan yast\u0131k
+      t\xFCyleri yava\u015F\xE7a yere inerken, Cad\u0131 nefes nefese devasa yata\u011F\u0131n\u0131n
+      kenar\u0131na y\u0131\u011F\u0131l\u0131r. Kahve fincan\u0131 devrilmi\u015F,
+      bigudilerinden biri \xE7\xF6z\xFClm\xFC\u015Ft\xFCr. Torun ise \xFCzerinde
+      birikmi\u015F t\xFCm o abs\xFCrt miraslar\u0131n yorgunlu\u011Fuyla, elindeki
+      \xE7atlak ta\u015Fl\u0131 muskay\u0131 ona uzat\u0131r."
+    stageDirection: 
+    portraitSprite: {fileID: 0}
+    panelArt: {fileID: 0}
+  - speaker: 1
+    text: "Al... al muskan\u0131! \u0130stemiyoruz miras\u0131n\u0131 falan! Kald\u0131r
+      \u015Fu laneti art\u0131k!"
+    stageDirection: "Soluk solu\u011Fa"
+    portraitSprite: {fileID: 0}
+    panelArt: {fileID: 0}
+  - speaker: 2
+    text: "\u0130yi be, tamam! Sizin s\xFClaleyle u\u011Fra\u015Faca\u011F\u0131ma
+      y\xFCz y\u0131l daha uykusuz kal\u0131r\u0131m daha iyi. \u015Eu hale bak,
+      b\xFCt\xFCn odam sar\u0131msak ve tur\u015Fu koktu."
+    stageDirection: "Muskay\u0131 kap\u0131p inceler, derin bir of \xE7eker"
+    portraitSprite: {fileID: 0}
+    panelArt: {fileID: 0}
+  - speaker: 3
+    text: "Cad\u0131 asas\u0131n\u0131 isteksizce sallar. Mor bir \u0131\u015F\u0131k
+      patlar; Torun'un \xFCzerindeki t\xFCm tuhaf yan etkiler buharla\u015F\u0131p
+      kaybolur. Torun nihayet eski normal haline d\xF6ner."
+    stageDirection: 
+    portraitSprite: {fileID: 0}
+    panelArt: {fileID: 0}
+  - speaker: 2
+    text: "Lanet kalkt\u0131, dilek\xE7en onayland\u0131. \u015Eimdi \xE7\u0131karken
+      \u0131\u015F\u0131\u011F\u0131 kapat, kap\u0131y\u0131 da yava\u015F \xE7ek.
+      Bir daha o ihtiyar\u0131 mezar\u0131m\u0131n etraf\u0131nda g\xF6r\xFCrsem
+      ikinizi de bah\xE7e c\xFCcesi yapar\u0131m."
+    stageDirection: "Yorgan\u0131 kafas\u0131na \xE7ekerken"
+    portraitSprite: {fileID: 0}
+    panelArt: {fileID: 0}
+  - speaker: 3
+    text: "Bir anda t\xFCm kule sars\u0131lmaya ba\u015Flar. Torun kendini d\u0131\u015Far\u0131
+      zor atar. Devasa be\u015F katl\u0131 kule, dev bir elektrik s\xFCp\xFCrgesi
+      \xE7ekmi\u015F gibi \u015F\u0131p diye topra\u011F\u0131n alt\u0131na g\xF6m\xFCl\xFCp
+      yok olur. Geriye sadece k\xF6y\xFCn tarlas\u0131nda koca bir \xE7ukur ve kenar\u0131nda
+      kamp sandalyesinde oturan Dede kal\u0131r."
+    stageDirection: 
+    portraitSprite: {fileID: 0}
+    panelArt: {fileID: 0}
+  - speaker: 1
+    text: "Bitti dede... Ba\u015Fard\u0131m. Cad\u0131y\u0131 yendim, muskay\u0131
+      verdim, lanet kalkt\u0131!"
+    stageDirection: "Kendini \xE7imenlere s\u0131rt\xFCst\xFC b\u0131rak\u0131r"
+    portraitSprite: {fileID: 0}
+    panelArt: {fileID: 0}
+  - speaker: 0
+    text: "Aferin aslan\u0131ma, ben sana g\xFCveniyordum zaten. Yaln\u0131z... o
+      kadar \xE7\u0131kt\u0131n indin, yukar\u0131n\u0131n mutfa\u011F\u0131ndan
+      bir kep\xE7e \xE7orba getirmedin mi?"
+    stageDirection: "\xC7ay\u0131ndan keyifle bir yudum al\u0131r, kulenin b\u0131rakt\u0131\u011F\u0131
+      koca \xE7ukura bakar"
+    portraitSprite: {fileID: 0}
+    panelArt: {fileID: 0}
+  - speaker: 1
+    text: "Dede, can\u0131m\u0131 zor kurtard\u0131m diyorum!"
+    stageDirection: 
+    portraitSprite: {fileID: 0}
+    panelArt: {fileID: 0}
+  - speaker: 0
+    text: "Aman iyi, nazlanma hemen. Gel bir bardak taze \xE7ay i\xE7, nefesin yerine
+      gelsin. Hem bak, kule gidince tarlay\u0131 da g\xFCzel kazm\u0131\u015F oldu,
+      bana i\u015F kalmad\u0131."
+    stageDirection: 
+    portraitSprite: {fileID: 0}
+    panelArt: {fileID: 0}
+  - speaker: 3
+    text: "Torun tam rahatlay\u0131p \xE7ay barda\u011F\u0131n\u0131 eline al\u0131rken,
+      Dede'nin yan\u0131ndaki ucuz metal dedekt\xF6r\xFC aniden \xE7ukurun kenar\u0131na
+      do\u011Fru B\u0130P-B\u0130P-B\u0130P diye \xE7\u0131lg\u0131nca \xF6tmeye
+      ba\u015Flar."
+    stageDirection: 
+    portraitSprite: {fileID: 0}
+    panelArt: {fileID: 0}
+  - speaker: 0
+    text: "Ooo! Evlad\u0131m, kulenin alt\u0131ndan bir \u015Fey \xE7\u0131kt\u0131
+      galiba! Bu sefer kesin Osmanl\u0131 alt\u0131n\u0131!"
+    stageDirection: "G\xF6zleri parlar, pasl\u0131 kazmay\u0131 yava\u015F\xE7a yerden
+      kald\u0131r\u0131r"
+    portraitSprite: {fileID: 0}
+    panelArt: {fileID: 0}
+  - speaker: 1
+    text: "DEDE, SAKIN O KAZMAYI \u0130ND\u0130RME! DEDE!"
+    stageDirection: "Deh\u015Fetle yerinden f\u0131rlar"
+    portraitSprite: {fileID: 0}
+    panelArt: {fileID: 0}
+  - speaker: 3
+    text: "K\xDCT! Tahta bir \u015Feye \xE7arpma sesi duyulur ve ekran karar\u0131r."
+    stageDirection: 
+    portraitSprite: {fileID: 0}
+    panelArt: {fileID: 0}

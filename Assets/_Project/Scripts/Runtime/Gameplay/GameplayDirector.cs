@@ -1,0 +1,121 @@
+using UnityEngine;
+
+namespace IstenmeyenMiras.Gameplay
+{
+    /// <summary>
+    /// Owns the camera, input, darkness overlay and the current <see cref="Level"/>. Rebuilds the level on
+    /// <see cref="GameSession.FloorRequested"/>, ticks it only while the phase is Playing or Hub, and writes the live
+    /// player / boss values into the session for the HUD. Never references UI code.
+    /// </summary>
+    public sealed class GameplayDirector : MonoBehaviour
+    {
+        [Header("Kamera (16 px = 1 birim; 15 tile yükseklik = 720p'de 3x)")]
+        public float viewHeightTiles = 15f;
+        [Tooltip("Bakış yönünde ileri kayma (px)")] public float lookAhead = 48f;
+        [Tooltip("Tırmanış için yukarı kayma (px)")] public float verticalBias = 24f;
+        [Tooltip("Takip yumuşaklığı (1/s)")] public float followSharpness = 6f;
+        [Tooltip("Uzun kare sınırı (s)")] public float maxDelta = 1f / 30f;
+
+        GameSession _session;
+        GameplayData _data;
+        GameInput _input;
+        Camera _cam;
+        Level _level;
+        SpriteRenderer _dark;
+        Vector2 _camPx;
+        float _look;
+
+        /// <summary>Called once by <see cref="GameplayRoot.Build"/>.</summary>
+        public void Init(GameSession session)
+        {
+            _session = session;
+            _data = GameplayData.Load(session.Db);
+            Vis.SetFont(session.Db.uiFont);
+            _input = new GameInput(); _input.Enable();
+
+            var camGo = new GameObject("GameplayCamera");
+            camGo.transform.SetParent(transform, false);
+            camGo.tag = "MainCamera";
+            _cam = camGo.AddComponent<Camera>();
+            _cam.orthographic = true; _cam.orthographicSize = viewHeightTiles * 0.5f;
+            _cam.clearFlags = CameraClearFlags.SolidColor; _cam.backgroundColor = new Color(0.05f, 0.04f, 0.06f);
+            _cam.nearClipPlane = -50f; _cam.farClipPlane = 50f;
+            camGo.transform.position = new Vector3(0f, 0f, -10f);
+            if (FindFirstObjectByType<AudioListener>() == null) camGo.AddComponent<AudioListener>();
+
+            _dark = Vis.Sprite(transform, "Darkness", PlaceholderArt.Darkness(), Order.Darkness, Vector2.zero);
+
+            session.FloorRequested += OnFloorRequested;
+            Build(0, false); // hub behind the title screen
+        }
+
+        void OnDestroy()
+        {
+            if (_session != null) _session.FloorRequested -= OnFloorRequested;
+            _input?.Dispose();
+        }
+
+        void OnFloorRequested(int index) => Build(index, true);
+
+        void Build(int index, bool report)
+        {
+            _level?.Destroy();
+            _level = new Level(_session, _data, index, transform, _input, _cam);
+            _camPx = _level.Player.Center; _look = 0f;
+            UpdateCamera(1f);
+            if (report) _session.ReportFloorEntered(index, index == 0 ? "Diriliş Ocağı" : _level.Floor != null ? _level.Floor.displayName : "Kat " + index);
+            WriteSession();
+        }
+
+        void Update()
+        {
+            if (_level == null) return;
+            var phase = _session.Phase;
+            if (phase == GamePhase.Playing || phase == GamePhase.Hub)
+            {
+                float dt = Mathf.Min(Time.deltaTime, maxDelta);
+                if (_level.Boss == null || !_level.Boss.Active) _session.BossName = null;
+                _level.Tick(dt);
+            }
+            if (_level == null) return;
+            UpdateCamera(Time.deltaTime);
+            UpdateDarkness();
+            WriteSession();
+        }
+
+        void WriteSession()
+        {
+            var p = _level.Player;
+            _session.Hp = p.Hp; _session.MaxHp = p.MaxHp; _session.Mana = p.Mana; _session.ManaMax = p.ManaMax;
+            if (_level.IsHub) _session.BossName = null;
+        }
+
+        /// <summary>Follow camera with look-ahead and upward bias, clamped to the map, snapped to the pixel grid.</summary>
+        void UpdateCamera(float dt)
+        {
+            var p = _level.Player;
+            _look = Mathf.MoveTowards(_look, p.Facing * lookAhead, lookAhead * 2f * dt);
+            var target = p.Center + new Vector2(_look, verticalBias);
+            _camPx = Vector2.Lerp(_camPx, target, 1f - Mathf.Exp(-followSharpness * dt));
+            float halfH = _cam.orthographicSize * TileWorld.Tile, halfW = halfH * _cam.aspect;
+            var map = _level.Map;
+            var c = _camPx;
+            c.x = map.WidthPx <= halfW * 2f ? map.WidthPx * 0.5f : Mathf.Clamp(c.x, halfW, map.WidthPx - halfW);
+            c.y = map.HeightPx <= halfH * 2f ? map.HeightPx * 0.5f : Mathf.Clamp(c.y, halfH, map.HeightPx - halfH);
+            _cam.transform.position = new Vector3(Mathf.Round(c.x) / TileWorld.Tile, Mathf.Round(c.y) / TileWorld.Tile, -10f);
+        }
+
+        /// <summary>Loş kiler (design §7.3): light radius around Torun (×2 with Parlayan Gözler), ambient brightness outside.</summary>
+        void UpdateDarkness()
+        {
+            var f = _level.Floor;
+            if (_level.IsHub || f == null) { _dark.enabled = false; return; }
+            _dark.enabled = true;
+            float r = f.lightRadius > 0f ? f.lightRadius : 96f;
+            if (_level.Has(HeirloomBehaviour.WideLight)) r *= _level.P(HeirloomBehaviour.WideLight).lightRadiusMult;
+            _dark.transform.position = Vis.ToWorld(_level.Player.Center);
+            _dark.transform.localScale = Vector3.one * (r / PlaceholderArt.DarknessHoleRadius);
+            _dark.color = new Color(0f, 0f, 0f, 1f - f.ambientBrightness);
+        }
+    }
+}

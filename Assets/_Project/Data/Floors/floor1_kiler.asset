@@ -1,0 +1,64 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5e238c83aba5d574a8aaf6771fa67074, type: 3}
+  m_Name: floor1_kiler
+  m_EditorClassIdentifier: IstenmeyenMiras.Runtime::IstenmeyenMiras.FloorDefinition
+  floorIndex: 1
+  displayName: "Kiler ve \u0130ksir Deposu"
+  sizeTiles: {x: 60, y: 30}
+  sceneName: 
+  tilemapPrefab: {fileID: 0}
+  sections:
+  - name: "A: Kavanoz Raflar\u0131"
+    rect:
+      x: 0
+      y: 22
+      width: 60
+      height: 8
+    direction: 0
+    spawns: []
+  - name: "B: Tur\u015Fu Mahzeni"
+    rect:
+      x: 0
+      y: 14
+      width: 60
+      height: 8
+    direction: 1
+    spawns: []
+  - name: "C: \u0130ksir Tezg\xE2h\u0131"
+    rect:
+      x: 0
+      y: 6
+      width: 40
+      height: 8
+    direction: 0
+    spawns: []
+  bossArena:
+    x: 40
+    y: 0
+    width: 20
+    height: 14
+  bossDefinition: {fileID: 11400000, guid: e07a39f55cc8a674c9dce9dc523a9ec1, type: 2}
+  lightRadius: 96
+  ambientBrightness: 0.15
+  lanternRadius: 64
+  witchNote:
+    speaker: 2
+    text: 
+    stageDirection: 
+    portraitSprite: {fileID: 0}
+    panelArt: {fileID: 0}
+  dedeDialogue: {fileID: 11400000, guid: d823f8fe790cc98438edf522e065b346, type: 2}
+  sliceEnd: 1
+  backgroundSprite: {fileID: 0}
+  windowBackdropSprite: {fileID: 0}
+  bannerSprite: {fileID: 0}

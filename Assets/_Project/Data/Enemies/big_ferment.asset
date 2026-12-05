@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2636b2f5fce451448af52255c0920034, type: 3}
+  m_Name: big_ferment
+  m_EditorClassIdentifier: IstenmeyenMiras.Runtime::IstenmeyenMiras.BossDefinition
+  id: big_ferment
+  displayName: "B\xFCy\xFCk Fermente"
+  hp: 600
+  size: {x: 40, y: 48}
+  patrolSpeed: 30
+  chaseSpeed: 30
+  sightX: 320
+  sightY: 224
+  damage: 10
+  knockback: {x: 0, y: 0}
+  deathCause: 4
+  states: []
+  onDeath:
+    spawnEnemy: {fileID: 0}
+    spawnCount: 0
+    spawnLaunchSpeed: 0
+    hazard: {fileID: 0}
+    hazardSize: 0
+    hazardLifetime: 0
+    dropsOrbs: 0
+  microEffects: []
+  idleClip: {fileID: 0}
+  moveClip: {fileID: 0}
+  windupClip: {fileID: 0}
+  attackClip: {fileID: 0}
+  hurtClip: {fileID: 0}
+  deathClip: {fileID: 0}
+  telegraphSprite: {fileID: 0}
+  armor: 180
+  armorDamageTaken: 0.2
+  armorBoltMult: 0.5
+  staggerDuration: 2
+  phaseThreshold: 0.5
+  phase2CooldownMult: 0.8
+  transitionInvuln: 1.5
+  transitionHealOrbs: 2
+  transitionManaOrbs: 2
+  attacks:
+  - {fileID: 11400000, guid: ea9ed9b3a293771459f63659f4b9a12a, type: 2}
+  - {fileID: 11400000, guid: e792c705ff4f9a745957c6e2aa13aa74, type: 2}
+  - {fileID: 11400000, guid: ea06dac95e668284ebe5d75729e43e55, type: 2}
+  - {fileID: 11400000, guid: f1abc3e302a510547b0e922e63434e5d, type: 2}
+  armoredClip: {fileID: 0}
+  brokenClip: {fileID: 0}
+  lidOpenClip: {fileID: 0}
+  defeatClip: {fileID: 0}

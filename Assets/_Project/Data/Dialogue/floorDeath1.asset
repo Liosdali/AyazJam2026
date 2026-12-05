@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 19c497c300e2c81459f3e536b9947841, type: 3}
+  m_Name: floorDeath1
+  m_EditorClassIdentifier: IstenmeyenMiras.Runtime::IstenmeyenMiras.DialogueSet
+  id: floorDeath1
+  lines:
+  - speaker: 0
+    text: "O\u011Flum, lahana tur\u015Fusuna da yenilmezsin be! Benim zaman\u0131mda
+      biz o tur\u015Fuyu kuru fasulyenin yan\u0131na kat\u0131k ederdik, \u015Fimdiki
+      gen\xE7lik tur\u015Fudan dayak yiyor."
+    stageDirection: "\xC7ay\u0131ndan bir yudum al\u0131r"
+    portraitSprite: {fileID: 0}
+    panelArt: {fileID: 0}
+  - speaker: 1
+    text: "Dede, boyu \xFC\xE7 metreydi, \xFCst\xFCme sar\u0131msak buhar\u0131 s\u0131kt\u0131!"
+    stageDirection: 
+    portraitSprite: {fileID: 0}
+    panelArt: {fileID: 0}
+  - speaker: 0
+    text: "\u0130yi i\u015Fte, do\u011Fal antibiyotik! Bak burnun a\xE7\u0131lm\u0131\u015Ft\u0131r.
+      Hadi git \u015Funun suyundan bir kavanoz da bana getir, ak\u015Fam yeme\u011Fe
+      laz\u0131m."
+    stageDirection: 
+    portraitSprite: {fileID: 0}
+    panelArt: {fileID: 0}

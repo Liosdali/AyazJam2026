@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 19c497c300e2c81459f3e536b9947841, type: 3}
+  m_Name: floorDeath5
+  m_EditorClassIdentifier: IstenmeyenMiras.Runtime::IstenmeyenMiras.DialogueSet
+  id: floorDeath5
+  lines:
+  - speaker: 0
+    text: "Eee? Verdik mi muskay\u0131? Bitti mi lanet?"
+    stageDirection: 
+    portraitSprite: {fileID: 0}
+    panelArt: {fileID: 0}
+  - speaker: 1
+    text: "Bitmedi dede! Kahve i\xE7ti, g\xF6zleri d\xF6nd\xFC, kafama terlik f\u0131rlatt\u0131!"
+    stageDirection: 
+    portraitSprite: {fileID: 0}
+    panelArt: {fileID: 0}
+  - speaker: 0
+    text: "Ah be evlad\u0131m, sabah kahvesini i\xE7meden kad\u0131n\u0131n kar\u015F\u0131s\u0131na
+      \xE7\u0131k\u0131l\u0131r m\u0131? Biraz bekleseydin, afyonu patlasayd\u0131...
+      Neyse, \xE7ay taze, bir bardak i\xE7 de tekrar \xE7\u0131k. Bu sefer sessiz
+      ol."
+    stageDirection: "Ba\u015F\u0131n\u0131 iki yana sallar"
+    portraitSprite: {fileID: 0}
+    panelArt: {fileID: 0}

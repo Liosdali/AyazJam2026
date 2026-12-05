@@ -1,0 +1,81 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 134897dd5b224714fa1c485eb9aa5c21, type: 3}
+  m_Name: alevli_nefes
+  m_EditorClassIdentifier: IstenmeyenMiras.Runtime::IstenmeyenMiras.HeirloomDefinition
+  id: alevli_nefes
+  displayName: "Mide Yanmas\u0131 (Alevli Nefes)"
+  buffText: "B\xFCy\xFC mermisi 48 px alev konisine d\xF6ner (\xB125\xB0, 0.3 s,
+    18 hasar), yap\u0131\u015Fkan zemini ve sirke birikintisini yak\u0131p siler."
+  debuffText: "Her 8 s istemsiz h\u0131\xE7k\u0131r\u0131k: 0.2 s \xF6ne alev, Torun
+    durur, \u221210 mana."
+  tooltip: "B\xFCy\xFCn alev konisi, re\xE7el ve sirkeyi yakar. 8 sn'de bir h\u0131\xE7k\u0131r\u0131rs\u0131n."
+  linkedCauses: 0000000001000000
+  modifiers:
+    hp: 1
+    dmg: 1
+    spd: 1
+    jump: 1
+    grav: 1
+    mana: 1
+    regen: 1
+    meleeCooldown: 1
+    accelGround: 1
+  behaviourFlags: 4104
+  parameters:
+    poisonZoneMeleeBonus: 0.3
+    orbRepelSpeed: 30
+    tongueRange: 112
+    tongueManaCost: 10
+    tonguePullSpeed: 300
+    tongueDamage: 4
+    tongueCooldown: 0.5
+    stillChargeTime: 1
+    stillChargeDamageMult: 2.5
+    stillChargeArmorMult: 2
+    startDelay: 0.15
+    flameConeRange: 48
+    flameConeHalfAngle: 25
+    flameConeDuration: 0.3
+    flameConeDamage: 18
+    hiccupInterval: 8
+    hiccupDuration: 0.2
+    hiccupManaCost: 10
+    comboFlameManaCost: 25
+    lowHpThreshold: 0.1
+    lowHpDamageMult: 1.6
+    lightRadiusMult: 2
+    telegraphEarly: 0.4
+    enemySightMult: 1.5
+    hunchHitbox: {x: 10, y: 10}
+    hunchPassageHeight: 12
+    overheadDamageMult: 0.3
+    magnetRadius: 96
+    magnetSpeed: 180
+    orbDropChance: 0.45
+    projectileHoming: 25
+    aimJitterDeg: 12
+    idleHopDelay: 1.5
+    idleHopHeight: 24
+  dedeBark:
+    speaker: 0
+    text: "A\u011Fz\u0131ndan k\u0131v\u0131lc\u0131m \xE7\u0131k\u0131yor aslan\u0131m,
+      gel \u015Fu semaverin alt\u0131n\u0131 bir \xFCfle de k\xF6zler canlans\u0131n.
+      Bari bir i\u015Fe yaras\u0131n."
+    stageDirection: 
+    portraitSprite: {fileID: 0}
+    panelArt: {fileID: 0}
+  unique: 1
+  iconSprite: {fileID: 0}
+  markOverlaySprite: {fileID: 0}
+  markOverlayClip: {fileID: 0}
+  cardArt: {fileID: 0}

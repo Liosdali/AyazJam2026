@@ -1,0 +1,80 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 134897dd5b224714fa1c485eb9aa5c21, type: 3}
+  m_Name: sirkeli_kan
+  m_EditorClassIdentifier: IstenmeyenMiras.Runtime::IstenmeyenMiras.HeirloomDefinition
+  id: sirkeli_kan
+  displayName: "Sirkeli Kan (Sar\u0131msak Kokusu)"
+  buffText: "Poison hasar\u0131 0; zehir bulutunun ve buhar\u0131n i\xE7inden ge\xE7ilir.
+    \u0130\xE7indeyken Ters C +%30 hasar."
+  debuffText: "K\xFCreler Torun'dan 30 px/s ile uzakla\u015F\u0131r (koku iter)."
+  tooltip: "Zehir i\u015Flemez, bulutta daha sert vurursun. Ama k\xFCreler kokundan
+    ka\xE7ar."
+  linkedCauses: 0000000005000000
+  modifiers:
+    hp: 1
+    dmg: 1
+    spd: 1
+    jump: 1
+    grav: 1
+    mana: 1
+    regen: 1
+    meleeCooldown: 1
+    accelGround: 1
+  behaviourFlags: 1025
+  parameters:
+    poisonZoneMeleeBonus: 0.3
+    orbRepelSpeed: 30
+    tongueRange: 112
+    tongueManaCost: 10
+    tonguePullSpeed: 300
+    tongueDamage: 4
+    tongueCooldown: 0.5
+    stillChargeTime: 1
+    stillChargeDamageMult: 2.5
+    stillChargeArmorMult: 2
+    startDelay: 0.15
+    flameConeRange: 48
+    flameConeHalfAngle: 25
+    flameConeDuration: 0.3
+    flameConeDamage: 18
+    hiccupInterval: 8
+    hiccupDuration: 0.2
+    hiccupManaCost: 10
+    comboFlameManaCost: 25
+    lowHpThreshold: 0.1
+    lowHpDamageMult: 1.6
+    lightRadiusMult: 2
+    telegraphEarly: 0.4
+    enemySightMult: 1.5
+    hunchHitbox: {x: 10, y: 10}
+    hunchPassageHeight: 12
+    overheadDamageMult: 0.3
+    magnetRadius: 96
+    magnetSpeed: 180
+    orbDropChance: 0.45
+    projectileHoming: 25
+    aimJitterDeg: 12
+    idleHopDelay: 1.5
+    idleHopHeight: 24
+  dedeBark:
+    speaker: 0
+    text: "\xD6f be o\u011Flum, sar\u0131msak kokusundan semaverin ate\u015Fi s\xF6necek!
+      \u0130ki ad\u0131m \xF6tede dur da \xE7ay\u0131m\u0131n tad\u0131 ka\xE7mas\u0131n."
+    stageDirection: 
+    portraitSprite: {fileID: 0}
+    panelArt: {fileID: 0}
+  unique: 1
+  iconSprite: {fileID: 0}
+  markOverlaySprite: {fileID: 0}
+  markOverlayClip: {fileID: 0}
+  cardArt: {fileID: 0}

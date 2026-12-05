@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3ed49b3ea1173f64a88c4f8a372e4d1b, type: 3}
+  m_Name: micro_slow
+  m_EditorClassIdentifier: IstenmeyenMiras.Runtime::IstenmeyenMiras.MicroEffectDefinition
+  id: slow
+  duration: 3
+  speedMult: 0.7
+  scale: 1
+  damageMult: 1
+  hitboxSize: {x: 0, y: 0}
+  iconSprite: {fileID: 0}
+  tintColor: {r: 1, g: 1, b: 1, a: 1}

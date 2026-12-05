@@ -1,0 +1,70 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ee90ce6e1460d184c8ab4303aaa298c1, type: 3}
+  m_Name: potion_rat
+  m_EditorClassIdentifier: IstenmeyenMiras.Runtime::IstenmeyenMiras.EnemyDefinition
+  id: potion_rat
+  displayName: "\u0130ksirli Fare"
+  hp: 12
+  size: {x: 12, y: 6}
+  patrolSpeed: 60
+  chaseSpeed: 170
+  sightX: 200
+  sightY: 48
+  damage: 8
+  knockback: {x: 150, y: -100}
+  deathCause: 2
+  states:
+  - name: Scurry
+    duration: 0.8
+    durationMax: 1.6
+    speed: 60
+    range: 0
+  - name: Windup
+    duration: 0.25
+    durationMax: 0
+    speed: 0
+    range: 0
+  - name: Dash
+    duration: 0.35
+    durationMax: 0
+    speed: 260
+    range: 0
+  - name: Retreat
+    duration: 0.8
+    durationMax: 0
+    speed: 120
+    range: 0
+  - name: Cooldown
+    duration: 1.2
+    durationMax: 0
+    speed: 0
+    range: 0
+  onDeath:
+    spawnEnemy: {fileID: 0}
+    spawnCount: 0
+    spawnLaunchSpeed: 0
+    hazard: {fileID: 0}
+    hazardSize: 0
+    hazardLifetime: 0
+    dropsOrbs: 1
+  microEffects:
+  - {fileID: 11400000, guid: 6f17480e2ec90a64cafa7076012fe574, type: 2}
+  - {fileID: 11400000, guid: 3256d307332d7c44db4ae1bee7395c24, type: 2}
+  - {fileID: 11400000, guid: 046522e0964ac5242b41fa4f5624e4e6, type: 2}
+  idleClip: {fileID: 0}
+  moveClip: {fileID: 0}
+  windupClip: {fileID: 0}
+  attackClip: {fileID: 0}
+  hurtClip: {fileID: 0}
+  deathClip: {fileID: 0}
+  telegraphSprite: {fileID: 0}

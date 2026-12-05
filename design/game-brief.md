@@ -11,6 +11,9 @@
 7. Dilim mi test mi: sen seç → baştan sona dilim
 After play: belirli noktaları netleştirmem gerek. Harita üzerinde durmak istiyorum. Haritada bir kulenın tepesine çıkma hissiyatını vermek istiyorum. Oyun doğrudan dikey olmasın ama tırmanma hissiyatı olsun. Ne önerirsin
 After play: Zikzak kule (önerim)
+After play: Sıradaki iterasyonu yapmadan önce oyunun hikayesini de eklemek istiyorum. Bu sayede gelecek güncellemelerinde bu hikayeyi baz alarak devam edebilirsin. → hikaye: design/narrative/story.md
+After play: Projeyi unity'de devam ettirmek istiyorum, ayrıca daha sonradan kendi assetlerimi ekleyebilirim. → Unity 6000.3.30f1, repo kökü; tasarım kaydı: design/unity-slice.md
+After play: Ardından mevcut hikayeme göre oyun mekanikleri, map ve düşmanlar gibi kısımları güncelle ve geliştirmeye başla.
 
 **Pitch:** Yarı ölü bir iskeletsin; her ölümde soyun bir sonraki iskeleti daha zayıf ama kemiklerine işlenmiş lanetlerle daha tuhaf doğuyor.
 
@@ -80,7 +83,7 @@ Başlangıç Lanetli Mirası kartı açılır (ör. "Kırık Zırhın Mirası: h
 - Birden fazla bölüm ve boss: grow it
 - Run'lar arası kalıcı ilerleme ve hub: grow it
 - Run içinde dükkan: change it after play
-- Unity sürümü ve 6 ajanlı branch akışı: oynadıktan sonra /setup-engine
+- 6 ajanlı branch akışı (Unity'ye geçildi: 2026-12-05)
 
 ## Build order
 1. Dilim: tek bölüm; miras → sunak → ölüm → çark → miras → kapı ya da 5. iskelette Game Over. Tüm sayılar config.js'te (Titreyen Parmak ×2 sekme dahil, yazıldığı gibi).

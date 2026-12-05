@@ -1,0 +1,81 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 134897dd5b224714fa1c485eb9aa5c21, type: 3}
+  m_Name: altin_miknatisi
+  m_EditorClassIdentifier: IstenmeyenMiras.Runtime::IstenmeyenMiras.HeirloomDefinition
+  id: altin_miknatisi
+  displayName: "Alt\u0131n M\u0131knat\u0131s\u0131 (Ganimet \xC7ekme)"
+  buffText: "Heal/mana k\xFCreleri 96 px i\xE7inden 180 px/s ile \xE7ekilir; k\xFCre
+    d\xFC\u015Fme \u015Fans\u0131 %30 \u2192 %45."
+  debuffText: "D\xFC\u015Fman mermileri (sirke, cam) Torun'a 25\xB0/s d\xF6ner (hafif
+    g\xFCd\xFCml\xFC)."
+  tooltip: "K\xFCreler sana ko\u015Far ve daha s\u0131k d\xFC\u015Fer. D\xFC\u015Fman
+    mermileri de sana kayar."
+  linkedCauses: 0100000005000000
+  modifiers:
+    hp: 1
+    dmg: 1
+    spd: 1
+    jump: 1
+    grav: 1
+    mana: 1
+    regen: 1
+    meleeCooldown: 1
+    accelGround: 1
+  behaviourFlags: 16640
+  parameters:
+    poisonZoneMeleeBonus: 0.3
+    orbRepelSpeed: 30
+    tongueRange: 112
+    tongueManaCost: 10
+    tonguePullSpeed: 300
+    tongueDamage: 4
+    tongueCooldown: 0.5
+    stillChargeTime: 1
+    stillChargeDamageMult: 2.5
+    stillChargeArmorMult: 2
+    startDelay: 0.15
+    flameConeRange: 48
+    flameConeHalfAngle: 25
+    flameConeDuration: 0.3
+    flameConeDamage: 18
+    hiccupInterval: 8
+    hiccupDuration: 0.2
+    hiccupManaCost: 10
+    comboFlameManaCost: 25
+    lowHpThreshold: 0.1
+    lowHpDamageMult: 1.6
+    lightRadiusMult: 2
+    telegraphEarly: 0.4
+    enemySightMult: 1.5
+    hunchHitbox: {x: 10, y: 10}
+    hunchPassageHeight: 12
+    overheadDamageMult: 0.3
+    magnetRadius: 96
+    magnetSpeed: 180
+    orbDropChance: 0.45
+    projectileHoming: 25
+    aimJitterDeg: 12
+    idleHopDelay: 1.5
+    idleHopHeight: 24
+  dedeBark:
+    speaker: 0
+    text: "Bak cebin \u015F\u0131ng\u0131rdamaya ba\u015Flam\u0131\u015F, yukar\u0131da
+      hazine bulursan yar\u0131s\u0131 benim. Fikir babas\u0131 benim sonu\xE7ta."
+    stageDirection: 
+    portraitSprite: {fileID: 0}
+    panelArt: {fileID: 0}
+  unique: 1
+  iconSprite: {fileID: 0}
+  markOverlaySprite: {fileID: 0}
+  markOverlayClip: {fileID: 0}
+  cardArt: {fileID: 0}

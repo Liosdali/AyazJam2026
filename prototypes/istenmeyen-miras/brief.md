@@ -11,6 +11,7 @@
 7. Dilim mi test mi: sen seç → baştan sona dilim
 After play: belirli noktaları netleştirmem gerek. Harita üzerinde durmak istiyorum. Haritada bir kulenın tepesine çıkma hissiyatını vermek istiyorum. Oyun doğrudan dikey olmasın ama tırmanma hissiyatı olsun. Ne önerirsin
 After play: Zikzak kule (önerim)
+After play: Sıradaki iterasyonu yapmadan önce oyunun hikayesini de eklemek istiyorum. Bu sayede gelecek güncellemelerinde bu hikayeyi baz alarak devam edebilirsin. → hikaye: design/narrative/story.md
 
 **Pitch:** Yarı ölü bir iskeletsin; her ölümde soyun bir sonraki iskeleti daha zayıf ama kemiklerine işlenmiş lanetlerle daha tuhaf doğuyor.
 

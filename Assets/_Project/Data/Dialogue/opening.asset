@@ -1,0 +1,120 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 19c497c300e2c81459f3e536b9947841, type: 3}
+  m_Name: opening
+  m_EditorClassIdentifier: IstenmeyenMiras.Runtime::IstenmeyenMiras.DialogueSet
+  id: opening
+  lines:
+  - speaker: 3
+    text: "Gece yar\u0131s\u0131, k\xF6y\xFCn k\u0131y\u0131s\u0131ndaki eski mezarl\u0131k.
+      Elindeki ucuz metal dedekt\xF6r\xFC \xE7\u0131lg\u0131nca \xF6terken Dede,
+      elindeki pasl\u0131 kazmay\u0131 topra\u011Fa indirir. K\xDCT! Tahta bir \u015Feye
+      \xE7arpma sesi duyulur."
+    stageDirection: 
+    portraitSprite: {fileID: 0}
+    panelArt: {fileID: 0}
+  - speaker: 0
+    text: "Aha! Buldum evlad\u0131m, vallahi buldum! Osmanl\u0131 alt\u0131n\u0131
+      de\u011Filse ben de bu k\xF6y\xFCn muhtar\u0131na selam vermem!"
+    stageDirection: 
+    portraitSprite: {fileID: 0}
+    panelArt: {fileID: 0}
+  - speaker: 1
+    text: "Dede, bu mezar ta\u015F\u0131na benziyor, \xFCst\xFCnde de 'Uykumu b\xF6lenin
+      oca\u011F\u0131 s\xF6ns\xFCn' yaz\u0131yor. Gel gidelim, ba\u015F\u0131m\u0131za
+      i\u015F alaca\u011F\u0131z."
+    stageDirection: 
+    portraitSprite: {fileID: 0}
+    panelArt: {fileID: 0}
+  - speaker: 0
+    text: "Aman, eskilerin kuru g\xFCr\xFClt\xFCs\xFC. Alt\u0131n yokmu\u015F ama
+      \u015Fu muska fena de\u011Fil, antikac\u0131da iki \xE7uval g\xFCbre paras\u0131
+      eder."
+    stageDirection: "Topra\u011F\u0131 e\u015Feleyip parlayan be\u015F ta\u015Fl\u0131
+      bir muska \xE7\u0131kar\u0131r"
+    portraitSprite: {fileID: 0}
+    panelArt: {fileID: 0}
+  - speaker: 3
+    text: "Toprak birden sars\u0131l\u0131r. Mezar\u0131n kapa\u011F\u0131 mor dumanlar
+      e\u015Fli\u011Finde havaya u\xE7ar. \u0130\xE7inden pijamal\u0131, ba\u015F\u0131nda
+      bigudilerle, g\xF6zleri uykusuzluktan kan \xE7ana\u011F\u0131na d\xF6nm\xFC\u015F
+      Cad\u0131 f\u0131rlar."
+    stageDirection: 
+    portraitSprite: {fileID: 0}
+    panelArt: {fileID: 0}
+  - speaker: 2
+    text: "GECE YARISI SAAT \xDC\xC7TE K\u0130M KAZIYOR BEN\u0130M \xC7ATIMI?!"
+    stageDirection: 
+    portraitSprite: {fileID: 0}
+    panelArt: {fileID: 0}
+  - speaker: 0
+    text: "Vay anam, mezar\u0131n sahibi evdeymi\u015F..."
+    stageDirection: "Hi\xE7 istifini bozmadan"
+    portraitSprite: {fileID: 0}
+    panelArt: {fileID: 0}
+  - speaker: 2
+    text: "Sen bir de benim be\u015F ta\u015Fl\u0131 yadigar\u0131m\u0131 m\u0131
+      y\xFCr\xFCtt\xFCn?! Y\xFCz y\u0131ld\u0131r ilk defa deliksiz uyuyacakt\u0131m!"
+    stageDirection: "Dedenin elindeki muskay\u0131 g\xF6r\xFCr"
+    portraitSprite: {fileID: 0}
+    panelArt: {fileID: 0}
+  - speaker: 0
+    text: "Ayy! Belim tutuldu, romatizmam azd\u0131! Evlad\u0131m, ablan\u0131n emanetini
+      sen tut, benim tansiyonum d\xFC\u015Ft\xFC!"
+    stageDirection: "Aniden belini tutar ve muskay\u0131 Torun'un avucuna s\u0131k\u0131\u015Ft\u0131r\u0131r"
+    portraitSprite: {fileID: 0}
+    panelArt: {fileID: 0}
+  - speaker: 3
+    text: "Dede, belini tutmas\u0131na ra\u011Fmen \u015Fa\u015F\u0131rt\u0131c\u0131
+      bir h\u0131zla birka\xE7 metre geriye ka\xE7ar."
+    stageDirection: 
+    portraitSprite: {fileID: 0}
+    panelArt: {fileID: 0}
+  - speaker: 1
+    text: "Dede nereye?! Benim ne su\xE7um var?!"
+    stageDirection: 
+    portraitSprite: {fileID: 0}
+    panelArt: {fileID: 0}
+  - speaker: 2
+    text: "Madem mirasa bu kadar merakl\u0131s\u0131n\u0131z, al sana miras! Bu muskadaki
+      be\u015F ta\u015F k\u0131r\u0131lana kadar lanetim seninle. Her \xF6ld\xFC\u011F\xFCnde
+      yeni bir ucubelikle dirileceksin!"
+    stageDirection: "Parma\u011F\u0131n\u0131 Torun'a do\u011Frultur, etrafta mor
+      \u015Fim\u015Fekler \xE7akar"
+    portraitSprite: {fileID: 0}
+    panelArt: {fileID: 0}
+  - speaker: 3
+    text: "Cad\u0131 asas\u0131n\u0131 yere vurur. Tam o anda, k\xF6y\xFCn ortas\u0131ndaki
+      tarladan korkun\xE7 bir g\xFCr\xFClt\xFCyle yamuk, devasa, be\u015F katl\u0131
+      bir kule g\xF6\u011Fe do\u011Fru y\xFCkselir."
+    stageDirection: 
+    portraitSprite: {fileID: 0}
+    panelArt: {fileID: 0}
+  - speaker: 2
+    text: "Lanetini kald\u0131rtmak istiyorsan dilek\xE7eni ve muskam\u0131 \u015Fahsen
+      \xE7at\u0131 kat\u0131na getir! \u015Eimdi gidip kahvemi i\xE7ece\u011Fim!"
+    stageDirection: "Kulenin en tepesine \u0131\u015F\u0131nlan\u0131rken ba\u011F\u0131r\u0131r"
+    portraitSprite: {fileID: 0}
+    panelArt: {fileID: 0}
+  - speaker: 3
+    text: "Sessizlik \xE7\xF6ker. Torun elindeki parlayan muskaya ve dev kuleye deh\u015Fetle
+      bakar. Arkadan bir kamp sandalyesinin a\xE7\u0131lma sesi gelir."
+    stageDirection: 
+    portraitSprite: {fileID: 0}
+    panelArt: {fileID: 0}
+  - speaker: 0
+    text: "Vay be, tam da tarlan\u0131n ortas\u0131na dikti kuleyi... Neyse evlad\u0131m,
+      sen \xE7\u0131k hallet \u015Fu i\u015Fi. Ben burada \xE7ay\u0131 demliyorum,
+      \xF6l\xFCrsen so\u011Futmadan gel."
+    stageDirection: "Kulenin dibine sandalyesini kurmu\u015F, semaveri yakmaktad\u0131r"
+    portraitSprite: {fileID: 0}
+    panelArt: {fileID: 0}

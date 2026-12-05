@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 19c497c300e2c81459f3e536b9947841, type: 3}
+  m_Name: floorDeath2
+  m_EditorClassIdentifier: IstenmeyenMiras.Runtime::IstenmeyenMiras.DialogueSet
+  id: floorDeath2
+  lines:
+  - speaker: 0
+    text: "Yine mi geldin? Ne oldu, iskelet memur mu h\u0131rpalad\u0131?"
+    stageDirection: 
+    portraitSprite: {fileID: 0}
+    panelArt: {fileID: 0}
+  - speaker: 1
+    text: "S\xFCrekli 'eksik evrak' diye kafama dev m\xFCh\xFCr bast\u0131 dede!"
+    stageDirection: 
+    portraitSprite: {fileID: 0}
+    panelArt: {fileID: 0}
+  - speaker: 0
+    text: "E ben sana demedim mi \xE7\u0131karken yan\u0131na iki vesikal\u0131k,
+      bir de ikametgah al diye? Devlet dairesi gibidir oras\u0131 evlad\u0131m, r\xFC\u015Fveti...
+      \u015Fey, yani evrak\u0131 tam g\xF6t\xFCreceksin."
+    stageDirection: 
+    portraitSprite: {fileID: 0}
+    panelArt: {fileID: 0}
