@@ -19,11 +19,13 @@ MonoBehaviour:
       kald\u0131. E\u011Fer bu sefer de \xF6l\xFCrsen, o kulede kadrolu iskelet olursun.
       Bana da tarlay\u0131 s\xFCrecek kimse kalmaz."
     stageDirection: 
-    portraitSprite: {fileID: 0}
+    skippableUnseen: 0
+    portraitSprite: {fileID: 21300000, guid: 406c96d32c687924db708a42cdfd089c, type: 3}
     panelArt: {fileID: 0}
   - speaker: 1
     text: "Dede, \xF6l\xFCrsem bana \xFCz\xFClmeyecek misin?!"
     stageDirection: 
+    skippableUnseen: 0
     portraitSprite: {fileID: 0}
     panelArt: {fileID: 0}
   - speaker: 0
@@ -31,5 +33,6 @@ MonoBehaviour:
       ba\u015F\u0131ma nas\u0131l \xF6deyece\u011Fim? Hadi g\xF6reyim seni, al \u015Fu
       muskay\u0131 da bitir bu i\u015Fi!"
     stageDirection: 
-    portraitSprite: {fileID: 0}
+    skippableUnseen: 0
+    portraitSprite: {fileID: 21300000, guid: 406c96d32c687924db708a42cdfd089c, type: 3}
     panelArt: {fileID: 0}

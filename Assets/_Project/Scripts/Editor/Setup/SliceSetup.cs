@@ -435,7 +435,21 @@ namespace IstenmeyenMiras.EditorSetup
             {
                 rules.stoneIntactSprite = LoadSprite("Heirlooms/Cut/heirloom_muska_01");
                 rules.stoneCrackedSprite = LoadSprite("Heirlooms/Cut/heirloom_muska_06");
+                rules.healOrbSprite = LoadSprite("Pickups/orb_heal");
+                rules.manaOrbSprite = LoadSprite("Pickups/orb_mana");
                 EditorUtility.SetDirty(rules);
+            }
+
+            // ---- Dede's portrait on every Dede line that has none (lines keep a hand-set portrait) ----
+            var dedePortrait = LoadSprite("UI/Portraits/portrait_dede");
+            foreach (var guid in AssetDatabase.FindAssets("t:DialogueSet", new[] { DialogueRoot }))
+            {
+                var set = AssetDatabase.LoadAssetAtPath<DialogueSet>(AssetDatabase.GUIDToAssetPath(guid));
+                if (set == null || set.lines == null) continue;
+                bool changed = false;
+                foreach (var line in set.lines)
+                    if (line != null && line.speaker == Speaker.Dede && line.portraitSprite == null) { line.portraitSprite = dedePortrait; changed = true; }
+                if (changed) EditorUtility.SetDirty(set);
             }
 
             // ---- floors: Kat 1 backdrop layers, hub (floor 0) art ----

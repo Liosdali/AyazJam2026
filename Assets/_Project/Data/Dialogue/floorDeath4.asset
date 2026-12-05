@@ -18,12 +18,14 @@ MonoBehaviour:
     text: "Kokusu buraya kadar geldi, ma\u015Fallah g\xFCzel de kayn\u0131yormu\u015F.
       Ne pi\u015Firiyordu cad\u0131, tarhana m\u0131?"
     stageDirection: 
-    portraitSprite: {fileID: 0}
+    skippableUnseen: 0
+    portraitSprite: {fileID: 21300000, guid: 406c96d32c687924db708a42cdfd089c, type: 3}
     panelArt: {fileID: 0}
   - speaker: 1
     text: "Beni pi\u015Firiyordu dede! Kazan canl\u0131yd\u0131, \xFCst\xFCme mor
       \xE7orba f\u0131rlatt\u0131!"
     stageDirection: 
+    skippableUnseen: 0
     portraitSprite: {fileID: 0}
     panelArt: {fileID: 0}
   - speaker: 0
@@ -32,5 +34,6 @@ MonoBehaviour:
       getirir. Benim romatizmalar\u0131m olmasa \xE7\u0131k\u0131p ben kar\u0131\u015Ft\u0131r\u0131rd\u0131m
       o kazan\u0131."
     stageDirection: 
-    portraitSprite: {fileID: 0}
+    skippableUnseen: 0
+    portraitSprite: {fileID: 21300000, guid: 406c96d32c687924db708a42cdfd089c, type: 3}
     panelArt: {fileID: 0}

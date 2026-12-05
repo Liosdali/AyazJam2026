@@ -19,11 +19,13 @@ MonoBehaviour:
       biz o tur\u015Fuyu kuru fasulyenin yan\u0131na kat\u0131k ederdik, \u015Fimdiki
       gen\xE7lik tur\u015Fudan dayak yiyor."
     stageDirection: "\xC7ay\u0131ndan bir yudum al\u0131r"
-    portraitSprite: {fileID: 0}
+    skippableUnseen: 0
+    portraitSprite: {fileID: 21300000, guid: 406c96d32c687924db708a42cdfd089c, type: 3}
     panelArt: {fileID: 0}
   - speaker: 1
     text: "Dede, boyu \xFC\xE7 metreydi, \xFCst\xFCme sar\u0131msak buhar\u0131 s\u0131kt\u0131!"
     stageDirection: 
+    skippableUnseen: 0
     portraitSprite: {fileID: 0}
     panelArt: {fileID: 0}
   - speaker: 0
@@ -31,5 +33,6 @@ MonoBehaviour:
       Hadi git \u015Funun suyundan bir kavanoz da bana getir, ak\u015Fam yeme\u011Fe
       laz\u0131m."
     stageDirection: 
-    portraitSprite: {fileID: 0}
+    skippableUnseen: 0
+    portraitSprite: {fileID: 21300000, guid: 406c96d32c687924db708a42cdfd089c, type: 3}
     panelArt: {fileID: 0}

@@ -20,5 +20,6 @@ MonoBehaviour:
       muhtar seni insan diye n\xFCfusa almaz. \xC7abuk \xE7\u0131k \u015Fu kuleye
       de d\xFCzel!"
     stageDirection: "G\xF6zl\xFC\u011F\xFCn\xFC d\xFCzeltip torunu s\xFCzer"
-    portraitSprite: {fileID: 0}
+    skippableUnseen: 0
+    portraitSprite: {fileID: 21300000, guid: 406c96d32c687924db708a42cdfd089c, type: 3}
     panelArt: {fileID: 0}

@@ -20,19 +20,22 @@ MonoBehaviour:
       elindeki pasl\u0131 kazmay\u0131 topra\u011Fa indirir. K\xDCT! Tahta bir \u015Feye
       \xE7arpma sesi duyulur."
     stageDirection: 
+    skippableUnseen: 0
     portraitSprite: {fileID: 0}
     panelArt: {fileID: 0}
   - speaker: 0
     text: "Aha! Buldum evlad\u0131m, vallahi buldum! Osmanl\u0131 alt\u0131n\u0131
       de\u011Filse ben de bu k\xF6y\xFCn muhtar\u0131na selam vermem!"
     stageDirection: 
-    portraitSprite: {fileID: 0}
+    skippableUnseen: 0
+    portraitSprite: {fileID: 21300000, guid: 406c96d32c687924db708a42cdfd089c, type: 3}
     panelArt: {fileID: 0}
   - speaker: 1
     text: "Dede, bu mezar ta\u015F\u0131na benziyor, \xFCst\xFCnde de 'Uykumu b\xF6lenin
       oca\u011F\u0131 s\xF6ns\xFCn' yaz\u0131yor. Gel gidelim, ba\u015F\u0131m\u0131za
       i\u015F alaca\u011F\u0131z."
     stageDirection: 
+    skippableUnseen: 0
     portraitSprite: {fileID: 0}
     panelArt: {fileID: 0}
   - speaker: 0
@@ -41,7 +44,8 @@ MonoBehaviour:
       eder."
     stageDirection: "Topra\u011F\u0131 e\u015Feleyip parlayan be\u015F ta\u015Fl\u0131
       bir muska \xE7\u0131kar\u0131r"
-    portraitSprite: {fileID: 0}
+    skippableUnseen: 0
+    portraitSprite: {fileID: 21300000, guid: 406c96d32c687924db708a42cdfd089c, type: 3}
     panelArt: {fileID: 0}
   - speaker: 3
     text: "Toprak birden sars\u0131l\u0131r. Mezar\u0131n kapa\u011F\u0131 mor dumanlar
@@ -49,39 +53,46 @@ MonoBehaviour:
       bigudilerle, g\xF6zleri uykusuzluktan kan \xE7ana\u011F\u0131na d\xF6nm\xFC\u015F
       Cad\u0131 f\u0131rlar."
     stageDirection: 
+    skippableUnseen: 0
     portraitSprite: {fileID: 0}
     panelArt: {fileID: 0}
   - speaker: 2
     text: "GECE YARISI SAAT \xDC\xC7TE K\u0130M KAZIYOR BEN\u0130M \xC7ATIMI?!"
     stageDirection: 
+    skippableUnseen: 0
     portraitSprite: {fileID: 0}
     panelArt: {fileID: 0}
   - speaker: 0
     text: "Vay anam, mezar\u0131n sahibi evdeymi\u015F..."
     stageDirection: "Hi\xE7 istifini bozmadan"
-    portraitSprite: {fileID: 0}
+    skippableUnseen: 0
+    portraitSprite: {fileID: 21300000, guid: 406c96d32c687924db708a42cdfd089c, type: 3}
     panelArt: {fileID: 0}
   - speaker: 2
     text: "Sen bir de benim be\u015F ta\u015Fl\u0131 yadigar\u0131m\u0131 m\u0131
       y\xFCr\xFCtt\xFCn?! Y\xFCz y\u0131ld\u0131r ilk defa deliksiz uyuyacakt\u0131m!"
     stageDirection: "Dedenin elindeki muskay\u0131 g\xF6r\xFCr"
+    skippableUnseen: 0
     portraitSprite: {fileID: 0}
     panelArt: {fileID: 0}
   - speaker: 0
     text: "Ayy! Belim tutuldu, romatizmam azd\u0131! Evlad\u0131m, ablan\u0131n emanetini
       sen tut, benim tansiyonum d\xFC\u015Ft\xFC!"
     stageDirection: "Aniden belini tutar ve muskay\u0131 Torun'un avucuna s\u0131k\u0131\u015Ft\u0131r\u0131r"
-    portraitSprite: {fileID: 0}
+    skippableUnseen: 0
+    portraitSprite: {fileID: 21300000, guid: 406c96d32c687924db708a42cdfd089c, type: 3}
     panelArt: {fileID: 0}
   - speaker: 3
     text: "Dede, belini tutmas\u0131na ra\u011Fmen \u015Fa\u015F\u0131rt\u0131c\u0131
       bir h\u0131zla birka\xE7 metre geriye ka\xE7ar."
     stageDirection: 
+    skippableUnseen: 0
     portraitSprite: {fileID: 0}
     panelArt: {fileID: 0}
   - speaker: 1
     text: "Dede nereye?! Benim ne su\xE7um var?!"
     stageDirection: 
+    skippableUnseen: 0
     portraitSprite: {fileID: 0}
     panelArt: {fileID: 0}
   - speaker: 2
@@ -90,6 +101,7 @@ MonoBehaviour:
       yeni bir ucubelikle dirileceksin!"
     stageDirection: "Parma\u011F\u0131n\u0131 Torun'a do\u011Frultur, etrafta mor
       \u015Fim\u015Fekler \xE7akar"
+    skippableUnseen: 0
     portraitSprite: {fileID: 0}
     panelArt: {fileID: 0}
   - speaker: 3
@@ -97,18 +109,21 @@ MonoBehaviour:
       tarladan korkun\xE7 bir g\xFCr\xFClt\xFCyle yamuk, devasa, be\u015F katl\u0131
       bir kule g\xF6\u011Fe do\u011Fru y\xFCkselir."
     stageDirection: 
+    skippableUnseen: 0
     portraitSprite: {fileID: 0}
     panelArt: {fileID: 0}
   - speaker: 2
     text: "Lanetini kald\u0131rtmak istiyorsan dilek\xE7eni ve muskam\u0131 \u015Fahsen
       \xE7at\u0131 kat\u0131na getir! \u015Eimdi gidip kahvemi i\xE7ece\u011Fim!"
     stageDirection: "Kulenin en tepesine \u0131\u015F\u0131nlan\u0131rken ba\u011F\u0131r\u0131r"
+    skippableUnseen: 0
     portraitSprite: {fileID: 0}
     panelArt: {fileID: 0}
   - speaker: 3
     text: "Sessizlik \xE7\xF6ker. Torun elindeki parlayan muskaya ve dev kuleye deh\u015Fetle
       bakar. Arkadan bir kamp sandalyesinin a\xE7\u0131lma sesi gelir."
     stageDirection: 
+    skippableUnseen: 0
     portraitSprite: {fileID: 0}
     panelArt: {fileID: 0}
   - speaker: 0
@@ -116,5 +131,6 @@ MonoBehaviour:
       sen \xE7\u0131k hallet \u015Fu i\u015Fi. Ben burada \xE7ay\u0131 demliyorum,
       \xF6l\xFCrsen so\u011Futmadan gel."
     stageDirection: "Kulenin dibine sandalyesini kurmu\u015F, semaveri yakmaktad\u0131r"
-    portraitSprite: {fileID: 0}
+    skippableUnseen: 0
+    portraitSprite: {fileID: 21300000, guid: 406c96d32c687924db708a42cdfd089c, type: 3}
     panelArt: {fileID: 0}

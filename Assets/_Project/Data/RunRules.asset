@@ -42,5 +42,5 @@ MonoBehaviour:
   stoneCrackClip: {fileID: 0}
   deathMarkerSprite: {fileID: 0}
   stairsFxClip: {fileID: 7400000, guid: d715207e421459c4da7e2a6469434fde, type: 2}
-  healOrbSprite: {fileID: 0}
-  manaOrbSprite: {fileID: 0}
+  healOrbSprite: {fileID: 21300000, guid: 9aabae1cc58ddec4c8ca26cb847420bb, type: 3}
+  manaOrbSprite: {fileID: 21300000, guid: d875b702559a8a0449d2d177a8a8e9d4, type: 3}

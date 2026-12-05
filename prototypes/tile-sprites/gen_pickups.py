@@ -1,0 +1,108 @@
+# PROTOTYPE - NOT FOR PRODUCTION
+"""Heal/mana orb sprites and Dede's dialogue portrait (cropped from his sit-idle frame).
+Run: python gen_pickups.py -> out/orb_heal.png, out/orb_mana.png, out/portrait_dede.png
+"""
+import os, struct, zlib
+from gen_tiles import Canvas, hx, mix, OUT
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+DEDE = os.path.join(HERE, "..", "..", "Assets", "_Project", "Art", "Sprites", "Player", "Cut", "dede_sit_idle_01.png")
+
+
+def read_png(path):
+    """Minimal 8-bit RGB/RGBA non-interlaced PNG reader -> (w, h, rows of (r,g,b,a))."""
+    data = open(path, "rb").read()
+    pos, idat, w = 8, b"", 0
+    while pos < len(data):
+        n, typ = struct.unpack(">I4s", data[pos:pos + 8]); body = data[pos + 8:pos + 8 + n]; pos += 12 + n
+        if typ == b"IHDR": w, h, depth, ctype, _, _, inter = struct.unpack(">IIBBBBB", body)
+        elif typ == b"IDAT": idat += body
+    assert depth == 8 and ctype in (2, 6) and inter == 0, (depth, ctype, inter)
+    bpp = 4 if ctype == 6 else 3
+    raw, stride, prev, rows, i = zlib.decompress(idat), w * bpp, bytearray(w * bpp), [], 0
+    for _ in range(h):
+        f = raw[i]; line = bytearray(raw[i + 1:i + 1 + stride]); i += 1 + stride
+        for x in range(stride):
+            a = line[x - bpp] if x >= bpp else 0; b = prev[x]; c = prev[x - bpp] if x >= bpp else 0
+            if f == 1: line[x] = (line[x] + a) & 255
+            elif f == 2: line[x] = (line[x] + b) & 255
+            elif f == 3: line[x] = (line[x] + (a + b) // 2) & 255
+            elif f == 4:
+                p = a + b - c; pa, pb, pc = abs(p - a), abs(p - b), abs(p - c)
+                line[x] = (line[x] + (a if pa <= pb and pa <= pc else b if pb <= pc else c)) & 255
+        rows.append([tuple(line[x:x + bpp]) + ((255,) if bpp == 3 else ()) for x in range(0, stride, bpp)])
+        prev = line
+    return w, h, rows
+
+
+def orb(core, light, dark, glint):
+    """9x9 round orb: dark rim, shaded body, a glint and a small symbol."""
+    c = Canvas(9, 9, wrap_y=False)
+    for y in range(9):
+        for x in range(9):
+            d = ((x - 4) ** 2 + (y - 4) ** 2) ** 0.5
+            if d > 4.4: continue
+            if d > 3.5: c.set(x, y, dark)
+            else: c.set(x, y, mix(light, core, min(1.0, ((x - 3) ** 2 + (y - 3) ** 2) ** 0.5 / 3.5)))
+    c.set(2, 2, glint); c.set(3, 2, glint); c.set(2, 3, mix(glint, light, 0.5))
+    return c
+
+
+def heal_orb():
+    c = orb(hx("c8202c"), hx("ff7a7a"), hx("4a0a12"), hx("fff0f0"))
+    for (x, y) in [(4, 4), (6, 4), (4, 5), (5, 5), (6, 5), (5, 6)]: c.set(x, y, hx("ffd0d0"))
+    return c
+
+
+def mana_orb():
+    c = orb(hx("2848c8"), hx("7aa8ff"), hx("0a1440"), hx("f0f6ff"))
+    for (x, y) in [(5, 3), (5, 4), (4, 5), (5, 5), (6, 5), (5, 6)]: c.set(x, y, hx("d8e8ff"))  # sparkle
+    return c
+
+
+def portrait_dede(size=144, src_box=(196, 0, 346, 150)):
+    w, h, px = read_png(DEDE)
+    x0, y0, x1, y1 = src_box
+    sw = x1 - x0
+    c = Canvas(size, size, wrap_y=False)
+    r = size / 2.0
+    bg_in, bg_out, rim, rim_hi = hx("7a5634"), hx("4a3020"), hx("2e1c13"), hx("c99558")
+    for y in range(size):
+        for x in range(size):
+            d = ((x + 0.5 - r) ** 2 + (y + 0.5 - r) ** 2) ** 0.5
+            if d > r: continue
+            if d > r - 3: c.set(x, y, rim); continue
+            if d > r - 5: c.set(x, y, rim_hi if y < r else mix(rim_hi, rim, 0.5)); continue
+            col = mix(bg_in, bg_out, d / r)
+            sx, sy = x0 + int(x * sw / size), y0 + int(y * sw / size)
+            if 0 <= sx < w and 0 <= sy < h:
+                p = px[sy][sx]
+                if p[3] > 0: col = mix(col, p[:3] + (255,), p[3] / 255.0)
+            c.set(x, y, col)
+    return c
+
+
+if __name__ == "__main__":
+    os.makedirs(OUT, exist_ok=True)
+    heal_orb().save(os.path.join(OUT, "orb_heal.png"))
+    mana_orb().save(os.path.join(OUT, "orb_mana.png"))
+    portrait_dede().save(os.path.join(OUT, "portrait_dede.png"))
+    # review sheet: orbs at 8x, portrait at 1x
+    S = 8
+    sheet = Canvas(2 * 9 * S + 3 * S + 150, 150, wrap_y=False)
+    for y in range(sheet.h):
+        for x in range(sheet.w): sheet.set(x, y, hx("2a2430"))
+    for n, o in enumerate([heal_orb(), mana_orb()]):
+        for y in range(9):
+            for x in range(9):
+                p = o.get(x, y)
+                if p[3] == 0: continue
+                for j in range(S):
+                    for i in range(S): sheet.set(S + n * (9 * S + S) + x * S + i, 40 + y * S + j, p)
+    pt = portrait_dede()
+    for y in range(pt.h):
+        for x in range(pt.w):
+            p = pt.get(x, y)
+            if p[3]: sheet.set(2 * 9 * S + 3 * S + x, 3 + y, p)
+    sheet.save(os.path.join(OUT, "_pickups_sheet.png"))
+    print("ok")

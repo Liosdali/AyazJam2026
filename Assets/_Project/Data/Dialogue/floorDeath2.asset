@@ -17,11 +17,13 @@ MonoBehaviour:
   - speaker: 0
     text: "Yine mi geldin? Ne oldu, iskelet memur mu h\u0131rpalad\u0131?"
     stageDirection: 
-    portraitSprite: {fileID: 0}
+    skippableUnseen: 0
+    portraitSprite: {fileID: 21300000, guid: 406c96d32c687924db708a42cdfd089c, type: 3}
     panelArt: {fileID: 0}
   - speaker: 1
     text: "S\xFCrekli 'eksik evrak' diye kafama dev m\xFCh\xFCr bast\u0131 dede!"
     stageDirection: 
+    skippableUnseen: 0
     portraitSprite: {fileID: 0}
     panelArt: {fileID: 0}
   - speaker: 0
@@ -29,5 +31,6 @@ MonoBehaviour:
       bir de ikametgah al diye? Devlet dairesi gibidir oras\u0131 evlad\u0131m, r\xFC\u015Fveti...
       \u015Fey, yani evrak\u0131 tam g\xF6t\xFCreceksin."
     stageDirection: 
-    portraitSprite: {fileID: 0}
+    skippableUnseen: 0
+    portraitSprite: {fileID: 21300000, guid: 406c96d32c687924db708a42cdfd089c, type: 3}
     panelArt: {fileID: 0}
