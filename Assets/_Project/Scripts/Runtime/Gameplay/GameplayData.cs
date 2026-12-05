@@ -99,11 +99,11 @@ namespace IstenmeyenMiras.Gameplay
             {
                 d.Floor1 = Warn(ScriptableObject.CreateInstance<FloorDefinition>(), "floor1_kiler");
                 d.Floor1.floorIndex = 1; d.Floor1.displayName = "Kiler ve İksir Deposu"; d.Floor1.sliceEnd = true;
-                d.Floor1.bossArena = new RectInt(40, 0, 20, 14); d.Floor1.bossDefinition = d.Boss;
+                d.Floor1.bossArena = new RectInt(115, 0, 34, 18); d.Floor1.bossDefinition = d.Boss;
             }
             // Kiler map (design/levels/kat-1-kiler.md): the boss door is wall column x40, rows 11-12 (row 13 is the floor).
             // Fallback only when the asset has no value. View size 0 = FlowTuning.bossViewHeightTiles (12.5).
-            if (d.Floor1.bossDoor.width <= 0 || d.Floor1.bossDoor.height <= 0) d.Floor1.bossDoor = new RectInt(40, 11, 1, 2);
+            if (d.Floor1.bossDoor.width <= 0 || d.Floor1.bossDoor.height <= 0) d.Floor1.bossDoor = new RectInt(115, 10, 1, 6);
             return d;
         }
 

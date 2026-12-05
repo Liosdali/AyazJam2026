@@ -17,6 +17,10 @@ namespace IstenmeyenMiras.Gameplay
         protected float Flash;
         /// <summary>True when a data clip drove the sprite this frame (placeholder sprite swaps must then stay off).</summary>
         protected bool ClipActive;
+        /// <summary>The red floor patch shown during this enemy's wind-up (see <see cref="DangerZone"/>); null when idle.</summary>
+        protected DangerZone Warn;
+        protected void ShowWarn(Rect px, float duration) { Warn?.Destroy(); Warn = new DangerZone(L, px, duration, Pos + new Vector2(0f, Size.y + 6f)); }
+        protected void ClearWarn() { Warn?.Destroy(); Warn = null; }
 
         protected Enemy(Level l, EnemyDefinition def, Vector2 pos, Sprite placeholder, int order = Order.Enemy)
         {
@@ -33,6 +37,16 @@ namespace IstenmeyenMiras.Gameplay
         /// <summary>Builds the behaviour matching the definition id; unknown ids follow like a jam blob.</summary>
         public static Enemy Create(Level l, EnemyDefinition def, Vector2 pos)
         {
+            switch (def.behaviour)
+            {
+                case EnemyBehaviour.Bomber: return new PickleBomber(l, def, pos);
+                case EnemyBehaviour.Dasher: return new PotionRat(l, def, pos);
+                case EnemyBehaviour.Hopper: return new JamSlime(l, def, pos);
+                case EnemyBehaviour.Follower: return new JamBlob(l, def, pos);
+                case EnemyBehaviour.Flyer: return new Flyer(l, def, pos);
+                case EnemyBehaviour.Walker: return new Walker(l, def, pos);
+                case EnemyBehaviour.Shooter: return new Shooter(l, def, pos);
+            }
             switch (def.id)
             {
                 case "pickle_bomber": return new PickleBomber(l, def, pos);
@@ -126,8 +140,8 @@ namespace IstenmeyenMiras.Gameplay
         {
             if (Go == null) return;
             base.Sync();
-            var s = Go.transform.localScale; Go.transform.localScale = new Vector3(Facing * Mathf.Abs(s.x), s.y, 1f);
-            if (Sr != null) Sr.color = Flash > 0f ? new Color(1f, 0.6f, 0.6f) : Color.white;
+            Go.transform.localScale = new Vector3(Facing * Def.visualScale, Def.visualScale, 1f);
+            if (Sr != null) Sr.color = Flash > 0f ? new Color(1f, 0.6f, 0.6f) : Def.tint;
             ClipActive = _clip.Play(Flash > 0f && Def.hurtClip != null ? Def.hurtClip : CurrentClip, L.GameDt); // frozen during hit-stop (engine notes REQUIRED 3)
             if (_bar != null)
             {
@@ -141,6 +155,7 @@ namespace IstenmeyenMiras.Gameplay
         public override void Destroy()
         {
             base.Destroy();
+            ClearWarn();
             if (_bar != null) Object.Destroy(_bar.gameObject);
             if (_barBack != null) Object.Destroy(_barBack.gameObject);
         }
@@ -178,7 +193,7 @@ namespace IstenmeyenMiras.Gameplay
             {
                 if (h.Kind == HitKind.Melee) // "Fuse'da Ters C yerse geri savrulur ve indiği yerde patlar"
                 {
-                    _s = S.Launched; _airTime = 0f;
+                    _s = S.Launched; _airTime = 0f; ClearWarn();
                     Vel = new Vector2(Mathf.Sign(h.Dir.x == 0f ? 1f : h.Dir.x) * h.Knock, h.Knock * 0.8f);
                     Move(new Vector2(0f, 2f)); Grounded = false;
                     return;
@@ -206,11 +221,11 @@ namespace IstenmeyenMiras.Gameplay
                     bool blocked = Grounded && LedgeAhead(Facing);
                     Vel.x = blocked ? 0f : Facing * GameplayData.Spd(Def, "Chase", Def.chaseSpeed);
                     Fall(dt, Gravity, 1f, L.Data.Tuning.maxFall);
-                    if (Vector2.Distance(Center, L.Player.Center) <= GameplayData.Rng(Def, "Chase", 28f)) { _s = S.Fuse; _t = GameplayData.Dur(Def, "Fuse", 0.6f); }
+                    if (Vector2.Distance(Center, L.Player.Center) <= GameplayData.Rng(Def, "Chase", 28f)) { _s = S.Fuse; _t = GameplayData.Dur(Def, "Fuse", 0.6f); float r = GameplayData.Rng(Def, "Explode", 40f); ShowWarn(new Rect(Center.x - r, Pos.y, r * 2f, r * 0.7f), _t); }
                     break;
                 case S.Fuse:
                     Vel.x = 0f; Fall(dt, Gravity, 1f, L.Data.Tuning.maxFall);
-                    _t -= dt;
+                    _t -= dt; Warn?.Tick(dt);
                     if (_t <= 0f) Explode();
                     break;
                 case S.Launched: TickLaunched(dt); break;
@@ -237,6 +252,7 @@ namespace IstenmeyenMiras.Gameplay
         void Explode()
         {
             if (_s == S.Exploded) return;
+            if (Warn != null) { DangerZone.Flash(L, Warn.Rect); ClearWarn(); }
             _s = S.Exploded; _t = GameplayData.Dur(Def, "Explode", 1.0f);
             L.Explosion(Center, GameplayData.Rng(Def, "Explode", 40f), Def.damage, Def.deathCause, Def.knockback, this);
             if (Sr != null) Sr.enabled = Def.deathClip != null; // the explode clip plays in place; placeholder just vanishes
@@ -254,7 +270,7 @@ namespace IstenmeyenMiras.Gameplay
                 if (Sr != null) Sr.color = Mathf.Repeat(k * 3f, 1f) < 0.5f ? Color.white : new Color(1f, 0.35f, 0.25f);
                 Sr.sortingOrder = Order.Telegraph;
             }
-            else if (Sr != null && Flash <= 0f) { Sr.color = Color.white; Sr.sortingOrder = Order.Enemy; }
+            else if (Sr != null && Flash <= 0f) { Sr.color = Def.tint; Sr.sortingOrder = Order.Enemy; }
         }
     }
 
@@ -276,10 +292,15 @@ namespace IstenmeyenMiras.Gameplay
         void Enter(S s)
         {
             _s = s;
+            if (s != S.Windup) ClearWarn();
             switch (s)
             {
                 case S.Scurry: _t = L.Rng.Range(GameplayData.Dur(Def, "Scurry", 0.8f), GameplayData.DurMax(Def, "Scurry", 1.6f)); Facing = L.Rng.Chance(0.5) ? 1f : -1f; break;
-                case S.Windup: _t = GameplayData.Dur(Def, "Windup", 0.25f); Facing = DirToPlayer; break;
+                case S.Windup:
+                    _t = GameplayData.Dur(Def, "Windup", 0.25f); Facing = DirToPlayer;
+                    float len = GameplayData.Spd(Def, "Dash", 260f) * GameplayData.Dur(Def, "Dash", 0.35f);
+                    ShowWarn(new Rect(Facing > 0f ? Pos.x : Pos.x - len, Pos.y, len, Size.y + 2f), _t);
+                    break;
                 case S.Dash: _t = GameplayData.Dur(Def, "Dash", 0.35f); break;
                 case S.Retreat: _t = GameplayData.Dur(Def, "Retreat", 0.8f); break;
                 case S.Cooldown: _t = GameplayData.Dur(Def, "Cooldown", 1.2f); break;
@@ -298,8 +319,8 @@ namespace IstenmeyenMiras.Gameplay
                     else if (_t <= 0f) Enter(S.Scurry);
                     break;
                 case S.Windup:
-                    Vel.x = 0f; Fall(dt, Gravity, 1f, maxFall);
-                    if (_t <= 0f) Enter(S.Dash);
+                    Vel.x = 0f; Fall(dt, Gravity, 1f, maxFall); Warn?.Tick(dt);
+                    if (_t <= 0f) { if (Warn != null) DangerZone.Flash(L, Warn.Rect); Enter(S.Dash); }
                     break;
                 case S.Dash:
                     Vel.x = Facing * GameplayData.Spd(Def, "Dash", 260f);
@@ -377,8 +398,9 @@ namespace IstenmeyenMiras.Gameplay
             base.Sync();
             if (Go == null) return;
             float squash = _active && Grounded && _hopTimer < 0.25f ? 0.8f : 1f; // hop telegraph
-            Go.transform.localScale = new Vector3(Facing * (2f - squash), squash, 1f);
-            if (Sr != null && Flash <= 0f) Sr.color = Color.white;
+            float vs = Def.visualScale;
+            Go.transform.localScale = new Vector3(Facing * (2f - squash) * vs, squash * vs, 1f);
+            if (Sr != null && Flash <= 0f) Sr.color = Def.tint;
         }
     }
 
@@ -398,6 +420,135 @@ namespace IstenmeyenMiras.Gameplay
             ContactDamage();
         }
 
-        public override void Sync() { base.Sync(); if (Sr != null && Flash <= 0f) Sr.color = Color.white; }
+        public override void Sync()
+        {
+            base.Sync();
+            if (Go != null) Go.transform.localScale = new Vector3(Facing * Def.visualScale, Def.visualScale, 1f);
+            if (Sr != null && Flash <= 0f) Sr.color = Def.tint;
+        }
+    }
+
+    /// <summary>
+    /// Flying enemy (Uçan Dosya, Uçan Oklava, Uçan Yastık, Uykulu Hayalet). No gravity.
+    /// Hover (bobs around home: Hover.range px, drifts at Hover.speed) --sees--> Windup (Windup.duration, red patch at the
+    /// target) --> Swoop (straight at the locked point, Swoop.speed, at most Swoop.duration) --> Return (to home height,
+    /// Return.speed) --> Hover. Touch damage in every state.
+    /// </summary>
+    public sealed class Flyer : Enemy
+    {
+        enum S { Hover, Windup, Swoop, Return }
+        S _s = S.Hover; float _t, _phase; Vector2 _target;
+
+        public Flyer(Level l, EnemyDefinition d, Vector2 p)
+            : base(l, d, p + new Vector2(0f, 4f), PlaceholderArt.Box("fly_" + d.id, Mathf.RoundToInt(d.size.x), Mathf.RoundToInt(d.size.y), new Color(0.95f, 0.95f, 0.95f), new Color(0.35f, 0.35f, 0.4f), new Vector2(0.5f, 0f)))
+        { Home = Pos; _phase = (p.x * 0.37f) % 6.28f; }
+
+        protected override void Think(float dt)
+        {
+            _t -= dt;
+            switch (_s)
+            {
+                case S.Hover:
+                    var want = Home + new Vector2(Mathf.Sin(L.Time * 0.9f + _phase) * GameplayData.Rng(Def, "Hover", 24f), Mathf.Sin(L.Time * 2.1f + _phase) * 4f);
+                    Vel = Vector2.ClampMagnitude((want - Pos) * 4f, GameplayData.Spd(Def, "Hover", 40f));
+                    Facing = Vel.x >= 0f ? 1f : -1f;
+                    Move(Vel * dt);
+                    if (_t <= 0f && SeesPlayer())
+                    {
+                        _s = S.Windup; _t = GameplayData.Dur(Def, "Windup", 0.5f); _target = L.Player.Center; Facing = DirToPlayer;
+                        ShowWarn(new Rect(_target.x - 10f, _target.y - 8f, 20f, 16f), _t);
+                    }
+                    break;
+                case S.Windup:
+                    Vel = Vector2.zero; Warn?.Tick(dt);
+                    if (_t <= 0f) { if (Warn != null) DangerZone.Flash(L, Warn.Rect); ClearWarn(); _s = S.Swoop; _t = GameplayData.Dur(Def, "Swoop", 0.8f); }
+                    break;
+                case S.Swoop:
+                    Vel = (_target - Center).normalized * GameplayData.Spd(Def, "Swoop", 150f);
+                    Move(Vel * dt);
+                    if (_t <= 0f || Vector2.Distance(Center, _target) < 4f || WallLeft || WallRight || ContactDamage()) { _s = S.Return; }
+                    break;
+                case S.Return:
+                    Vel = Vector2.ClampMagnitude(Home - Pos, 1f) * GameplayData.Spd(Def, "Return", 60f);
+                    Move(Vel * dt);
+                    if (Vector2.Distance(Pos, Home) < 3f || WallLeft || WallRight) { _s = S.Hover; _t = GameplayData.Dur(Def, "Cooldown", 1.2f); }
+                    break;
+            }
+            ContactDamage();
+        }
+
+        public override void Sync()
+        {
+            base.Sync();
+            if (Go != null && Def.visualScale != 1f) Go.transform.localScale = new Vector3(Facing * Def.visualScale, Def.visualScale, 1f);
+        }
+    }
+
+    /// <summary>
+    /// Ground walker (Bacaklı Saksı, Tencere Kapağı). Patrol (Patrol.speed, turns at walls and ledges) --sees--> Chase
+    /// (Chase.speed if set, still stops at ledges) --lost--> Patrol. Touch damage.
+    /// </summary>
+    public sealed class Walker : Enemy
+    {
+        public Walker(Level l, EnemyDefinition d, Vector2 p)
+            : base(l, d, p, PlaceholderArt.Box("walk_" + d.id, Mathf.RoundToInt(d.size.x), Mathf.RoundToInt(d.size.y), new Color(0.95f, 0.95f, 0.95f), new Color(0.3f, 0.3f, 0.3f), new Vector2(0.5f, 0f))) { }
+
+        protected override void Think(float dt)
+        {
+            if (SeesPlayer() && GameplayData.Spd(Def, "Chase", 0f) > 0f)
+            {
+                Facing = DirToPlayer;
+                Vel.x = Grounded && LedgeAhead(Facing) ? 0f : Facing * GameplayData.Spd(Def, "Chase", Def.chaseSpeed);
+                Fall(dt, Gravity, 1f, L.Data.Tuning.maxFall);
+            }
+            else Walk(dt, GameplayData.Spd(Def, "Patrol", Def.patrolSpeed));
+            ContactDamage();
+        }
+    }
+
+    /// <summary>
+    /// Stationary shooter (Mürekkep Kalemi). Idle --sees--> Windup (Windup.duration, red lane towards Torun) --> one
+    /// straight shot (Shot.speed, Shot.range px lane, Def.damage) --> Cooldown --> Idle.
+    /// </summary>
+    public sealed class Shooter : Enemy
+    {
+        enum S { Idle, Windup, Cooldown }
+        S _s = S.Idle; float _t;
+
+        public Shooter(Level l, EnemyDefinition d, Vector2 p)
+            : base(l, d, p, PlaceholderArt.Box("shoot_" + d.id, Mathf.RoundToInt(d.size.x), Mathf.RoundToInt(d.size.y), new Color(0.95f, 0.95f, 0.95f), new Color(0.2f, 0.2f, 0.3f), new Vector2(0.5f, 0f))) { }
+
+        Vector2 Muzzle => Pos + new Vector2(Facing * Size.x * 0.5f, Size.y * 0.6f);
+
+        protected override void Think(float dt)
+        {
+            _t -= dt;
+            Vel.x = 0f; Fall(dt, Gravity, 1f, L.Data.Tuning.maxFall);
+            switch (_s)
+            {
+                case S.Idle:
+                    if (SeesPlayer())
+                    {
+                        Facing = DirToPlayer; _s = S.Windup; _t = GameplayData.Dur(Def, "Windup", 0.6f);
+                        float len = GameplayData.Rng(Def, "Shot", 160f);
+                        ShowWarn(new Rect(Facing > 0f ? Muzzle.x : Muzzle.x - len, Muzzle.y - 3f, len, 6f), _t);
+                    }
+                    break;
+                case S.Windup:
+                    Warn?.Tick(dt);
+                    if (_t > 0f) break;
+                    ClearWarn();
+                    var pr = new Projectile { Kind = ProjKind.Vinegar, Pos = Muzzle, Vel = new Vector2(Facing * GameplayData.Spd(Def, "Shot", 140f), 0f), Damage = Def.damage, Cause = Def.deathCause, Radius = 3f, Life = GameplayData.Rng(Def, "Shot", 160f) / GameplayData.Spd(Def, "Shot", 140f) };
+                    pr.Sr = Vis.Sprite(L.Root, "Shot", PlaceholderArt.VinegarBall, Order.Projectile, pr.Pos);
+                    pr.Sr.color = Def.tint;
+                    L.Projectiles.Add(pr);
+                    _s = S.Cooldown; _t = GameplayData.Dur(Def, "Cooldown", 1.8f);
+                    break;
+                case S.Cooldown:
+                    if (_t <= 0f) _s = S.Idle;
+                    break;
+            }
+            ContactDamage(0.5f);
+        }
     }
 }

@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>İstenmeyen Miras Haritaları</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a level designer's working sheet, quiet and exact, so the map does the talking.
+   IDEA: the tower's own floor plans, pinned on the cellar wall under lantern light.
+   PICTURE: the tile map itself, large, with lantern glow and the route overlay.
+   COLOUR and TYPE: cellar stone violet-grey, lantern amber accent, enemy red, door purple; Pixelify Sans titles, Atkinson Hyperlegible text.
+   LAYOUT: title row, floor tabs, the map full width, then legend and figures beside each other, notes last. */
+:root{color-scheme:light dark;--bg:light-dark(#f3efe6,#15121c);--panel:light-dark(#fffdf8,#201b29);--ink:light-dark(#231d2c,#efe8da);--soft:light-dark(#6d6478,#a99fb5);--line:light-dark(#ddd4c6,#352e40);--amber:#f0b34a;--accent:light-dark(#9a5b12,#f0b34a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+h1{font:700 clamp(30px,4vw,46px)/1.05 "Pixelify Sans",system-ui,sans-serif;margin:0 0 6px;text-wrap:balance}
+h2{font:700 21px/1.25 "Atkinson Hyperlegible",system-ui,sans-serif;margin:0 0 10px}
+.sub{color:var(--soft);margin:0;max-width:70ch}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.tabs a{font:600 15px/1 "Atkinson Hyperlegible",sans-serif;padding:12px 16px;border-radius:10px;border:1px solid var(--line);color:var(--ink);text-decoration:none;background:var(--panel);min-height:44px;display:flex;align-items:center}
+.tabs a[aria-current=page]{background:var(--amber);color:#21170a;border-color:var(--amber)}
+.bar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:14px 0 10px}
+.bar label{display:flex;gap:8px;align-items:center;font-size:15px;min-height:44px;cursor:pointer}
+.bar input[type=checkbox]{width:20px;height:20px;accent-color:var(--amber)}
+.bar input[type=range]{width:140px;accent-color:var(--amber)}
+button{font:600 15px/1 "Atkinson Hyperlegible",sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+button:focus-visible,.tabs a:focus-visible,input:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+button.on{background:var(--amber);color:#21170a;border-color:var(--amber)}
+button:disabled{opacity:.45;cursor:default}
+.mapwrap{overflow:auto;border-radius:14px;background:#120f18;border:1px solid #2c2536;box-shadow:0 18px 40px -24px #000a;position:relative;max-height:78vh}
+canvas{display:block;image-rendering:pixelated;touch-action:none}
+#tip{position:fixed;pointer-events:none;background:#0d0b12f0;color:#efe8da;font:13px/1.4 "Atkinson Hyperlegible",sans-serif;padding:8px 10px;border-radius:8px;border:1px solid #3b3347;display:none;z-index:5;max-width:280px}
+#tip b{color:var(--amber)}
+.grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;margin-top:22px}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.legend{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px}
+.lg{display:flex;gap:10px;align-items:center;padding:6px 8px;border-radius:8px;border:1px solid transparent;font-size:14px;line-height:1.3;text-align:left;background:none;min-height:44px;width:100%;color:var(--ink)}
+.lg[aria-pressed=true]{border-color:var(--amber);background:color-mix(in srgb,var(--amber) 16%,transparent)}
+.sw{flex:none;width:26px;height:26px;border-radius:6px;display:grid;place-items:center;font:700 14px/1 "Pixelify Sans",monospace;color:#16121c}
+.lg small{color:var(--soft);display:block}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px}
+.fg{border-top:2px solid var(--line);padding-top:8px}
+.fg b{display:block;font:700 30px/1.1 "Atkinson Hyperlegible",sans-serif}
+.fg span{color:var(--soft);font-size:14px}
+.seg{display:inline-flex;gap:0}.seg button{border-radius:0}.seg button:first-child{border-radius:10px 0 0 10px}.seg button:last-child{border-radius:0 10px 10px 0;border-left:0}
+.diff{outline:2px solid #5fe0a0;outline-offset:-2px}
+.ok{color:light-dark(#2f7a3a,#8fd49a)}.bad{color:light-dark(#b3261e,#ff8a7a)}
+.notes{margin:14px 0 0;padding-left:18px;color:var(--soft);font-size:15px}
+.edit{display:none;margin-top:12px;font-size:14px;color:var(--soft)}
+.editing .edit{display:block}
+textarea{width:100%;min-height:160px;font:12px/1.2 ui-monospace,Consolas,monospace;background:#120f18;color:#efe8da;border-radius:10px;border:1px solid #2c2536;padding:10px;margin-top:10px;display:none}
+.foot{color:var(--soft);font-size:14px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="band">
+  <h1>Kule katlarının haritaları</h1>
+  <p class="sub">Her kare 16 piksellik bir tile. Üzerine gel: koordinatı ve ne olduğunu görürsün. Değişiklik istediğinde kareyi <b>x, satır</b> olarak söylemen yeter; ya da düzenleme modunda boyayıp metni kopyala.</p>
+  <nav class="tabs" id="tabs" aria-label="Katlar"></nav>
+  <div class="bar">
+    <span class="seg" role="group" aria-label="Sürüm"><button type="button" id="vNew" class="on">Yeni öneri</button><button type="button" id="vOld">Mevcut</button></span>
+    <label><input type="checkbox" id="reach" checked> Ulaşılan kareler</label>
+    <label><input type="checkbox" id="full"> Tam zıplama (66 px)</label>
+    <label><input type="checkbox" id="post"> Boss yenildi (basamaklar katı)</label>
+    <label><input type="checkbox" id="view" checked> Kamera boyu (10 tile)</label>
+    <label>Yakınlık <input type="range" id="zoom" min="6" max="28" value="12" aria-label="Yakınlık"></label>
+    <button id="editBtn" type="button">Düzenleme modu</button>
+  </div>
+  <div class="mapwrap" id="wrap"><canvas id="cv" aria-label="Seçili katın tile haritası"></canvas></div>
+  <div class="edit" id="editBar">
+    <p>Aşağıdaki listeden bir fırça seç, haritada tıkla ya da sürükle. Duvarı (#) çerçevede bırak.</p>
+    <div class="bar" style="margin:0">
+      <button id="undo" type="button" disabled>Geri al</button>
+      <button id="reset" type="button">Tasarıma döndür</button>
+      <button id="copy" type="button">Haritayı kopyala</button>
+      <span id="changed"></span>
+    </div>
+    <textarea id="out" readonly aria-label="Harita metni"></textarea>
+  </div>
+  <div class="grid">
+    <section class="card"><h2>İşaretler</h2><div class="legend" id="legend"></div></section>
+    <section class="card"><h2 id="ftitle"></h2><div class="figs" id="figs"></div><ul class="notes" id="notes"></ul></section>
+  </div>
+  <p class="foot">Kaynak: <code>design/levels/*.md</code> harita blokları, 2026-12-05. Yeni öneriler 40 satırlık yeniden tasarım; “Mevcut” düğmesi onaylı 20 satırlık hali gösterir. Oyunda şu an yalnız Kat 1 Kiler v3’ün düz hali var.</p>
+</div>
+<div id="tip"></div>
+<script>
+{
+const LEVELS = __DATA__;
+const CAT = {
+  solid:['#4b4358','Katı'], empty:['#1b1724','Boş'], player:['#6fb6ff','Oyuncu'], enemy:['#ff6b5a','Yaratık'], boss:['#d14dff','Boss'],
+  hazard:['#ff9f3a','Tehlike'], light:['#f0c35a','Işık'], door:['#a77bff','Kapı'], exit:['#5fe0a0','Çıkış'], step:['#b98a52','Basamak'],
+  orb:['#59e0e6','Ödül'], deco:['#8b8499','Dekor'], npc:['#9fe07a','Karakter']
+};
+const COMMON = {'#':['Duvar ve zemin','solid'],'.':['Boş hava','empty'],'@':['Başlangıç','player'],'L':['Fener','light'],'w':['Pencere (dekor)','deco'],
+  'o':['Gizli orb deposu','orb'],'x':['Çıkış basamağı, boss ölünce katı','step'],'X':['Çıkış bölgesi','exit'],'K':['Boss','boss']};
+const $ = id => document.getElementById(id);
+const cv = $('cv'), ctx = cv.getContext('2d'), tip = $('tip');
+let lv, map, orig, undo = [], brush = '#', editing = false, cell = 12, reach = new Set();
+const RUL = 22;
+
+function meaning(c){ return lv.legend[c] || COMMON[c] || ['Bilinmeyen işaret','deco']; }
+function solid(r,x,post){ if(r<0||r>=map.length||x<0||x>=map[0].length) return true; const c=map[r][x]; return c==='#'||(post&&c==='x')||(lv.solid||'').includes(c); }
+// Jump model in tiles: up = how high a ledge can be climbed, gap = how many empty columns can be cleared.
+// Worst case (heavy heirlooms, 40 px): up 2, gap 2. Full jump (66 px): up 4, gap 4. Walking only: up 0, gap 0.
+const stand=(r,x,post)=>!solid(r,x,post)&&solid(r+1,x,post);
+function computeReach(post,up=2,gap=2,from=null){
+  const s=new Set(), q=[]; const sr=map.findIndex(r=>r.includes('@')); if(sr<0&&!from) return s;
+  const st=from||[sr,map[sr].indexOf('@')]; s.add(st+''); q.push(st);
+  const add=(r,x)=>{ const k=r+','+x; if(!s.has(k)){ s.add(k); q.push([r,x]); } };
+  while(q.length){ const [r,x]=q.shift();
+    for(const d of [-1,1]){
+      const nx=x+d;
+      if(!solid(r,nx,post)){ let fr=r; while(!solid(fr+1,nx,post)) fr++; add(fr,nx); }
+      let head=0; while(head<up&&!solid(r-head-1,x,post)) head++;            // free air above Torun
+      for(let u=0;u<=head;u++) for(let dx=1;dx<=gap+1;dx++){
+        const tx=x+d*dx, tr=r-u; let clear=true;
+        for(let k=1;k<dx&&clear;k++) for(let rr=tr-1;rr<=Math.max(r,tr);rr++) if(solid(rr,x+d*k,post)) { clear=false; break; }
+        if(!clear) break;
+        if(stand(tr,tx,post)&&!solid(tr-1,tx,post)) add(tr,tx);
+      }
+    } }
+  return s;
+}
+function draw(){
+  const H=map.length, W=map[0].length;
+  cv.width=RUL+W*cell; cv.height=RUL+H*cell;
+  ctx.fillStyle='#120f18'; ctx.fillRect(0,0,cv.width,cv.height);
+  ctx.font=`600 ${Math.max(9,Math.min(12,cell))}px "Atkinson Hyperlegible",sans-serif`; ctx.fillStyle='#8f86a0'; ctx.textAlign='center'; ctx.textBaseline='middle';
+  for(let x=0;x<W;x+=5){ ctx.fillText(x, RUL+x*cell+cell/2, RUL/2); }
+  for(let r=0;r<H;r++){ if(r%2===0||cell>=14) ctx.fillText(r, RUL/2, RUL+r*cell+cell/2); }
+  const post=$('post').checked, showR=$('reach').checked, other=useNew&&lv.proposal&&lv.proposal.length===lv.map.length?lv.map:null;   // a full redesign has nothing to diff against
+  const off=other?map.length-other.length:0;   // the old map is the bottom band of a taller proposal
+  const was=(r,x)=>{ const row=other&&other[r-off]; return row?row[x]:'#'; };
+  if(showR) reach=$('full').checked?computeReach(post,4,4):computeReach(post);
+  for(let r=0;r<H;r++) for(let x=0;x<W;x++){
+    const c=map[r][x], [,cat]=meaning(c), X=RUL+x*cell, Y=RUL+r*cell;
+    if(c==='#'){ ctx.fillStyle=other&&was(r,x)!==c?'#5d8a73':'#4b4358'; ctx.fillRect(X,Y,cell,cell);
+      if(r>0&&!solid(r-1,x,false)){ ctx.fillStyle='#9a8a70'; ctx.fillRect(X,Y,cell,Math.max(2,cell/5)); } continue; }
+    ctx.fillStyle='#1b1724'; ctx.fillRect(X,Y,cell,cell);
+    if(other&&was(r,x)!==c){ ctx.fillStyle='rgba(95,224,160,.28)'; ctx.fillRect(X,Y,cell,cell); }
+    if(showR&&reach.has([r,x]+'')){ ctx.fillStyle='rgba(111,182,255,.22)'; ctx.fillRect(X,Y,cell,cell); }
+    if(c==='L'){ const g=ctx.createRadialGradient(X+cell/2,Y+cell/2,0,X+cell/2,Y+cell/2,cell*3); g.addColorStop(0,'rgba(240,195,90,.35)'); g.addColorStop(1,'rgba(240,195,90,0)'); ctx.fillStyle=g; ctx.fillRect(X-cell*3,Y-cell*3,cell*7,cell*7); }
+  }
+  for(let r=0;r<H;r++) for(let x=0;x<W;x++){
+    const c=map[r][x]; if(c==='#'||c==='.') continue; const [,cat]=meaning(c); const X=RUL+x*cell, Y=RUL+r*cell;
+    ctx.fillStyle=(CAT[cat]||CAT.deco)[0];
+    if(cat==='step'){ ctx.fillStyle=post?'#b98a52':'rgba(185,138,82,.35)'; ctx.fillRect(X+1,Y+1,cell-2,cell-2); }
+    else { ctx.beginPath(); ctx.roundRect(X+1,Y+1,cell-2,cell-2,Math.min(4,cell/4)); ctx.fill(); }
+    if(cell>=10){ ctx.fillStyle='#16121c'; ctx.font=`700 ${Math.round(cell*.7)}px "Pixelify Sans",monospace`; ctx.fillText(c,X+cell/2,Y+cell/2+1); }
+  }
+  if($('view').checked){ const sr=map.findIndex(r=>r.includes('@')); if(sr>=0){ const sx=map[sr].indexOf('@'); const vh=10, vw=17.8;
+    const x0=Math.max(0,Math.min(W-vw,sx-vw/2)), y0=Math.max(0,Math.min(H-vh,sr-vh/2));
+    ctx.strokeStyle='#f0b34a'; ctx.setLineDash([6,4]); ctx.lineWidth=2; ctx.strokeRect(RUL+x0*cell,RUL+y0*cell,vw*cell,vh*cell); ctx.setLineDash([]); } }
+}
+function stats(){
+  const n={}; for(const row of map) for(const c of row){ const [,cat]=meaning(c); n[cat]=(n[cat]||0)+1; }
+  const cnt=ch=>map.join('').split(ch).length-1;
+  const enemies=Object.keys(lv.legend).concat(['P','R','J']).filter((c,i,a)=>a.indexOf(c)===i&&meaning(c)[1]==='enemy').reduce((s,c)=>s+cnt(c),0);
+  const hz=Object.keys(lv.legend).filter(c=>meaning(c)[1]==='hazard').reduce((s,c)=>s+cnt(c),0);
+  const kRow=map.findIndex(r=>r.includes('K')); const kCol=kRow>=0?map[kRow].indexOf('K'):-1;
+  const reachesAll=(up,gap)=>{ const pre=computeReach(false,up,gap), post=computeReach(true,up,gap);
+    const b = kCol<0 || [...pre].some(k=>+k.split(',')[1]===kCol);
+    const e = !map.join('').includes('X') || [...post].some(k=>{const [r,x]=k.split(',').map(Number);return map[r][x]==='X';});
+    return b&&e; };
+  const bossOk=reachesAll(2,2);
+  // Softlock check: from every spot Torun can reach (worst-case jump), the boss is still reachable.
+  const all=computeReach(false,2,2);
+  const exitOk = kCol<0 || [...all].every(k=>[...computeReach(false,2,2,k.split(',').map(Number))].some(c=>+c.split(',')[1]===kCol));
+  const orbs=[]; map.forEach((row,r)=>{ for(let x=0;x<row.length;x++) if(row[x]==='o') orbs.push(r+','+x); });
+  const fullR=computeReach(false,4,4); const orbOk=orbs.filter(k=>fullR.has(k)).length;
+  $('ftitle').textContent=lv.name;
+  $('figs').innerHTML=[[`${map[0].length}×${map.length}`,'tile'],[enemies,'yaratık'],[hz,'tehlike karesi'],[cnt('L'),'fener'],
+    [`<span class="${bossOk?'ok':'bad'}">${bossOk?'Evet':'Hayır'}</span>`,'boss ve çıkış, en kötü zıplamayla'],[`<span class="${exitOk?'ok':'bad'}">${exitOk?'Evet':'Hayır'}</span>`,'hiçbir yerde sıkışılmaz'],[`${orbOk}/${orbs.length}`,'orb, tam zıplamayla']]
+    .map(([v,l])=>`<div class="fg"><b>${v}</b><span>${l}</span></div>`).join('');
+  $('notes').innerHTML=(useNew&&lv.proposal?lv.proposalNotes:[]).concat(lv.notes).map(t=>`<li>${esc(t)}</li>`).join('');
+}
+function esc(s){ return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+function legend(){
+  const used=[...new Set(map.join(''))]; const keys=[...new Set(['#','.',...used,...Object.keys(lv.legend)])];
+  $('legend').innerHTML=keys.map(c=>{ const [t,cat]=meaning(c); const col=(CAT[cat]||CAT.deco)[0];
+    return `<button type="button" class="lg" data-c="${esc(c)}" aria-pressed="${editing&&brush===c}"><span class="sw" style="background:${col}">${c==='.'?'':esc(c)}</span><span>${esc(t)}<small>${esc((CAT[cat]||CAT.deco)[1])} · '${esc(c)}'</small></span></button>`; }).join('');
+}
+function changed(){ let d=0; map.forEach((r,i)=>{ for(let x=0;x<r.length;x++) if(r[x]!==orig[i][x]) d++; }); $('changed').textContent=d?`${d} kare değişti`:'Değişiklik yok'; $('undo').disabled=!undo.length; }
+let useNew=true;
+function load(id){
+  lv=LEVELS.find(l=>l.id===id)||LEVELS[0]; const src=useNew&&lv.proposal?lv.proposal:lv.map; map=src.slice(); orig=src.slice(); undo=[];
+  $('vNew').disabled=!lv.proposal; $('vNew').classList.toggle('on',useNew&&!!lv.proposal); $('vOld').classList.toggle('on',!(useNew&&lv.proposal));
+  document.querySelectorAll('#tabs a').forEach(a=>a.setAttribute('aria-current',a.dataset.id===lv.id?'page':'false'));
+  const avail=$('wrap').clientWidth-RUL-4; cell=Math.max(10,Math.min(28,Math.floor(avail/map[0].length))); $('zoom').value=cell;
+  $('out').style.display='none'; legend(); stats(); draw(); changed();
+}
+$('tabs').innerHTML=LEVELS.map(l=>`<a href="#${l.id}" data-id="${l.id}">${esc(l.tab)}</a>`).join('');
+window.addEventListener('hashchange',()=>load(location.hash.slice(1)));
+$('vNew').addEventListener('click',()=>{ useNew=true; load(lv.id); });
+$('vOld').addEventListener('click',()=>{ useNew=false; load(lv.id); });
+['reach','post','view','full'].forEach(id=>$(id).addEventListener('change',draw));
+$('zoom').addEventListener('input',e=>{ cell=+e.target.value; draw(); });
+$('editBtn').addEventListener('click',()=>{ editing=!editing; document.body.classList.toggle('editing',editing); $('editBtn').classList.toggle('on',editing); $('editBtn').textContent=editing?'Düzenlemeyi kapat':'Düzenleme modu'; legend(); });
+$('legend').addEventListener('click',e=>{ const b=e.target.closest('.lg'); if(!b||!editing) return; brush=b.dataset.c; legend(); });
+function cellAt(e){ const r=cv.getBoundingClientRect(); const x=Math.floor((e.clientX-r.left-RUL)/cell), y=Math.floor((e.clientY-r.top-RUL)/cell); return (x>=0&&y>=0&&y<map.length&&x<map[0].length)?[y,x]:null; }
+let painting=false;
+function paint(e){ const p=cellAt(e); if(!p) return; const [r,x]=p; if(map[r][x]===brush) return; map[r]=map[r].slice(0,x)+brush+map[r].slice(x+1); draw(); stats(); changed(); }
+cv.addEventListener('pointerdown',e=>{ if(!editing) return; undo.push(map.slice()); painting=true; cv.setPointerCapture(e.pointerId); paint(e); });
+cv.addEventListener('pointerup',()=>{ painting=false; legend(); });
+cv.addEventListener('pointermove',e=>{
+  if(painting) paint(e);
+  const p=cellAt(e); if(!p){ tip.style.display='none'; return; } const [r,x]=p, c=map[r][x], [t,cat]=meaning(c);
+  const walk=reach.has([r,x]+'')&&$('reach').checked?'<br>Torun burada durabilir':'';
+  tip.innerHTML=`<b>x ${x}, satır ${r}</b><br>'${esc(c)}' ${esc(t)} (${esc((CAT[cat]||CAT.deco)[1])})${walk}`;
+  tip.style.display='block'; tip.style.left=Math.min(innerWidth-290,e.clientX+14)+'px'; tip.style.top=(e.clientY+14)+'px';
+});
+cv.addEventListener('pointerleave',()=>tip.style.display='none');
+$('undo').addEventListener('click',()=>{ if(!undo.length) return; map=undo.pop(); draw(); stats(); changed(); legend(); });
+$('reset').addEventListener('click',()=>{ undo.push(map.slice()); map=orig.slice(); draw(); stats(); changed(); legend(); });
+$('copy').addEventListener('click',async()=>{ const txt=`${lv.id}\n`+map.join('\n'); const o=$('out'); o.value=txt; o.style.display='block';
+  try{ await navigator.clipboard.writeText(txt); $('changed').textContent='Kopyalandı: sohbete yapıştır'; }catch{ o.select(); $('changed').textContent='Metni seçip kopyala'; } });
+load(location.hash.slice(1)||'kat-1-kiler');
+}
+</script>
+</body>
+</html>

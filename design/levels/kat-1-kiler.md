@@ -1,243 +1,147 @@
-# Level: Kat 1: Kiler ve İksir Deposu
+# Kat 1: Kiler ve İksir Deposu, Yerleşim v3 (uzun, okunur, yarı sayıda düşman)
 
-> Derlenmiş seviye belgesi (`/team-level`, 2026-12-05). Çalışma taslakları:
-> `production/levels/kat-1-kiler/layout.md` (ayrıntılı kanıt tabloları, ışık/prop listesi) ve
-> `production/qa/test-cases/kat-1-kiler-cases.md` (test vakaları). Ekip: `team.size: individual`;
-> anlatı, sanat, sistem ve erişilebilirlik girdileri level-designer tarafından verildi, uzman ajan çağrılmadı.
-> Durum: tasarım onaylandı, **henüz koda işlenmedi** (`FloorMaps.cs` eski haritayı taşıyor).
+> **Onaylı seviye tasarımı (2026-12-05).** Kullanıcı geri bildirimi: daha büyük, hareketi kolay katlar, yaklaşık yarı sayıda yaratık, net yön. Taslak: `production/levels/kat-1-kiler/layout-v3.md`. Harita bloğu makineyle doğrulandı: satır uzunlukları eşit; başlangıçtan boss'a ve boss sonrası çıkışa yalnız 1 tile basamakla, boşluk zıplamadan ulaşılır. Oyuna işlenmedi (kod değişmedi). Bu sürüm (v3) önceki 60×30 zikzak tasarımın yerini alır; eskisi git geçmişinde (039eaae).
 
-## Quick Reference
+> Durum: Taslak (level-designer), 2026-12-05. Kaynak: kullanıcı geri bildirimi (2026-12-05, final), `design/unity-slice.md` §3, §7, `design/levels/kat-1-kiler.md`.
+> `layout.md` ve `design/levels/*` değişmedi; bu belge v3 önerisidir, onaylanınca eski yerleşimin yerini alır.
 
-| Alan | Değer |
-|---|---|
-| Konum | Kulenin 1. katı; cadının kileri ve iksir deposu |
-| Boyut | 60 × 30 tile (16 px), zikzak: A sol→sağ, B sağ→sol, C sol→sağ, arena sağ üst |
-| Giriş | Diriliş Ocağı (hub) kapısı → A başlangıcı (x2, satır 28) |
-| Çıkış | Boss ölünce sağ üstte açılan merdiven (`X`) → Kat 2 |
-| Hedef süre | A 1.5 dk · B 2-3 dk · C 2 dk · boss 1-1.5 dk · toplam 6-9 dk (yeni oyuncu), üst sınır 12 dk |
-| İlk ölüm hedefi | ~2 dk oturum süresi; plan: B x38-49 Turşu + şişe rafı birleşimi |
-| Düşmanlar | Patlayan Turşu ×5 · İksirli Fare ×7 · Reçel Balçığı ×3 · şişe rafı ×6 · boss Büyük Fermente |
-| Kullanıcı kararları | B→C ikinci wall jump şaftı · A şaftı 2 tile · boss çarpışma kutusu 44 px (görsel 48) · kamera ~22×12.5 tile · zemin kenar ışığı |
-| Komşu alanlar | Diriliş Ocağı: **UNRESOLVED** (belge yok) · Kat 2 Bürokrasi ve Arşiv: **UNRESOLVED** (belge yok) |
+## 1. Niyet ve duygusal yay
 
-## Narrative Context
+Torun kileri tek nefeste soldan sağa yürür: önce sakin ve merak dolu (ışık seni ileri çağırır), sonra tek tek öğretilen küçük tehditler, sonunda antrede "büyük bir şey bekliyor" gerginliği.
+Oyuncu hiçbir anda "nereye gidiyorum?" ya da "bu sandık niye burada?" diye sormaz: yolda engel yok, yalnız yürünecek zemin, 8 düşman ve 3 tehlike var.
+Yay: merak (x8-15) → ilk dişlenme (x16) → ritim (x36-59) → sınav (x79-104) → nefes + kapı (x105-115) → boss.
 
-Cadı kötü değil, uykusuz; Kiler düzensiz, ihmal edilmiş ve komik. Kat 1 oyuncuya üç şey öğretir:
-(1) ölmek komik ve cezasız, (2) karanlıkta ışığa güven, (3) her tehdit okunur bir telegraf taşır.
-Kaynak: `design/narrative/story.md` (kanon). Dede'nin Kat 1 ölüm repliği ("doğal antibiyotik… bir kavanoz
-getir") mekândaki "DEDE BEY'in turşusu" etiketiyle çarpışarak güldürür.
+## 2. Boyut, rota ve yön bulma
 
-| Bölüm | Duygu | Tansiyon (0-10) |
+- Harita: 140 × 20 tile (2240 × 320 px). Tek rota, tek yön: x8'de başla, x137'de çık. Zemin seviyeleri: z16 (salon 1), rampa yukarı x25-30, plato z13 (salon 2), rampa aşağı x65-70, z16 (salon 3, antre, boss). "z" = zemin üst satırı (solid'in başladığı satır).
+- Üç salon tek rota üzerinde: **Kavanoz Rafları** x1-30 (tanıtım), **Turşu Mahzeni** x31-70 (plato), **İksir Tezgâhı** x71-114 (sınav + antre).
+- Serbest hava yüksekliği: salon 1 ve 3: 14 tile (satır 2-15); plato: 11 tile (satır 2-12); boss odası 12 tile (satır 4-15).
+- Süre: yürüyüş 16-30 s (140 px/s; en kötü 49 px/s'de ~46 s), 8 düşman ~2-3 dk, ilk kez oynayan için okuma, ölüm/yeniden deneme ve boss ~2-3 dk: toplam 6-8 dk.
+- Batı koy (x1-7): başlangıcın arkası, çıkmaz bonus (tek `o`). Okla işaretli değil; yalnız geriye bakana ödül.
+- Üst yürüyüş yolu bilerek yok: koridor ≥6 tile serbest kalırken ≤32 px zıplamayla çıkılan yan platform, yürüme yolunu kapatmadan kurulamıyor (bkz. §8, soru 2).
+
+### Yön bulma (ipucu dili)
+
+| İpucu | Anlamı | Nerede |
 |---|---|---|
-| A Kavanoz Rafları | Merak, sıcaklık, "ben bunu yaparım" | 1 → 6 |
-| B Turşu Mahzeni | Rahatsızlık, bataklık, ilk gerçek baskı | 3 → 8 |
-| C İksir Tezgâhı | Yalnızlık, soğuk mor ışık, en karanlık | 5 → 9 |
-| Boss arenası | Zirve ve tahliye | 9 → 10 → 2 |
+| Fener (sıcak sarı, tavandan sarkar) | "Rota burada, güvendesin": düşmansız dinlenme noktası | x6, 24, 44, 64, 86, 108 (aralık 18-22 tile) |
+| Fener ışık konisi sağa eğik | İlerleme yönü | tüm fenerler |
+| Tebeşir oklu tahta tabela (sağa ok) | Yön onayı; çatal yok ama tereddütte rehber | x30, x70, x100 |
+| Raflar/kavanozlar sağa doğru sıklaşır, arka plan perspektifi sağa çeker | Derinlik rotayı sağa çeker | salon 1 ve 3 |
+| Boss kapısı yeşil-mor titrek ışık sızdırır, ~18 tile uzaktan görünür | "Hedef bu" | x115, satır 10-15 |
+| Zeminde ıslak parıltılı düz tahta şerit | Zemin güvenli ve yürünebilir | tüm rota |
+| Batı koy: karanlık, tek küçük fener, tabela yok | "Burası çıkmaz" | x1-7 |
+| Pencere `w` (demir parmaklık, mavi-gri ışık) | Yalnız ışık/dekor, asla yol değil | satır 4 |
 
-## Layout
+Kural: yürüme yolunda sandık, basamak, sütun, kürsü, delik yok. Tek yükseklik değişimi 3 rampa; her adım 1 tile (16 px), 2 tile genişliğinde.
 
-### Overview Map
+## 3. Harita
 
-60 × 30, satır 0 üstte, kolon x 0-59. Gösterge `FloorMaps.cs` ile aynı (`#` katı · `.` boş · `n` kambur kirişi ·
-`x` boss sonrası katılaşan merdiven, artık çok hücreli · `X` çıkış · `@` başlangıç · `P` Turşu · `R` fare ·
-`J` Balçık · `V` sirke · `B` şişe rafı · `L` fener · `K` boss · `o` küre zulası · `w` pencere). Yeni karakter yok.
+140 sütun × 20 satır, 1 karakter = 1 tile, satır 0 üstte. **Yetkili kaynak aşağıdaki seyrek tarif tablosudur (§3.1); blok metin onun elle çizilmiş halidir ve uzunluğu makineyle doğrulanıp tariften yeniden üretilmelidir** (araç kısıtı: kabuk yok, sütun sayımı elle).
 
 ```
-############################################################
-#########################################...............XXX#
-#########################################...............XXX#
-#########################################...............XXX#
-################....w....################...............XXX#
-################.........################...............XXX#
-#.............B................B.....B..#.................x#
-#.......................................#...............xxx#
-#...................P...................#...............xxx#
-#..............###########..............#....####.###..xxxx#
-#..............##.....................L.#..............xxxx#
-#............####..........................##........xxxxxx#
-#............####..J...R....R..P..R........##....K...xxxxxx#
-#..#########################################################
-#..#........########..B.......w..........B.................#
-#..#........########.......................................#
-#..#........########.......................................#
-#..#........########......########.........................#
-#..#..L..............................................L.....#
-#.................................##.......................#
-#.........P....J....R...J.nnnoonnn##.R......P..............#
-########################################################..##
-#...w.................w...........w...B.........w.....##..##
-#.........L...........................................##..##
-#.....................................................##..##
-#.............#######.................................##..##
-#......#######............................L...........##..##
-#......#######...................##.......................##
-#.@..#########..........P.....V..##......R..V.....R.......##
-############################################################
+############################################################################################################################################
+############################################################################################################################################
+#.............................................B....................................................................#########################
+#.....L.................L...................L...................L.....................L.....................L......#########################
+#...............w.........................w...............................w.....................w..................#......................##
+#..................................................................................................................#......................##
+#..................................................................................................................#......................##
+#..................................................................................................................#......................##
+#..................................................................................................................#......................##
+#..................................................................................................................#......................##
+#..................................................................................................................G......................##
+#..................................................................................................................G.....................X##
+#...................................P...VVV.............P..P.......................................................G.....................X##
+#............................####################################..................................................G.....................x##
+#..........................########################################................................................G.####........####...xx##
+#.o.....@.......R........############################################..........R..R.......VVV.........J.R..........G.........K.........xxx##
+############################################################################################################################################
+############################################################################################################################################
+############################################################################################################################################
+############################################################################################################################################
 ```
 
-Okuma anahtarı: A satır 22-28 (zemin satır 29), B satır 14-20 (zemin satır 21), C satır 6-12 (zemin satır 13),
-arena x41-58 satır 1-12. A→B şaftı x56-57 (satır 21-28), B→C şaftı x1-2 (satır 6-20), kapı x40 satır 11-12.
+### 3.1 Seyrek tarif (sütun = x, 0 tabanlı; her satırın geri kalanı `.`)
 
-### Critical Path
+Genel: tüm satırlarda x0 `#`. Satır 0-1: 0-139 tamamı `#`. Satır 2-3: x115-139 `#` (boss tavanı satır 0-3). Satır 4-15: x115 kapı sütunu (aşağıda), x138-139 `#`. Satır 16-19: 0-139 tamamı `#`.
 
-1. **A:** başlangıç → kutu (+16) → Kavanoz Dağı (+32) → raf yürüyüşü (+16), Turşu #1'i yukarıdan gör → kova (+32)
-   → şişe rafını tek başına tanı → 2 fare → A→B şaftı (2 tile, 128 px wall jump, ortada nefes oyuğu).
-2. **B (sağdan sola):** giriş nişi + fener → Turşu + raf → fare (açık alan) → kambur kirişi üstünden geçiş
-   (+16) → Balçık açık alanda + raf + fare (B zirvesi) → alçak koridorda Balçık → Turşu #2 + fener →
-   B→C şaftı (2 tile, 128 px).
-3. **C (soldan sağa):** c1/c2 basamakları (+32/+32) → tezgâh yürüyüşü → Turşu üstünde raf, 3 fare → kavanoz
-   kapısı önü (fener, nefes) → arena.
-4. **Arena:** kenar kutusu (+32) → raf #1 (+32) → raf #2 (16 px boşluk) → boss → merdiven 32/32/32/16 px → `X`.
+| Satır | Katı `#` aralıkları (x0 ve genel kurallar dışında) | Nesneler |
+|---|---|---|
+| 2 | - | B x46 |
+| 3 | - | L x6, 24, 44, 64, 86, 108 |
+| 4 | x115 | w x16, 42, 74, 96 |
+| 5-9 | x115 | - |
+| 10 | - | G x115 |
+| 11 | - | G x115; X x137 |
+| 12 | - | G x115; X x137; P x36, 56, 59; V x40-42 |
+| 13 | x29-64 | G x115; x (basamak) x137 |
+| 14 | x27-66, x117-120, x129-132 | G x115; x (basamak) x136-137 |
+| 15 | x25-68 | o x2; @ x8; R x16, 79, 82, 104; J x102; V x90-92; G x115; K x125; x (basamak) x135-137 |
 
-**Erişilebilirlik garantisi:** zorunlu her basamak ≤ 32 px (en kötü durum zıplaması 40 px, 8 px pay), zorunlu
-tek yatay boşluk 16 px (7.5 px pay). İki şaft 2 tile genişliğinde; wall jump yatay itmesi sabit 170 px/s
-(`Player.cs:368`, hız çarpanıyla ölçeklenmez), her sıçrama net ≥ +24.7 px. Hiçbir zorunlu geçiş roll'a
-dayanmaz. Düşme hasarı yok (zorunlu inişler 48-64 px). 21 satırlık kanıt tablosu: taslak §4.1.
+Satır 13'te x29-64, satır 14'te x27-66, satır 15'te x25-68 katıdır (üç rampa adımı: satır 15 yukarı çıkış x25-28 ve iniş x67-68 basamakları satır 15'te biter; satır 14 x27-28 / x65-66; satır 13 x29-30 / x60-64'ten plato). Katılık yalnız bu aralıklardır; arena kenar duvarları yukarıdaki genel kuraldadır.
 
-### Optional Paths
+### 3.2 Okuma anahtarı
 
-- **B Askı** (x26-33, kutu üstünden +32): kambur geçidinin üstünden alternatif yürüyüş.
-- **B kambur tüneli** (x26-33, 12 px geçit): yalnız Eğik Duruş / Kambur yadigarıyla; içinde küre zulası `oo`.
-- **C Alembik Altı** (x17-25, tavan 48 px): çıkmaz oyuk, Balçık + fare, defter notu (#12).
-- **Roll kısayolları** (onaylanmamış, yalnız not): A raf yürüyüşünden Turşu'ya düşmeden geçiş, Askı ucundan
-  atlayış, raf #1→#2 aynı seviyeden roll.
+`#` katı · `.` boş · `@` başlangıç x8 · `o` gizli orb x2 (batı koy) · `L` fener · `w` pencere · `B` şişe rafı (tavanın altında) · `V` sirke birikintisi · `P`/`R`/`J` düşman (ayakta durduğu satır) · `K` boss · `x` boss ölünce katılaşan çıkış basamağı · `X` çıkış bölgesi · `G` boss kapısı (yeni).
 
-### Points of Interest
+**Legend extension**
 
-| # | İsim | Konum | Rol |
+| Karakter | Anlamı | Not |
+|---|---|---|
+| `G` | Boss kapısı aralığı (x115, satır 10-15, 6 tile). Başlangıçta boş geçilebilir; Torun gövdesiyle tamamen içeri geçince katı olur, boss ölünce açılır | `FloorDefinition.bossDoor` verisi. Hub'daki `D` (kule kapısı) ile çakışmamak için `G` seçildi |
+
+Harita 140 × 20; zemin üst satırı: x1-24 satır 16; x25-26 satır 15; x27-28 satır 14; x29-64 satır 13 (x29-30 dahil); x65-66 satır 14; x67-68 satır 15; x69-114 satır 16; arena zemini satır 16. Arena iç x116-137 (22), satır 4-15 (12).
+
+## 4. Erişilebilirlik kanıtı
+
+En kötü durum: zıplama 40 px, hız 49 px/s, kambur, duvar zıplaması ve yuvarlanma gerekmez.
+
+| Geçiş | Ölçü | Sonuç |
+|---|---|---|
+| x1-24 düz | 0 px | geçilir |
+| Rampa yukarı x25-30 | 3 basamak × 16 px, her biri 2 tile geniş | 16 ≤ 40, yürüyerek çıkılır |
+| Plato x31-64 | düz, hava 11 tile | geçilir |
+| Rampa aşağı x65-70 | 3 basamak × 16 px aşağı | düşüş 16 px, hasarsız |
+| x71-114 düz | 0 px | geçilir |
+| Zorunlu boşluk | yok (0 tile) | ≤1 sınırı sağlanır |
+| Kapı G x115 | açıklık 6 tile (96 px) ≥ 14 px; eşik zemin düz, basamak yok | geçilir |
+| Arena zemini | düz, satır 16 | geçilir |
+| Raf 1 (x117-120) ve raf 2 (x129-132) | zemin → raf 32 px (satır 14) | 32 ≤ 40, isteğe bağlı |
+| Çıkış basamakları x135-137 (boss ölünce) | 16, 32, 48 px yükselen basamaklar 1 tile adımlı, X satır 11-12 | yürüyerek çıkılır |
+| Batı koy x1-7 | düz | isteğe bağlı |
+| Kambur geçit, dar boru, duvar zıplaması | yok | sağlanır |
+
+## 5. Karşılaşma planı
+
+| # | Düşman | x | Neden (tek ders) |
 |---|---|---|---|
-| 1 | Kavanoz Dağı | A x5-13 | İlk siluet, zıplama dersi; tepesinde 42 numara terlik |
-| 2 | Sarımsak Perdesi | A x35-41 | Şişe rafının işareti: sarımsaklar rafla birlikte sallanır |
-| 3 | Ay Işığı Hüzmesi | B x30 | Kambur tünelinin ipucu: ışık sütunu tünele iner |
-| 4 | Fıçı Sırası | B x12-19 | Alçak koridor; üstte ağır raf, altta fıçılar |
-| 5 | Alembik Bacası | C x16-24, satır 4-5 | Mor parlayan dikey baca; C'nin yön işareti |
-| 6 | Kavanoz Kapısı | x40 | Dev kavanoz kapağı çerçevesi, amber fener; boss girişi |
+| A | R | 16 | Fare: kuyruk dikilir (windup), sonra atılır; tek düşmanla ritim öğren |
+| B | P | 36 | Turşu: yaklaşınca şişer; uzaktan 2 mermi ya da geri çekil |
+| C1, C2 | P, P | 56, 59 | Patlama komşuyu da vurur: birini Ters C ile ötekinin üstüne savur |
+| D1, D2 | R, R | 79, 82 | İki fare art arda: windup'ları ayrı oku, aynı anda gelmezler |
+| E1, E2 | J, R | 102, 104 | Sınav: Balçık'ı açık alanda vur, parçaları yapışkan zeminden çek, fare gelirse windup'ı oku |
 
-## Encounters
+TOPLAM: 8 düşman (R 4, P 3, J 1) + boss. Aralar (son düşman → sonraki ilk): 16→36 = 20, 36→56 = 20, 59→79 = 20, 82→102 = 20 tile; her aralıkta fener. Antre x105-114 ve kapıya kadar 11 tile düşmansız.
+Tehlike TOPLAM: 3 (V x40-42, B x46, V x90-92). Orb: 1 (`o` x2).
 
-### Combat Encounters
+## 6. Boss odası
 
-Sayılar `design/unity-slice.md` §7.1 ile birebir.
+- Ayrı, mühürlü oda: kapı G x115 (satır 10-15). Antre x105-114: fener x108, tabela x100, düşman yok, kapıdan sızan yeşil-mor ışık. Eşiği aşınca kamera geniş açıya (22 × 12.5) geçer.
+- Arena: iç 22 × 12 tile (x116-137, satır 4-15), zemin düz (satır 16). İki isteğe bağlı raf: x117-120 ve x129-132, satır 14 (zeminden 32 px, boss 44 px altından geçemez, yani uç duvar işlevi görür).
+- Boss `K` x125 satır 15 (kapıdan 10 tile). Faz 2 sarımsak buharı iki yandan 64 px (4 tile) daraltır: x120 ve x133'te durur, raflar gazın içinde kalır, saklanma işe yaramaz.
+- Çıkış: `x` basamakları x135-137 boss ölünce katılaşır (1, 2, 3 tile yükseklik), `X` x137 satır 11-12. Kapı da o an açılır.
 
-| Bölüm | Düşman | x | Amaç |
-|---|---|---|---|
-| A | Turşu #1 | x24 (devriye 21-27) | Tek başına; raf yürüyüşünden uyandırmadan gözlenir (dikey 64 > görüş 48) |
-| A | Şişe rafı | x38 | Düşmansız; telegrafı güvenle öğren |
-| A | Fare #1, #2 | x41, x50 | Açık alanda windup'ı öğren |
-| B | Turşu #1 + raf #1 | x44 / x41 | Birleşim dersi; İLK ÖLÜM adayı |
-| B | Fare #1 | x37 | Açık salon |
-| B | Balçık #1 + raf #2 + fare #2 | x24 / x22 / x20 | B zirvesi; en fazla 3 eşzamanlı durum (yapışkan + zehir + fare etkisi) |
-| B | Balçık #2 | x15 | Dar koridor: oyuncu dışarı çekmeyi öğrenir |
-| B | Turşu #2 | x10 | Şaft önü son sınav |
-| C | Turşu #1 | x20, raf üstü | Dar yürüyüşte baskı |
-| C | Balçık | x19 (Alembik Altı) | Opsiyonel oyuk |
-| C | Fare #1-3 | x23, x28, x34 | Kapıya doğru yoğunlaşma |
-| C | Turşu #2 | x31 | Fare yanında: patlama düşmana da vurur (öğretici fırsat) |
-| C | Raf #1-3 | x14, x31, x37 | Bacanın altında raf yok |
-| Arena | Büyük Fermente | x49 | §7.4 kuralları; iç alan 288 px, gaz fazında x45-54'e (160 px) daralır, iki raf da güvenli bölgede |
+## 7. Görsel yön, props ve ışıklar
 
-Boss çarpışma kutusu **44 px yükseklik** (görsel 48 px): raf altı açıklık 48 px, 4 px pay.
+- Arka plan `1.kat.jpg`: mavi-gri tuğla, demir parmaklıklı pencere, raflar-kavanozlar, kemerler, fıçılar. Props `prosp.jpg`: yalnız arka plan katmanında (zeminde engel olarak değil).
+- Fener ışığı sıcak sarı, tek ışık kaynağı; Torun etrafı yarıçap 96 px; kapı yeşil-mor. Salon 1: kavanoz rafları; salon 2: fıçı ve turşu fıçısı sıraları; salon 3: iksir tezgâhı, kırık şişeler (arka planda).
+- Müzik: x1-30 sakin, düşman yaklaşınca tempo artar, fenerde eski haline döner; antre: tek sürekli nota; kapı kapanınca boss teması.
 
-### Non-Combat Encounters
+## 8. Açık sorular
 
-- Zıplama dersi (A başı), sirke kayma dersi (x30, düşmansız), iki wall jump şaftı (beceri tekrarı).
-- 12 okunur/süs hikaye detayı (cadının sesinden etiketler, tabelalar, defter), metin ≤ 120 karakter,
-  anahtar `kat1.prop.*`. Tam liste: taslak §3. Örnekler:
-  - A başlangıç: "KİLER. Terlikle girmeyin. Zaten terlik kalmadı."
-  - A yürüyüş nişi: "DEDE BEY'in turşusu. Ödünç verildi. 40 yıl iade yok. 3. ihtar."
-  - C tezgâh: "Pzt: muska 5 taş. Sal: 5 taş. Çar: Dede. Muska notu: 5 taş = 5 hak."
-  - Kavanoz Kapısı: "BÜYÜK FERMENTE. 6 ay dinlenecek. UYANDIRMAYIN."
-
-## Pacing Chart
-
-| Süre (kata girişten) | Konum | Olay | Tansiyon |
-|---|---|---|---|
-| 0:00-0:25 | A x1-13 | Zıplama dersi | 1-2 |
-| 0:25-0:55 | A x14-27 | Turşu #1 (ilk tehlike) | 4 |
-| 0:55-1:20 | A x28-40 | Sirke, kova, tek raf | 3-4 |
-| 1:20-1:50 | A x41-53 | 2 fare | 5-6 |
-| 1:50-2:20 | A şaftı | Wall jump | 6 |
-| 2:20-2:30 | B giriş | Nefes #1 | 2 |
-| 2:30-3:10 | B x38-49 | Turşu + raf (ilk ölüm adayı) | 7 |
-| 3:40-4:00 | B kambur geçidi | Gizem, nefes #2 | 2-3 |
-| 4:00-4:50 | B x20-25 | Balçık + raf + fare | 8 |
-| 5:20-5:40 | B şaft önü | Turşu #2, nefes #3 | 5 |
-| 5:40-7:10 | C | Tezgâh, 3 fare, 3 raf | 5-9 |
-| 7:10-7:25 | Kapı önü | Nefes #4 | 2 |
-| 7:25-8:40 | Arena | Boss | 9-10 |
-| 8:40+ | Merdiven | Tahliye | 2 |
-
-"İlk tehlike 30-60 s" hedefi açılış sahnesi ve ocak dahil **oturum süresi** olarak okunur; kata girişten
-sayılınca Turşu #1'e ~0:25'te varılır.
-
-## Audio Direction
-
-- Telegraf sesleri (görsel dışı ipucu): raf sallanması = ahşap gıcırtısı, Turşu fuse = hızlanan tik,
-  fare windup = ince çığlık.
-- Bölüm ambiyansı önerisi: A fener cızırtısı, B damla ve fokurdama, C alembik vınlaması.
-- Dinamik Akış ses olayları (roll, mükemmel kaçış, öldürme, zırh kırılması): `production/combat/dynamic-flow-audio-events.md`.
-
-## Visual Direction
-
-| Bölüm | Baskın renk | Aksan | Işık karakteri |
-|---|---|---|---|
-| A | Sıcak fener amberi #E8A33C, ahşap/taş | Pencerelerden ay mavisi #7A9CC8 | Geometrinin kestiği sıcak havuzlar |
-| B | Bulanık yeşil-sarı sirke #B5B84A → #6E7A2E | Amber yalnız nişlerde | Yarı sıcak, düşük zemin parlaklığı |
-| C | Soğuk mor iksir #8A5CD6, koyu mavi taş | Pembe-mor buhar | En karanlık; ışık kavanozlardan gelir |
-| Arena | Turşu yeşili + kırmızı telegraf | Kapı feneri amberi | Düz ve okunur |
-
-- **Çizilmiş sanata uyum (2026-12-05):** Kullanıcının sprite sayfaları (`Art/Sprites/Tiles/1.kat.jpg`) Kat 1'i
-  şöyle gösteriyor: soğuk mavi-gri tuğla duvar, barlı pencereler ve örümcek ağları (ön katman), kahverengi
-  ahşap raflar, kavanozlar, sarımsak ve soğan örgüleri (orta katman), kemerli tuğla mahzen, fıçılar ve zincirler
-  (uzak katman), kırık cam, yeşil sızıntı ve kırmızı sıvı lekeli taş zemin. Bu bölümdeki renk tablosu (amber/sirke/mor)
-  yön olarak kalır ama sanat çizilmiş hâliyle baskındır: A bölümünde sıcak fener ışığı raflara, B'de yeşil
-  sızıntı ve fıçılara, C'de mor iksir parıltısına vurgu verir. Arka plan üç paralaks katmandır, tile seti değildir;
-  katı yüzeyler zemin şeridinden ve duvar katmanından kesilen tile'larla çizilir.
-- Şekil dili: güvenli şekiller yuvarlak (kavanoz, fıçı), tehlike şekilleri keskin (kırık şişe, çatlak).
-- Işık: oyuncu ışığı 96 px, ortam %15 aynı kalır. Fenerler düz disk değil, geometriyle şekillenen ışık.
-  Dünyanın kendi ışıkları (pencere hüzmeleri, sirke fıçısı parıltısı, iksir kavanozları, alembik) oyuncu
-  yarıçapı dışında da seviyenin şeklini verir. **Zemin kenar ışığı:** katı tile üst kenarı %35 parlaklıkta,
-  karanlıktan bağımsız. Işık listesi (konum, yarıçap, renk, titreşim): taslak §7.3.
-- **Kamera (güncellendi 2026-12-05):** Normal odalarda ~10 tile yüksekliğinde (~17.8 tile geniş, bugün 15 tile
-  yüksek); karakterler büyük görünür. Boss odasına girince arenanın tamamını gösteren geniş açıya (~12.5 tile
-  yüksek) geçer. Çarpışma kutuları ve harita değişmez. **Boss odası kapısı:** oyuncu içeri girince kapanır,
-  boss ölünce açılır (`design/unity-slice.md` §7.4).
-- Renk körlüğü: sirke = yatay dalgalı şerit + kabarcık, zehir = yuvarlak buhar + X işareti, fener = alev ikonu
-  + titreşim. Hiçbir ayrım yalnız renge dayanmaz.
-
-## Collectibles and Secrets
-
-- **Küre zulası** `oo` (B x29-30, kambur tünelinin içi): bir can + bir mana küresi; ipucu Ay Işığı Hüzmesi.
-- **Alembik Altı** (C): hikaye notu #12 ve fare/Balçık riski karşılığında keşif.
-- Gizli içeriğin hiçbiri roll'a bağlı değil.
-
-## Technical Notes
-
-**Uygulama (henüz yapılmadı, ayrı onayla):**
-1. `FloorMaps.Kiler` dizisini yukarıdaki haritayla değiştir. `x` artık çok hücreli bir yığın: ayrıştırıcının
-   bunu kabul ettiği doğrulanmalı.
-2. `FloorDefinition`'a `props[]` (12 hikaye detayı + yer işaretleri) ve `lights[]` eklenir; değerler kodda değil,
-   veri dosyasında: ortam %15, kenar ışığı %35, oyuncu ışığı 96 px, fener 64 px, raf tetik 160 px / 4-7 s / 0.7 s.
-3. Boss `size` yüksekliği 44 px (çarpışma), görsel 48 px.
-4. Kamera ortografik boyutu ~22 × 12.5 tile.
-5. Testler: `production/qa/test-cases/kat-1-kiler-cases.md` içindeki AUTO vakalar EditMode olarak
-   (`KilerMapTests`, `KilerReachabilityTests`, `KilerEncounterLayoutTests`), en kötü durum jumpEff 0.6 /
-   49 px/s / kambur 10×10 ile.
-
-**Kabul kriterleri (8):** test vakaları belgesindeki liste: otomatik paketler geçer, zorunlu yol roll'a
-bağlı değil, sıkışma ve açık sıra kırma yok, boss ve gaz fazı çalışır, ≥ 5 yeni oyuncu zaman hedeflerini
-tutturur, `production/qa/evidence/kat1/` altında görsel kanıt, kat çıkışı çalışır.
-
-**`design/unity-slice.md` ile uyuşmazlıklar** (o dosya değiştirilmedi; ayrıca onaylanırsa güncellenir):
-- §7.1: A şaftı 4 → 2 tile; B→C "kırık raf merdiveni" → ikinci wall jump şaftı; C'de Alembik Bacası ve tezgâh.
-- §7.1: "ilk tehlike 30-60 s" = oturum süresi.
-- §7.3: düşme hasarı yok; zemin kenar ışığı.
-- §7.4: arena iç alanı 288 px (320 duvarlar dahil), gaz 160 px'e daralır (192 değil); kenar kutusu eklendi.
-- Kamera ~22 × 12.5 tile.
-
-**Açık sorular:**
-1. Yeniden girişte ne sıfırlanır: düşmanlar, küre zulası, ölü boss, ölüm işaretleri (run'lar arası)?
-2. Kavanoz Ezme'nin 48 px yarıçapı, 64 px yükseklikteki raftaki oyuncuya ulaşıyor mu?
-3. Arenadaki kasa köşesi (x41-42) 1. fazda boss'u güvenle dövmeye izin veriyor, gaz fazında ölümcül:
-   playtest'te bakılacak.
-4. Komşu alanlar: Diriliş Ocağı ve Kat 2 için seviye belgesi (UNRESOLVED).
+1. 6-8 dk hedefi için 140 × 20 boyutu yeterli mi, yoksa ilk oynayanlar için uzunluk (yürüyüş ~30 s) fazla kısa mı?
+2. Üst yürüyüş yolu bilerek yok (koridor ≥6 tile kuralı ile ≤32 px zıplama birlikte yan platformu engelliyor); isteğe bağlı bonus için yan oda (ayrı çatal) istenir mi?
+3. Raflar boss'un yürüme yolunu kısıtlıyor (44 px boss altından geçemez); `big_ferment` AI'ına raf "duvar" olarak mı tanımlansın?
+4. E karşılaşmasında Balçık + Fare "tek ders" ilkesini zorluyor; Fare yerine ikinci bir Balçık ya da sadece Balçık tercih edilir mi (toplam 7)?
+5. Kapı karakteri `G` kabul mi (hub'da `D` kule kapısı)?

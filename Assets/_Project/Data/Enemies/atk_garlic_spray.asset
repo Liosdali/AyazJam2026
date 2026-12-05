@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: atk_garlic_spray
   m_EditorClassIdentifier: IstenmeyenMiras.Runtime::IstenmeyenMiras.AttackDefinition
   id: garlic_spray
+  pattern: 0
   phases: 02000000
   telegraph: 0.9
   telegraphLock: 0

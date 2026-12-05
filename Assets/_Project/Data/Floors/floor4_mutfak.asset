@@ -1,0 +1,110 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5e238c83aba5d574a8aaf6771fa67074, type: 3}
+  m_Name: floor4_mutfak
+  m_EditorClassIdentifier: IstenmeyenMiras.Runtime::IstenmeyenMiras.FloorDefinition
+  floorIndex: 4
+  displayName: Mutfak
+  sizeTiles: {x: 138, y: 40}
+  sceneName: 
+  tilemapPrefab: {fileID: 0}
+  sections: []
+  glyphs:
+  - glyph: U
+    enemy: {fileID: 11400000, guid: 1d967e9ad517daa44bfb857c30609ca3, type: 2}
+    hazard: {fileID: 0}
+    healPoint: 0
+    prop: {fileID: 0}
+  - glyph: A
+    enemy: {fileID: 11400000, guid: 1ae21986c0d5b424c8818f75aee0a971, type: 2}
+    hazard: {fileID: 0}
+    healPoint: 0
+    prop: {fileID: 0}
+  - glyph: Z
+    enemy: {fileID: 11400000, guid: 75fc9b907577822409bcadd0ab604a44, type: 2}
+    hazard: {fileID: 0}
+    healPoint: 0
+    prop: {fileID: 0}
+  - glyph: S
+    enemy: {fileID: 0}
+    hazard: {fileID: 11400000, guid: 99b70649f62f5094eb76dae0f073d342, type: 2}
+    healPoint: 0
+    prop: {fileID: 0}
+  dressing:
+  - sprite: {fileID: 21300000, guid: 34b12cb958b21ad4f9b4a5944fba0230, type: 3}
+    every: 20
+    jitter: 6
+  - sprite: {fileID: 21300000, guid: 9908ad74acda24c4e82723d990c59162, type: 3}
+    every: 14
+    jitter: 5
+  - sprite: {fileID: 21300000, guid: 3cfdeb55e09274e488923354d94a3a18, type: 3}
+    every: 22
+    jitter: 6
+  bossArena:
+    x: 104
+    y: 21
+    width: 34
+    height: 19
+  bossDoor:
+    x: 104
+    y: 32
+    width: 1
+    height: 6
+  bossViewHeightTiles: 17
+  bossDefinition: {fileID: 11400000, guid: ce2ce8451e9dbfd4683eacd4c4770b8a, type: 2}
+  lightRadius: 96
+  ambientBrightness: 0.18
+  lanternRadius: 48
+  witchNote:
+    speaker: 2
+    text: 
+    stageDirection: 
+    skippableUnseen: 0
+    portraitSprite: {fileID: 0}
+    panelArt: {fileID: 0}
+  dedeDialogue: {fileID: 0}
+  sliceEnd: 0
+  backgroundSprite: {fileID: 0}
+  windowBackdropSprite: {fileID: 0}
+  bannerSprite: {fileID: 0}
+  bossDoorSprite: {fileID: 0}
+  parallaxLayers:
+  - sprite: {fileID: 21300000, guid: 4ce1282cfba7bdb408d55cce127a3dd4, type: 3}
+    scroll: 0.8
+    heightPx: 128
+    yOffsetPx: 0
+    repeatYPx: 128
+    tint: {r: 1, g: 1, b: 1, a: 1}
+  - sprite: {fileID: 21300000, guid: 08b7e318543323e47b7d56fee2c9132e, type: 3}
+    scroll: 0.35
+    heightPx: 72
+    yOffsetPx: 480
+    repeatYPx: 0
+    tint: {r: 1, g: 1, b: 1, a: 1}
+  - sprite: {fileID: 21300000, guid: 08b7e318543323e47b7d56fee2c9132e, type: 3}
+    scroll: 0.35
+    heightPx: 72
+    yOffsetPx: 256
+    repeatYPx: 0
+    tint: {r: 1, g: 1, b: 1, a: 1}
+  - sprite: {fileID: 21300000, guid: 08b7e318543323e47b7d56fee2c9132e, type: 3}
+    scroll: 0.35
+    heightPx: 72
+    yOffsetPx: 32
+    repeatYPx: 0
+    tint: {r: 1, g: 1, b: 1, a: 1}
+  tileTint: {r: 1, g: 0.78, b: 0.62, a: 1}
+  wallTileArt: {fileID: 3294311807287940388, guid: 02f3ed9cd14758442a8f4cf277071ae9, type: 3}
+  floorTileArt: {fileID: -5883451724291947454, guid: 6993cd0dfa9284043884ac158f465e8c, type: 3}
+  npcIdleClip: {fileID: 0}
+  hearthSprite: {fileID: 0}
+  samovarSprite: {fileID: 0}

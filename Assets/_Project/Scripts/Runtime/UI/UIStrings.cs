@@ -33,9 +33,9 @@ namespace IstenmeyenMiras.UI
         public const string Mana = "Mana";
         public const string Armor = "Zırh";
 
-        public const string SliceEndTitle = "Kat 2: Lanet Bürokrasi ve Arşiv — devamı gelecek";
+        public const string SliceEndTitle = "Cadı uyudu. Kule artık Torun'un.";
         /// <summary>{0} = attempt number.</summary>
-        public const string SliceEndAttempt = "Torun {0}. denemede çatı katına bir kat daha yaklaştı.";
+        public const string SliceEndAttempt = "Torun {0}. denemede çatı katına çıktı ve mirası kurtardı.";
         /// <summary>{0} = stones left, {1} = max stones.</summary>
         public const string SliceEndStones = "Muskada kalan taş: {0} / {1}";
         public const string SliceEndHeirlooms = "Toplanan yadigarlar:";

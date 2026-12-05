@@ -42,17 +42,19 @@ MonoBehaviour:
       height: 8
     direction: 0
     spawns: []
+  glyphs: []
+  dressing: []
   bossArena:
-    x: 40
+    x: 115
     y: 0
-    width: 20
-    height: 14
+    width: 34
+    height: 18
   bossDoor:
-    x: 40
-    y: 11
+    x: 115
+    y: 10
     width: 1
-    height: 2
-  bossViewHeightTiles: 0
+    height: 6
+  bossViewHeightTiles: 17
   bossDefinition: {fileID: 11400000, guid: e07a39f55cc8a674c9dce9dc523a9ec1, type: 2}
   lightRadius: 96
   ambientBrightness: 0.15
@@ -65,7 +67,7 @@ MonoBehaviour:
     portraitSprite: {fileID: 0}
     panelArt: {fileID: 0}
   dedeDialogue: {fileID: 11400000, guid: d823f8fe790cc98438edf522e065b346, type: 2}
-  sliceEnd: 1
+  sliceEnd: 0
   backgroundSprite: {fileID: 21300000, guid: f61a5c6e2ff6430408105af2e190c871, type: 3}
   windowBackdropSprite: {fileID: 0}
   bannerSprite: {fileID: 0}
@@ -74,22 +76,24 @@ MonoBehaviour:
   - sprite: {fileID: 21300000, guid: f61a5c6e2ff6430408105af2e190c871, type: 3}
     scroll: 0.8
     heightPx: 128
-    yOffsetPx: 16
+    yOffsetPx: 48
     repeatYPx: 128
     tint: {r: 0.75, g: 0.75, b: 0.8, a: 1}
   - sprite: {fileID: 21300000, guid: 1ea1fba0478f75340be682c478fc7902, type: 3}
     scroll: 0.6
     heightPx: 40
-    yOffsetPx: 88
-    repeatYPx: 128
+    yOffsetPx: 120
+    repeatYPx: 320
     tint: {r: 0.8, g: 0.8, b: 0.85, a: 1}
   - sprite: {fileID: 21300000, guid: 22b99fbb91281f344aab1a954aaf3863, type: 3}
     scroll: 0.35
     heightPx: 56
-    yOffsetPx: 16
-    repeatYPx: 128
+    yOffsetPx: 48
+    repeatYPx: 320
     tint: {r: 0.7, g: 0.68, b: 0.68, a: 1}
-  tileTint: {r: 0.62, g: 0.56, b: 0.56, a: 1}
+  tileTint: {r: 1, g: 1, b: 1, a: 1}
+  wallTileArt: {fileID: 3294311807287940388, guid: 02f3ed9cd14758442a8f4cf277071ae9, type: 3}
+  floorTileArt: {fileID: -5883451724291947454, guid: 6993cd0dfa9284043884ac158f465e8c, type: 3}
   npcIdleClip: {fileID: 0}
   hearthSprite: {fileID: 0}
   samovarSprite: {fileID: 0}

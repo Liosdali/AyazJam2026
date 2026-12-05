@@ -25,6 +25,26 @@ namespace IstenmeyenMiras
         public SpawnEntry[] spawns = Array.Empty<SpawnEntry>();
     }
 
+    /// <summary>What one map character spawns on this floor.</summary>
+    [Serializable]
+    public class GlyphSpawn
+    {
+        public string glyph = "";
+        public EnemyDefinition enemy;
+        public HazardDefinition hazard;
+        [Tooltip("Can yenileyen nokta (ör. şömine): kalıcı can + mana küresi ve fener.")] public bool healPoint;
+        [Tooltip("Bu karakterin yerine çizilen süs sprite'ı (pivot alt orta).")] public Sprite prop;
+    }
+
+    /// <summary>Scenery scattered over flat ground (behind everything that moves): one sprite, how far apart, and the spread.</summary>
+    [Serializable]
+    public class DressingSpawn
+    {
+        public Sprite sprite;
+        [Tooltip("Ortalama aralık (tile)")] public int every = 16;
+        [Tooltip("± rastgele sapma (tile)")] public int jitter = 6;
+    }
+
     /// <summary>A tower floor: layout, boss, lighting and narrative hooks (design §7, §10).</summary>
     [CreateAssetMenu(fileName = "Floor", menuName = "İstenmeyen Miras/Floor")]
     public class FloorDefinition : ScriptableObject
@@ -35,6 +55,10 @@ namespace IstenmeyenMiras
         [Tooltip("Sahne adı (Build Profiles listesinde)")] public string sceneName = "";
         public GameObject tilemapPrefab;
         public FloorSection[] sections = Array.Empty<FloorSection>();
+        [Tooltip("Harita karakterlerinin bu kattaki anlamı (Kiler dışı katlar). Boş düşman ve tehlike = süs/tabela.")]
+        public GlyphSpawn[] glyphs = Array.Empty<GlyphSpawn>();
+        [Tooltip("Düz zemine serpilen süsler (kata kimlik verir). Oynanışı etkilemez.")]
+        public DressingSpawn[] dressing = Array.Empty<DressingSpawn>();
         public RectInt bossArena;
         [Tooltip("Boss odası kapı aralığı (tile, y aşağı; bossArena ile aynı koordinat). (0,0,0,0) = mühür yok. Oyuncu tamamen içeri girince ve boss yaşıyorsa kapanır.")]
         public RectInt bossDoor;
@@ -62,6 +86,10 @@ namespace IstenmeyenMiras
         public ParallaxLayer[] parallaxLayers = Array.Empty<ParallaxLayer>();
         [Tooltip("Ön (katı) tile rengi çarpanı; sanatla uyum için.")]
         public Color tileTint = Color.white;
+        [Tooltip("Katı duvar dokusu. Her tile bu resmin 16×16 bir parçasını gösterir, komşular kesintisiz. Boşsa yer tutucu tuğla.")]
+        public Sprite wallTileArt;
+        [Tooltip("Zemin yüzeyi dokusu: üstü boş katı tile'lar resmin üst şeridini, altlarındaki ikinci şeridi gösterir. Boşsa duvar dokusu.")]
+        public Sprite floorTileArt;
 
         [Header("Görsel: hub (kat 0)")]
         [Tooltip("Dede'nin bekleme klibi (semaver karede). Boşsa yer tutucu Dede + semaver çizilir.")]

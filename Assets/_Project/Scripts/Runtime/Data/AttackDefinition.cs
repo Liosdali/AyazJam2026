@@ -3,11 +3,16 @@ using UnityEngine;
 
 namespace IstenmeyenMiras
 {
+    /// <summary>How a boss performs an attack: arcing projectiles, a jump slam with ground waves, a cone, or closing side walls.</summary>
+    public enum AttackPattern { Auto, Throw, Slam, Spray, Vapour }
+
     /// <summary>One boss attack (design §7.4).</summary>
     [CreateAssetMenu(fileName = "Attack", menuName = "İstenmeyen Miras/Attack")]
     public class AttackDefinition : ScriptableObject
     {
         public string id = "";
+        [Tooltip("Boss'un bu saldırıyı nasıl yaptığı. Auto = id'ye göre (Büyük Fermente).")]
+        public AttackPattern pattern = AttackPattern.Auto;
         [Tooltip("Hangi fazlarda kullanılır (1, 2)")] public int[] phases = { 1 };
         [Tooltip("Telegraf süresi (s)")] public float telegraph = 0f;
         [Tooltip("Telegrafın son kısmında hedef kilitlenir (s)")] public float telegraphLock = 0f;

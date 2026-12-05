@@ -1,0 +1,63 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2636b2f5fce451448af52255c0920034, type: 3}
+  m_Name: sleepless_witch
+  m_EditorClassIdentifier: IstenmeyenMiras.Runtime::IstenmeyenMiras.BossDefinition
+  id: sleepless_witch
+  displayName: "Uykusuz Cad\u0131"
+  hp: 950
+  size: {x: 34, y: 60}
+  patrolSpeed: 30
+  chaseSpeed: 30
+  sightX: 320
+  sightY: 224
+  damage: 10
+  knockback: {x: 0, y: 0}
+  deathCause: 4
+  states: []
+  onDeath:
+    spawnEnemy: {fileID: 0}
+    spawnCount: 0
+    spawnLaunchSpeed: 0
+    hazard: {fileID: 0}
+    hazardSize: 0
+    hazardLifetime: 0
+    dropsOrbs: 0
+  microEffects: []
+  idleClip: {fileID: 7400000, guid: ff5fbaadd0389d3418e42fe371b64419, type: 2}
+  moveClip: {fileID: 7400000, guid: ff5fbaadd0389d3418e42fe371b64419, type: 2}
+  windupClip: {fileID: 7400000, guid: 757589ad110a22440980520166dcb391, type: 2}
+  attackClip: {fileID: 7400000, guid: 757589ad110a22440980520166dcb391, type: 2}
+  hurtClip: {fileID: 0}
+  deathClip: {fileID: 7400000, guid: bf7d16ada485e9d42a7949bc5db4e14c, type: 2}
+  telegraphSprite: {fileID: 0}
+  visualScale: 1
+  tint: {r: 1, g: 1, b: 1, a: 1}
+  behaviour: 0
+  armor: 240
+  armorDamageTaken: 0.2
+  armorBoltMult: 0.5
+  staggerDuration: 2
+  phaseThreshold: 0.5
+  phase2CooldownMult: 0.8
+  transitionInvuln: 1.5
+  transitionHealOrbs: 2
+  transitionManaOrbs: 2
+  attacks:
+  - {fileID: 11400000, guid: 22733d81342066742b3e8a42534cf326, type: 2}
+  - {fileID: 11400000, guid: d1c83183636114546a4b5b2920bcb469, type: 2}
+  - {fileID: 11400000, guid: 07680ac2e372f364aaa1af99acc2917f, type: 2}
+  - {fileID: 11400000, guid: 0df3ac57caba2ef4ab138b5f2c12a7ab, type: 2}
+  armoredClip: {fileID: 7400000, guid: ff5fbaadd0389d3418e42fe371b64419, type: 2}
+  brokenClip: {fileID: 7400000, guid: 8571570b68d1d1e4e8c28bf2f9fd00c4, type: 2}
+  lidOpenClip: {fileID: 7400000, guid: 8de3f02dacf9e104fa46ff2f4507e005, type: 2}
+  defeatClip: {fileID: 7400000, guid: bf7d16ada485e9d42a7949bc5db4e14c, type: 2}

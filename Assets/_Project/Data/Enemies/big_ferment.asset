@@ -40,6 +40,9 @@ MonoBehaviour:
   hurtClip: {fileID: 0}
   deathClip: {fileID: 7400000, guid: 8c07c762afb28a846b45c4815fab1b22, type: 2}
   telegraphSprite: {fileID: 0}
+  visualScale: 1
+  tint: {r: 1, g: 1, b: 1, a: 1}
+  behaviour: 0
   armor: 180
   armorDamageTaken: 0.2
   armorBoltMult: 0.5

@@ -10,12 +10,13 @@ namespace IstenmeyenMiras.Tests
         static readonly string[] Box3 = { "#####", "#...#", "#.n.#", "#...#", "#####" };
 
         [Test]
-        public void KilerMap_Is60x30WithStartBossExitAndHiddenSteps()
+        public void KilerMap_Is149x40WithStartBossExitAndHiddenSteps()
         {
-            Assert.AreEqual(30, FloorMaps.Kiler.Length);
-            foreach (var row in FloorMaps.Kiler) Assert.AreEqual(60, row.Length);
+            Assert.AreEqual(40, FloorMaps.Kiler.Length);
+            foreach (var row in FloorMaps.Kiler) Assert.AreEqual(149, row.Length);
             string all = string.Concat(FloorMaps.Kiler);
-            foreach (char c in new[] { '@', 'K', 'X', 'x', 'n', 'P', 'R', 'J', 'B', 'V' }) StringAssert.Contains(c.ToString(), all);
+            // no kambur beam ('n'): no obstacle on the walking route (design/levels/kat-1-kiler.md §2).
+            foreach (char c in new[] { '@', 'K', 'X', 'x', 'P', 'R', 'J', 'B', 'V' }) StringAssert.Contains(c.ToString(), all);
         }
 
         [Test]

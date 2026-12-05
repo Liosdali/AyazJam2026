@@ -91,6 +91,8 @@ namespace IstenmeyenMiras
         }
         /// <summary>The floor's boss died and its exit was reached on a slice-end floor.</summary>
         public void ReportSliceEnd() => SetPhase(GamePhase.SliceEnd);
+        /// <summary>The floor's boss is down and Torun took the stairs: build the next floor and keep playing.</summary>
+        public void ReportFloorCleared(int nextFloor) => EnterFloor(nextFloor);
 
         void GoToHub() { CurrentFloor = 0; FloorRequested?.Invoke(0); SetPhase(GamePhase.Hub); }
         void EnterFloor(int floor) { FloorRequested?.Invoke(floor); SetPhase(GamePhase.Playing); }

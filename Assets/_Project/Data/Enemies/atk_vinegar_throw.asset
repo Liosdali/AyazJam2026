@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: atk_vinegar_throw
   m_EditorClassIdentifier: IstenmeyenMiras.Runtime::IstenmeyenMiras.AttackDefinition
   id: vinegar_throw
+  pattern: 0
   phases: 0100000002000000
   telegraph: 0.6
   telegraphLock: 0

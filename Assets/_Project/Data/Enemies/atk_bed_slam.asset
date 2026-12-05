@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0328843f6afd1c9489db14e7bf5f2555, type: 3}
+  m_Name: atk_bed_slam
+  m_EditorClassIdentifier: IstenmeyenMiras.Runtime::IstenmeyenMiras.AttackDefinition
+  id: bed_slam
+  pattern: 2
+  phases: 0100000002000000
+  telegraph: 0.8
+  telegraphLock: 0.3
+  damage: 26
+  cooldown: 5.5
+  radius: 52
+  coneAngle: 0
+  range: 0
+  projectileCount: 0
+  spread: 0
+  projectileSpeed: 0
+  hazardSpawn: {fileID: 0}
+  hazardSize: 0
+  hazardLifetime: 0
+  secondaryDamage: 12
+  secondarySpeed: 150
+  secondaryHeight: 14
+  deathCause: 4
+  telegraphSprite: {fileID: 0}
+  attackClip: {fileID: 0}
+  projectileSprite: {fileID: 0}
+  vfxClip: {fileID: 0}

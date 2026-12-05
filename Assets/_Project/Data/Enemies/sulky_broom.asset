@@ -1,0 +1,70 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ee90ce6e1460d184c8ab4303aaa298c1, type: 3}
+  m_Name: sulky_broom
+  m_EditorClassIdentifier: IstenmeyenMiras.Runtime::IstenmeyenMiras.EnemyDefinition
+  id: sulky_broom
+  displayName: "K\xFCsk\xFCn S\xFCp\xFCrge"
+  hp: 18
+  size: {x: 12, y: 6}
+  patrolSpeed: 40
+  chaseSpeed: 80
+  sightX: 160
+  sightY: 80
+  damage: 11
+  knockback: {x: 160, y: -110}
+  deathCause: 2
+  states:
+  - name: Scurry
+    duration: 0.8
+    durationMax: 1.6
+    speed: 60
+    range: 0
+  - name: Windup
+    duration: 0.3
+    durationMax: 0
+    speed: 0
+    range: 0
+  - name: Dash
+    duration: 0.4
+    durationMax: 0
+    speed: 250
+    range: 0
+  - name: Retreat
+    duration: 0.8
+    durationMax: 0
+    speed: 120
+    range: 0
+  - name: Cooldown
+    duration: 1.2
+    durationMax: 0
+    speed: 0
+    range: 0
+  onDeath:
+    spawnEnemy: {fileID: 0}
+    spawnCount: 0
+    spawnLaunchSpeed: 0
+    hazard: {fileID: 0}
+    hazardSize: 0
+    hazardLifetime: 0
+    dropsOrbs: 1
+  microEffects: []
+  idleClip: {fileID: 7400000, guid: 283199ba2fb1c9f46b91d19d62a228d7, type: 2}
+  moveClip: {fileID: 7400000, guid: 1a9040ff37ac96241a1abf4236e07995, type: 2}
+  windupClip: {fileID: 7400000, guid: 9dd5de8d69f0ab44fac412378c7787a9, type: 2}
+  attackClip: {fileID: 7400000, guid: 7891a4fd0bb7fb841a83f3b6dc6652a7, type: 2}
+  hurtClip: {fileID: 0}
+  deathClip: {fileID: 0}
+  telegraphSprite: {fileID: 0}
+  visualScale: 1
+  tint: {r: 1, g: 1, b: 1, a: 1}
+  behaviour: 2

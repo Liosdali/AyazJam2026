@@ -35,6 +35,7 @@ namespace IstenmeyenMiras.EditorSetup
             FillDialogue();
             SetupArt();
             var db = CreateDatabase();
+            TowerContent.Run(db); // floors 2-5 and their enemies, hazards and bosses
             EnsureHubFloorInDatabase(db);
             CreateScene(db);
             AssetDatabase.SaveAssets();
@@ -299,7 +300,7 @@ namespace IstenmeyenMiras.EditorSetup
         /// <summary>Drawn body height = this × the entity's collision-box height.</summary>
         private const float BodyToBox = 1.15f;
         /// <summary>Extra visual scale for Torun, Dede and the small enemies (sprite only; collision boxes unchanged).</summary>
-        private const float CharacterVisualScale = 1.8f;
+        internal const float CharacterVisualScale = 1.8f;
         /// <summary>
         /// Filter for the cut art. The sheets are high-res AI pixel art shown ~3-4× downscaled, so Bilinear + mipmaps
         /// (checked against Point on a 1280×720 capture) avoids the shimmer and dropped outlines Point gives.
@@ -335,8 +336,15 @@ namespace IstenmeyenMiras.EditorSetup
             ImportSet("Bosses/Cut", "boss_", Ppu("Bosses/Cut/boss_ferment_idle_01", boss != null ? boss.size.y : 48f));
             ImportOne("Props/Cut/prop_samovar", playerPpu, BottomCentre);
             ImportOne("Props/Cut/prop_fireplace", Ppu("Props/Cut/prop_fireplace", 48f / BodyToBox), BottomCentre); // 3 tiles tall
-            foreach (var n in new[] { "bg_kiler_far_arches", "bg_kiler_midground", "bg_kiler_layer1_wall", "bg_kiler_floor_strip" })
+            foreach (var n in new[] { "bg_kiler_far_arches", "bg_kiler_midground", "bg_kiler_layer1_wall", "bg_kiler_floor_strip",
+                "bg_burokrasi_wall", "bg_burokrasi_mid", "bg_teraryum_wall", "bg_teraryum_far", "bg_teraryum_mid", "bg_mutfak_wall", "bg_mutfak_mid" })
                 ImportOne("Tiles/Cut/" + n, GamePxPerUnit, BottomCentre);
+            // Floor dressing props (floors 2-5): name → height in game px, scaled to sit beside Torun (32 px tall).
+            foreach (var kv in new Dictionary<string, float> {
+                { "prop_archive_shelves", 40f }, { "prop_bookcase", 60f }, { "prop_paperwork_desk", 26f }, { "prop_bureaucracy_canteen", 30f },
+                { "prop_frog_course_barrier", 28f }, { "prop_pots_broken", 14f }, { "prop_broken_jars", 14f }, { "prop_cauldron", 36f },
+                { "prop_chest_closed", 16f }, { "prop_grave_pit", 12f } })
+                ImportOne("Props/Cut/" + kv.Key, Ppu("Props/Cut/" + kv.Key, kv.Value / BodyToBox), BottomCentre);
             ImportSet("Heirlooms/Cut", "heirloom_", GamePxPerUnit, new Vector2(0.5f, 0.5f));
 
             // ---- clips ----
@@ -438,14 +446,18 @@ namespace IstenmeyenMiras.EditorSetup
             if (floor1 != null)
             {
                 floor1.backgroundSprite = far;
-                // Kiler bands: room floors at y = 16, 144, 272 px (rows 29/21/13), 7 open tiles each → one copy per band.
+                // Kiler storeys (149×40): lower cellar floor at y = 48 px (row 36), upper store floor at y = 368 px (row 16).
+                // The far arches tile the whole height; the wall strip and floor props sit on each storey's floor.
                 floor1.parallaxLayers = new[]
                 {
-                    new ParallaxLayer { sprite = far, scroll = 0.8f, heightPx = 128f, yOffsetPx = 16f, repeatYPx = 128f, tint = new Color(0.75f, 0.75f, 0.8f) },
-                    new ParallaxLayer { sprite = wall, scroll = 0.6f, heightPx = 40f, yOffsetPx = 88f, repeatYPx = 128f, tint = new Color(0.8f, 0.8f, 0.85f) },
-                    new ParallaxLayer { sprite = mid, scroll = 0.35f, heightPx = 56f, yOffsetPx = 16f, repeatYPx = 128f, tint = new Color(0.7f, 0.68f, 0.68f) },
+                    new ParallaxLayer { sprite = far, scroll = 0.8f, heightPx = 128f, yOffsetPx = 48f, repeatYPx = 128f, tint = new Color(0.75f, 0.75f, 0.8f) },
+                    new ParallaxLayer { sprite = wall, scroll = 0.6f, heightPx = 40f, yOffsetPx = 120f, repeatYPx = 320f, tint = new Color(0.8f, 0.8f, 0.85f) },
+                    new ParallaxLayer { sprite = mid, scroll = 0.35f, heightPx = 56f, yOffsetPx = 48f, repeatYPx = 320f, tint = new Color(0.7f, 0.68f, 0.68f) },
                 };
-                floor1.tileTint = new Color(0.62f, 0.56f, 0.56f);
+                floor1.wallTileArt = LoadSprite("Tiles/Cut/tile_kiler_wall");
+                floor1.floorTileArt = LoadSprite("Tiles/Cut/tile_kiler_floor");
+                floor1.tileTint = Color.white;   // the tile art carries its own colour
+                floor1.bossViewHeightTiles = 17f;  // boss room is 16 tiles tall (layouts.py boss_room)
                 EditorUtility.SetDirty(floor1);
             }
             var hub = AssetDatabase.LoadAssetAtPath<FloorDefinition>(DataRoot + "/Floors/floor0_hub.asset");
@@ -462,7 +474,9 @@ namespace IstenmeyenMiras.EditorSetup
                 new ParallaxLayer { sprite = wall, scroll = 0.3f, heightPx = 144f, yOffsetPx = 32f, repeatYPx = 0f, tint = new Color(0.85f, 0.8f, 0.8f) },
                 new ParallaxLayer { sprite = mid, scroll = 0.15f, heightPx = 56f, yOffsetPx = 32f, repeatYPx = 0f, tint = new Color(0.75f, 0.72f, 0.72f) },
             };
-            hub.tileTint = new Color(0.62f, 0.56f, 0.56f);
+            hub.wallTileArt = LoadSprite("Tiles/Cut/tile_kiler_wall");
+            hub.floorTileArt = LoadSprite("Tiles/Cut/tile_kiler_floor");
+            hub.tileTint = Color.white;
             hub.npcIdleClip = Clip("Dede/sit_idle", 2f, true, P("dede_sit_idle_01"), P("dede_sit_idle_02"));
             Clip("Dede/make_tea", 4f, true, P("dede_make_tea_01"), P("dede_make_tea_02"));
             Clip("Dede/cheer_wave", 6f, true, P("dede_cheer_wave_01"), P("dede_cheer_wave_02"), P("dede_cheer_wave_03"));
@@ -473,7 +487,7 @@ namespace IstenmeyenMiras.EditorSetup
             Debug.Log($"[İstenmeyen Miras] Art setup done (player PPU {playerPpu:0.#}, slime PPU {slimePpu:0.#}, filter {CutFilter}).");
         }
 
-        private static readonly Vector2 BottomCentre = new Vector2(0.5f, 0f);
+        internal static readonly Vector2 BottomCentre = new Vector2(0.5f, 0f);
 
         private static Sprite P(string n) => LoadSprite("Player/Cut/" + n);
         private static Sprite E(string n) => LoadSprite("Enemies/Cut/" + n);
@@ -486,7 +500,7 @@ namespace IstenmeyenMiras.EditorSetup
         }
 
         /// <summary>PPU that makes the opaque height of <paramref name="rel"/> equal BodyToBox × boxHeightPx game px.</summary>
-        private static float Ppu(string rel, float boxHeightPx)
+        internal static float Ppu(string rel, float boxHeightPx)
         {
             string path = $"{SpriteRoot}/{rel}.png";
             if (!File.Exists(path) || boxHeightPx <= 0f) return GamePxPerUnit;
@@ -516,7 +530,7 @@ namespace IstenmeyenMiras.EditorSetup
             }
         }
 
-        private static void ImportOne(string rel, float ppu, Vector2 pivot) => ImportPath($"{SpriteRoot}/{rel}.png", ppu, pivot);
+        internal static void ImportOne(string rel, float ppu, Vector2 pivot) => ImportPath($"{SpriteRoot}/{rel}.png", ppu, pivot);
 
         /// <summary>
         /// The user's wood buttons have English words baked in ("Play"). Builds a text-free copy of ui_btn_wood_play by
@@ -569,7 +583,7 @@ namespace IstenmeyenMiras.EditorSetup
         }
 
         /// <summary>Creates or rewrites (same GUID) a sprite clip at Art/Animations/&lt;name&gt;.anim. Null frames are skipped.</summary>
-        private static AnimationClip Clip(string name, float fps, bool loop, params Sprite[] frames)
+        internal static AnimationClip Clip(string name, float fps, bool loop, params Sprite[] frames)
         {
             var list = new List<Sprite>();
             foreach (var f in frames) if (f != null) list.Add(f);

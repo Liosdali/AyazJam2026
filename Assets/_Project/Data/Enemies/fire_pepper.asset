@@ -1,0 +1,65 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ee90ce6e1460d184c8ab4303aaa298c1, type: 3}
+  m_Name: fire_pepper
+  m_EditorClassIdentifier: IstenmeyenMiras.Runtime::IstenmeyenMiras.EnemyDefinition
+  id: fire_pepper
+  displayName: Alevli Biber
+  hp: 18
+  size: {x: 8, y: 12}
+  patrolSpeed: 40
+  chaseSpeed: 80
+  sightX: 160
+  sightY: 80
+  damage: 22
+  knockback: {x: 160, y: -110}
+  deathCause: 1
+  states:
+  - name: Patrol
+    duration: 0
+    durationMax: 0
+    speed: 45
+    range: 48
+  - name: Chase
+    duration: 0
+    durationMax: 0
+    speed: 115
+    range: 28
+  - name: Fuse
+    duration: 0.6
+    durationMax: 0
+    speed: 0
+    range: 0
+  - name: Explode
+    duration: 1
+    durationMax: 0
+    speed: 0
+    range: 40
+  onDeath:
+    spawnEnemy: {fileID: 0}
+    spawnCount: 0
+    spawnLaunchSpeed: 0
+    hazard: {fileID: 11400000, guid: 99b70649f62f5094eb76dae0f073d342, type: 2}
+    hazardSize: 32
+    hazardLifetime: 4
+    dropsOrbs: 1
+  microEffects: []
+  idleClip: {fileID: 7400000, guid: c27085d528835d14a9c77c1a8562a5f5, type: 2}
+  moveClip: {fileID: 7400000, guid: 21aa071f65aa1724d8c07f704225490e, type: 2}
+  windupClip: {fileID: 7400000, guid: 3402a9103ac22b640a2a8c8ca6aa6e43, type: 2}
+  attackClip: {fileID: 7400000, guid: 21aa071f65aa1724d8c07f704225490e, type: 2}
+  hurtClip: {fileID: 0}
+  deathClip: {fileID: 7400000, guid: 46553d2e1cbfcf24c90017c4e47ecb5f, type: 2}
+  telegraphSprite: {fileID: 0}
+  visualScale: 1
+  tint: {r: 1, g: 1, b: 1, a: 1}
+  behaviour: 1

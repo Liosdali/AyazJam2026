@@ -84,7 +84,7 @@ namespace IstenmeyenMiras.Gameplay
         {
             Session = session; Data = data; FloorIndex = floorIndex; Input = input; Cam = cam;
             HitStop = new HitStop(data.Tuning); Shake = new ScreenShake(data.Tuning.shakeStep);
-            Floor = floorIndex == 1 ? data.Floor1 : null;
+            Floor = floorIndex == 1 ? data.Floor1 : floorIndex > 1 ? FindFloorArt(session, floorIndex) : null;
             Art = Floor != null ? Floor : FindFloorArt(session, floorIndex);
             _rows = FloorMaps.ForFloor(floorIndex) ?? FloorMaps.Kiler;
             Map = new TileWorld(_rows);
@@ -93,7 +93,7 @@ namespace IstenmeyenMiras.Gameplay
             if (HasSeal) SealDoorPx = Map.TileRectToWorld(Floor.bossDoor);
             Root = new GameObject(floorIndex == 0 ? "Floor0_Hub" : "Floor" + floorIndex).transform;
             Root.SetParent(parent, false);
-            ArenaPx = Map.TileRectToWorld(Floor != null && Floor.bossArena.width > 0 ? Floor.bossArena : new RectInt(40, 0, 20, 14));
+            ArenaPx = Map.TileRectToWorld(Floor != null && Floor.bossArena.width > 0 ? Floor.bossArena : new RectInt(115, 0, 34, 18));
             BuildTiles();
             BuildObjects();
             BuildMarkers();
@@ -125,11 +125,37 @@ namespace IstenmeyenMiras.Gameplay
                     int v = (x * 7 + row * 13) % 3;
                     if (c == 'w') back.SetTile(cell, window);
                     else if (!parallax) back.SetTile(cell, bg[v]);
-                    if (c == '#') _front.SetTile(cell, solid[v]);
+                    if (c == '#') _front.SetTile(cell, ArtTile(x, row) ?? solid[v]);
                     else if (c == 'n') _front.SetTile(cell, beam);
                 }
             if (!parallax && Floor != null && Floor.backgroundSprite != null)
                 Vis.Sprite(Root, "Background", Floor.backgroundSprite, Order.Backdrop, new Vector2(Map.WidthPx * 0.5f, Map.HeightPx * 0.5f));
+        }
+
+        readonly Dictionary<(Sprite, int, int), Tile> _artTiles = new Dictionary<(Sprite, int, int), Tile>();
+
+        /// <summary>
+        /// Front tile cut from the floor's own art: a 16×16 window of <see cref="FloorDefinition.wallTileArt"/> chosen by
+        /// map position, so neighbours continue the picture; the top two tiles of a surface use the top strips of
+        /// <see cref="FloorDefinition.floorTileArt"/>. Null when the floor has no tile art (placeholder bricks).
+        /// </summary>
+        Tile ArtTile(int x, int row)
+        {
+            if (Art == null || Art.wallTileArt == null) return null;
+            int depth = 0;
+            while (depth < 2 && row - depth - 1 >= 0 && Map.At(x, row - depth - 1) == '#') depth++;
+            var art = depth < 2 && Art.floorTileArt != null ? Art.floorTileArt : Art.wallTileArt;
+            int T = (int)TileWorld.Tile;
+            var r = art.textureRect;   // the sprite's pixels inside its texture (same as rect unless atlas-packed)
+            int cols = Mathf.Max(1, (int)r.width / T), rows = Mathf.Max(1, (int)r.height / T);
+            int cx = x % cols;
+            int cy = art == Art.floorTileArt ? depth : row % rows;   // strips counted from the top
+            var key = (art, cx, cy);
+            if (_artTiles.TryGetValue(key, out var tile)) return tile;
+            var crop = new Rect(r.x + cx * T, r.yMax - (cy + 1) * T, T, T);
+            tile = MakeTile(Sprite.Create(art.texture, crop, Vector2.zero, T));
+            _artTiles[key] = tile;
+            return tile;
         }
 
         static FloorDefinition FindFloorArt(GameSession session, int index)
@@ -279,6 +305,68 @@ namespace IstenmeyenMiras.Gameplay
 
         static Tile MakeTile(Sprite s) { var t = ScriptableObject.CreateInstance<Tile>(); t.sprite = s; t.colliderType = Tile.ColliderType.None; return t; }
 
+        /// <summary>
+        /// Floors 2-5: a map character means what the floor's <see cref="FloorDefinition.glyphs"/> say (the same letter is a
+        /// different enemy on each floor). True when the glyph was handled (also a sign with nothing to spawn).
+        /// </summary>
+        bool SpawnGlyph(char ch, int x, int row, Vector2 bottom)
+        {
+            if (Floor == null || Floor.glyphs == null) return false;
+            foreach (var g in Floor.glyphs)
+            {
+                if (g == null || string.IsNullOrEmpty(g.glyph) || g.glyph[0] != ch) continue;
+                if (g.prop != null) Vis.Sprite(Root, "Prop", g.prop, Order.Prop, bottom);
+                if (g.enemy != null) AddEnemy(Enemy.Create(this, g.enemy, bottom));
+                if (g.hazard != null)
+                {
+                    if (g.hazard.triggerRange > 0f) _shelves.Add(new BottleShelf(this, g.hazard, bottom + new Vector2(0f, TileWorld.Tile)));
+                    else SpawnZone(g.hazard, bottom, g.hazard.size.x > 0f ? g.hazard.size.x : 32f, 0f);
+                }
+                if (g.healPoint)
+                {
+                    SpawnOrb(true, bottom + new Vector2(-3f, 0f), Vector2.zero).Life = float.MaxValue;
+                    SpawnOrb(false, bottom + new Vector2(3f, 0f), Vector2.zero).Life = float.MaxValue;
+                    AddLantern(bottom + new Vector2(0f, 8f));
+                }
+                return true;
+            }
+            return false;
+        }
+
+        /// <summary>
+        /// Scatters <see cref="FloorDefinition.dressing"/> over flat ground: left to right, every <c>every ± jitter</c> tiles,
+        /// on a spot where the tiles it covers are empty with solid under them. Seeded by floor and entry, so it never
+        /// changes between runs and never touches the gameplay random stream. Skips the boss arena and the start.
+        /// </summary>
+        void BuildDressing(Vector2 start)
+        {
+            if (Floor == null || Floor.dressing == null) return;
+            for (int i = 0; i < Floor.dressing.Length; i++)
+            {
+                var d = Floor.dressing[i];
+                if (d == null || d.sprite == null) continue;
+                var rng = new System.Random(FloorIndex * 7919 + i * 104729);
+                int w = Mathf.Max(1, Mathf.CeilToInt(d.sprite.bounds.size.x));
+                int next = d.every / 2 + rng.Next(0, Mathf.Max(1, d.jitter));
+                for (int x = 1; x < Map.Width - w - 1; x++)
+                {
+                    if (x < next) continue;
+                    for (int row = Map.Height - 2; row > 1; row--)
+                    {
+                        bool fits = true;
+                        for (int k = 0; k < w && fits; k++) fits = Map.At(x + k, row) == '.' && Map.At(x + k, row + 1) == '#' && Map.At(x + k, row - 1) == '.';
+                        if (!fits) continue;
+                        var bottom = Map.TileBottom(x, row);
+                        var at = new Vector2(bottom.x + w * 8f, bottom.y);
+                        if (ArenaPx.Contains(at) || Vector2.Distance(at, start) < 40f) continue;
+                        Vis.Sprite(Root, "Dressing", d.sprite, Order.Prop - 1, at);
+                        break;
+                    }
+                    next = x + w + Mathf.Max(1, d.every + rng.Next(-d.jitter, d.jitter + 1));
+                }
+            }
+        }
+
         void BuildObjects()
         {
             Vector2 start = new Vector2(Map.WidthPx * 0.5f, 32f);
@@ -286,7 +374,9 @@ namespace IstenmeyenMiras.Gameplay
                 for (int x = 0; x < Map.Width; x++)
                 {
                     var bottom = Map.TileBottom(x, row);
-                    switch (Map.At(x, row))
+                    char ch = Map.At(x, row);
+                    if (FloorIndex > 1 && SpawnGlyph(ch, x, row, bottom)) continue;
+                    switch (ch)
                     {
                         case '@': start = bottom; break;
                         case 'P': AddEnemy(new PickleBomber(this, Data.Pickle, bottom)); break;
@@ -295,7 +385,7 @@ namespace IstenmeyenMiras.Gameplay
                         case 'V': SpawnZone(Data.Puddle, bottom, Data.Puddle.size.x > 0f ? Data.Puddle.size.x : 48f, 0f); break;
                         case 'B': _shelves.Add(new BottleShelf(this, Data.BottleShelf, bottom + new Vector2(0f, TileWorld.Tile))); break;
                         case 'L': AddLantern(Map.TileCenter(x, row)); break;
-                        case 'K': Boss = new BossFerment(this, Data, bottom); break;
+                        case 'K': Boss = new BossFerment(this, Data, bottom, Floor != null ? Floor.bossDefinition : null); break;
                         case 'o':
                             SpawnOrb(true, bottom + new Vector2(-3f, 0f), Vector2.zero).Life = float.MaxValue;
                             SpawnOrb(false, bottom + new Vector2(3f, 0f), Vector2.zero).Life = float.MaxValue;
@@ -334,6 +424,7 @@ namespace IstenmeyenMiras.Gameplay
                         }
                     }
                 }
+            BuildDressing(start);
             Player = new Player(this, start);
         }
 
@@ -667,7 +758,13 @@ namespace IstenmeyenMiras.Gameplay
             else if (_hasExit && StairsOpen && box.Overlaps(_exitPx))
             {
                 prompt = "E: Merdiven"; at = new Vector2(_exitPx.center.x, _exitPx.yMax + 2f);
-                if (interact) { Session.ReportSliceEnd(); return; }
+                if (interact)
+                {
+                    // The top floor (or a floor marked as the end) ends the run; any other floor climbs to the next.
+                    if (FloorIndex >= FloorMaps.TopFloor || (Floor != null && Floor.sliceEnd)) Session.ReportSliceEnd();
+                    else Session.ReportFloorCleared(FloorIndex + 1);
+                    return;
+                }
             }
             if (_prompt != null)
             {

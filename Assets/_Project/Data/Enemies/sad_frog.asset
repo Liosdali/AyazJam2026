@@ -1,0 +1,55 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ee90ce6e1460d184c8ab4303aaa298c1, type: 3}
+  m_Name: sad_frog
+  m_EditorClassIdentifier: IstenmeyenMiras.Runtime::IstenmeyenMiras.EnemyDefinition
+  id: sad_frog
+  displayName: "\xDCzg\xFCn Kurba\u011Fa"
+  hp: 24
+  size: {x: 10, y: 8}
+  patrolSpeed: 40
+  chaseSpeed: 80
+  sightX: 160
+  sightY: 80
+  damage: 11
+  knockback: {x: 160, y: -110}
+  deathCause: 2
+  states:
+  - name: Idle
+    duration: 0
+    durationMax: 0
+    speed: 0
+    range: 0
+  - name: Hop
+    duration: 1.4
+    durationMax: 0
+    speed: 34
+    range: 70
+  onDeath:
+    spawnEnemy: {fileID: 0}
+    spawnCount: 0
+    spawnLaunchSpeed: 0
+    hazard: {fileID: 0}
+    hazardSize: 0
+    hazardLifetime: 0
+    dropsOrbs: 1
+  microEffects: []
+  idleClip: {fileID: 7400000, guid: ad14a85d12288cf42a879ea91793af94, type: 2}
+  moveClip: {fileID: 7400000, guid: ad14a85d12288cf42a879ea91793af94, type: 2}
+  windupClip: {fileID: 7400000, guid: fc43bda562cb24d4f993a2c7f330efa7, type: 2}
+  attackClip: {fileID: 7400000, guid: 0ffcd2ebe3c1736478f915c6756f9f81, type: 2}
+  hurtClip: {fileID: 0}
+  deathClip: {fileID: 0}
+  telegraphSprite: {fileID: 0}
+  visualScale: 1
+  tint: {r: 1, g: 1, b: 1, a: 1}
+  behaviour: 3

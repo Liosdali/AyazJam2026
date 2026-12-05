@@ -98,12 +98,14 @@ namespace IstenmeyenMiras.Editor
             });
             var blob = GetOrCreate<EnemyDefinition>($"{Root}/Enemies/jam_blob.asset", e =>
             {
-                Enemy(e, "jam_blob", "Reçel Parçası", 15, new Vector2(8, 6), 40, 40, 120, 64, 6, new Vector2(120, -80), DeathCause.Sticky);
+                Enemy(e, "jam_blob", "Reçel Parçası", 15, new Vector2(6, 4), 40, 40, 120, 64, 6, new Vector2(120, -80), DeathCause.Sticky);
+                e.visualScale = 0.5f; // tiny blobs
                 e.states = new[] { State("Follow", speed: 40f) };
             });
             GetOrCreate<EnemyDefinition>($"{Root}/Enemies/jam_slime.asset", e =>
             {
-                Enemy(e, "jam_slime", "Reçel Balçığı", 50, new Vector2(16, 12), 25, 25, 120, 64, 12, new Vector2(200, -140), DeathCause.Sticky);
+                Enemy(e, "jam_slime", "Reçel Balçığı", 50, new Vector2(10, 7), 25, 25, 120, 64, 12, new Vector2(200, -140), DeathCause.Sticky);
+                e.visualScale = 0.6f; // tiny slime
                 e.states = new[] { State("Idle"), State("Hop", duration: 1.6f, range: 60f, speed: 30f) };
                 e.onDeath = new OnDeathEffect
                 {
@@ -148,7 +150,7 @@ namespace IstenmeyenMiras.Editor
                     new FloorSection { name = "B: Turşu Mahzeni", rect = new RectInt(0, 14, 60, 8), direction = SectionDirection.RightToLeft },
                     new FloorSection { name = "C: İksir Tezgâhı", rect = new RectInt(0, 6, 40, 8), direction = SectionDirection.LeftToRight },
                 };
-                f.bossArena = new RectInt(40, 0, 20, 14);
+                f.bossArena = new RectInt(115, 0, 34, 18);
             });
 
             AssetDatabase.SaveAssets();

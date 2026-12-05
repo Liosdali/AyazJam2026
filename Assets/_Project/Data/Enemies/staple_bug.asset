@@ -1,0 +1,70 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ee90ce6e1460d184c8ab4303aaa298c1, type: 3}
+  m_Name: staple_bug
+  m_EditorClassIdentifier: IstenmeyenMiras.Runtime::IstenmeyenMiras.EnemyDefinition
+  id: staple_bug
+  displayName: "Z\u0131mba B\xF6ce\u011Fi"
+  hp: 16
+  size: {x: 12, y: 6}
+  patrolSpeed: 40
+  chaseSpeed: 80
+  sightX: 160
+  sightY: 80
+  damage: 9
+  knockback: {x: 160, y: -110}
+  deathCause: 2
+  states:
+  - name: Scurry
+    duration: 0.8
+    durationMax: 1.6
+    speed: 60
+    range: 0
+  - name: Windup
+    duration: 0.3
+    durationMax: 0
+    speed: 0
+    range: 0
+  - name: Dash
+    duration: 0.35
+    durationMax: 0
+    speed: 260
+    range: 0
+  - name: Retreat
+    duration: 0.8
+    durationMax: 0
+    speed: 120
+    range: 0
+  - name: Cooldown
+    duration: 1.2
+    durationMax: 0
+    speed: 0
+    range: 0
+  onDeath:
+    spawnEnemy: {fileID: 0}
+    spawnCount: 0
+    spawnLaunchSpeed: 0
+    hazard: {fileID: 0}
+    hazardSize: 0
+    hazardLifetime: 0
+    dropsOrbs: 1
+  microEffects: []
+  idleClip: {fileID: 7400000, guid: 2ec4272439fc428409c3259c5a8e54ef, type: 2}
+  moveClip: {fileID: 7400000, guid: 2ec4272439fc428409c3259c5a8e54ef, type: 2}
+  windupClip: {fileID: 7400000, guid: f624215f07c68c442979eab2b3ef9cf4, type: 2}
+  attackClip: {fileID: 7400000, guid: ffa3f999474891e44b0b9b82c0e5a754, type: 2}
+  hurtClip: {fileID: 0}
+  deathClip: {fileID: 0}
+  telegraphSprite: {fileID: 0}
+  visualScale: 1
+  tint: {r: 1, g: 1, b: 1, a: 1}
+  behaviour: 2

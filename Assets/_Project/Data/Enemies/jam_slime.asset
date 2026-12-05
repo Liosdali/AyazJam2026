@@ -15,7 +15,7 @@ MonoBehaviour:
   id: jam_slime
   displayName: "Re\xE7el Bal\xE7\u0131\u011F\u0131"
   hp: 50
-  size: {x: 16, y: 12}
+  size: {x: 10, y: 7}
   patrolSpeed: 25
   chaseSpeed: 25
   sightX: 120
@@ -50,3 +50,6 @@ MonoBehaviour:
   hurtClip: {fileID: 0}
   deathClip: {fileID: 7400000, guid: 08bd4c29dd983e447a4733d7f445d178, type: 2}
   telegraphSprite: {fileID: 0}
+  visualScale: 0.6
+  tint: {r: 1, g: 1, b: 1, a: 1}
+  behaviour: 0

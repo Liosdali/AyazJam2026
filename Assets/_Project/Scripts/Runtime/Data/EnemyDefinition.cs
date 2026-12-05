@@ -27,6 +27,9 @@ namespace IstenmeyenMiras
         [Tooltip("RunRules küre şanslarıyla küre düşürür")] public bool dropsOrbs = true;
     }
 
+    /// <summary>Which enemy behaviour class runs a definition (Gameplay/Enemies.cs). Auto picks by id.</summary>
+    public enum EnemyBehaviour { Auto, Bomber, Dasher, Hopper, Follower, Flyer, Walker, Shooter }
+
     /// <summary>A small enemy (design §7.2). All values are read from this asset; nothing is hard-coded in behaviour code.</summary>
     [CreateAssetMenu(fileName = "Enemy", menuName = "İstenmeyen Miras/Enemy")]
     public class EnemyDefinition : ScriptableObject
@@ -54,6 +57,12 @@ namespace IstenmeyenMiras
         public AnimationClip hurtClip;
         public AnimationClip deathClip;
         public Sprite telegraphSprite;
+        [Tooltip("Çizim ölçeği (1 = sanat dosyasının boyu). Çarpışma kutusu size ile ayrı ayarlanır.")]
+        [Range(0.2f, 2f)] public float visualScale = 1f;
+        [Tooltip("Sprite renk çarpanı (aynı sanatı paylaşan düşmanları ayırır).")]
+        public Color tint = Color.white;
+        [Tooltip("Davranış. Auto = id'ye göre (Kiler düşmanları).")]
+        public EnemyBehaviour behaviour = EnemyBehaviour.Auto;
 
         /// <summary>Returns the state timing with the given name, or null.</summary>
         public StateTiming GetState(string stateName)

@@ -19,19 +19,46 @@ MonoBehaviour:
   witchNotes: {fileID: 11400000, guid: a2ce83972991a6348b067490d9345690, type: 2}
   dialogue: {fileID: 11400000, guid: 25a6681dc089c0c41afa96f6512638cd, type: 2}
   floors:
-  - {fileID: 11400000, guid: b181658c20d00a145a7e337ce815c1e4, type: 2}
   - {fileID: 11400000, guid: 0a9c0e27b462f524a90ce639e173ce45, type: 2}
+  - {fileID: 11400000, guid: b181658c20d00a145a7e337ce815c1e4, type: 2}
+  - {fileID: 11400000, guid: bb545b760d6a249458871be3b88895fe, type: 2}
+  - {fileID: 11400000, guid: 0a6ac24854ea2d94dbd89a5b016b03fc, type: 2}
+  - {fileID: 11400000, guid: 18896d4c3f73d7e42abf3d924ae810cf, type: 2}
+  - {fileID: 11400000, guid: 87bc705ba94a5b4429fdbb8084ded8ae, type: 2}
   enemies:
+  - {fileID: 11400000, guid: 1ae21986c0d5b424c8818f75aee0a971, type: 2}
+  - {fileID: 11400000, guid: 5f7ce2185e2760346ae2c8413743d30c, type: 2}
+  - {fileID: 11400000, guid: 902f87ff8c6deac47b371fc8eae67d65, type: 2}
+  - {fileID: 11400000, guid: bde680bc4c7ae304286148fb531b0ac9, type: 2}
   - {fileID: 11400000, guid: d305fe12fb8e8c84ab2bf0823c210281, type: 2}
   - {fileID: 11400000, guid: a2d85f38258cb3144af1a929d246d537, type: 2}
+  - {fileID: 11400000, guid: 8327ddbc3a552fb4682331a1f06925ae, type: 2}
+  - {fileID: 11400000, guid: c0cb9294a77de4e408f2d57e9f2c5958, type: 2}
   - {fileID: 11400000, guid: a992a46973fd74947a15ccafb739dd87, type: 2}
+  - {fileID: 11400000, guid: 75fc9b907577822409bcadd0ab604a44, type: 2}
   - {fileID: 11400000, guid: 6617be341141fa84da7cb4cf03b0f06e, type: 2}
+  - {fileID: 11400000, guid: 1d967e9ad517daa44bfb857c30609ca3, type: 2}
+  - {fileID: 11400000, guid: 346d9ba0377208244adb45f1136ea2f6, type: 2}
+  - {fileID: 11400000, guid: c47d9baf068bd6a4bb4336fdc8a46e44, type: 2}
+  - {fileID: 11400000, guid: 3d4a35884ea497f4788acd5bd205455c, type: 2}
+  - {fileID: 11400000, guid: ea9ee608a13cd4944bf30ffa31f0f513, type: 2}
   bosses:
+  - {fileID: 11400000, guid: ce2ce8451e9dbfd4683eacd4c4770b8a, type: 2}
   - {fileID: 11400000, guid: e07a39f55cc8a674c9dce9dc523a9ec1, type: 2}
+  - {fileID: 11400000, guid: 492dcb5aa525eab4b9a259ae886f2601, type: 2}
+  - {fileID: 11400000, guid: a4b8c0bfb5ac12e4c8fb8c03938cb7c9, type: 2}
+  - {fileID: 11400000, guid: 98ccc4d78cd99c44cbadb8d7df4d06fe, type: 2}
   hazards:
+  - {fileID: 11400000, guid: 7d10e5b3356ea234885e51c914fd1ea1, type: 2}
   - {fileID: 11400000, guid: 79a7860b09d81424cb1e2bb88f56e1ee, type: 2}
+  - {fileID: 11400000, guid: f487897c68afa2e46a13e9b37205c88f, type: 2}
   - {fileID: 11400000, guid: 300f6fc161b42a04a9b3b5aa7cb12ceb, type: 2}
   - {fileID: 11400000, guid: 293a43323069b1545a3d27d6906043bf, type: 2}
+  - {fileID: 11400000, guid: 61dd3787b57d55148b66dac40ab975aa, type: 2}
+  - {fileID: 11400000, guid: 0a863cc3c6953c64186fb52c0f598b75, type: 2}
+  - {fileID: 11400000, guid: 79c43cf0ef7c65f4688b7efe3114d886, type: 2}
+  - {fileID: 11400000, guid: 712c3cdd488b26348bc9f30d0a729548, type: 2}
+  - {fileID: 11400000, guid: 99b70649f62f5094eb76dae0f073d342, type: 2}
   - {fileID: 11400000, guid: 0311655b14879214eabae949e9c53a55, type: 2}
   - {fileID: 11400000, guid: 883086e70672bee4790f39ccd98214d2, type: 2}
   microEffects:

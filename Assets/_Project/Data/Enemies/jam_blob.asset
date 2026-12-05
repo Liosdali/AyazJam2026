@@ -15,7 +15,7 @@ MonoBehaviour:
   id: jam_blob
   displayName: "Re\xE7el Par\xE7as\u0131"
   hp: 15
-  size: {x: 8, y: 6}
+  size: {x: 6, y: 4}
   patrolSpeed: 40
   chaseSpeed: 40
   sightX: 120
@@ -45,3 +45,6 @@ MonoBehaviour:
   hurtClip: {fileID: 0}
   deathClip: {fileID: 0}
   telegraphSprite: {fileID: 0}
+  visualScale: 0.5
+  tint: {r: 1, g: 1, b: 1, a: 1}
+  behaviour: 0

@@ -1,0 +1,55 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ee90ce6e1460d184c8ab4303aaa298c1, type: 3}
+  m_Name: leg_pot
+  m_EditorClassIdentifier: IstenmeyenMiras.Runtime::IstenmeyenMiras.EnemyDefinition
+  id: leg_pot
+  displayName: "Bacakl\u0131 Saks\u0131"
+  hp: 22
+  size: {x: 12, y: 12}
+  patrolSpeed: 40
+  chaseSpeed: 80
+  sightX: 160
+  sightY: 80
+  damage: 11
+  knockback: {x: 160, y: -110}
+  deathCause: 2
+  states:
+  - name: Patrol
+    duration: 0
+    durationMax: 0
+    speed: 35
+    range: 0
+  - name: Chase
+    duration: 0
+    durationMax: 0
+    speed: 60
+    range: 0
+  onDeath:
+    spawnEnemy: {fileID: 0}
+    spawnCount: 0
+    spawnLaunchSpeed: 0
+    hazard: {fileID: 0}
+    hazardSize: 0
+    hazardLifetime: 0
+    dropsOrbs: 1
+  microEffects: []
+  idleClip: {fileID: 7400000, guid: b4f399b04f805304887b1351731ef056, type: 2}
+  moveClip: {fileID: 7400000, guid: b4f399b04f805304887b1351731ef056, type: 2}
+  windupClip: {fileID: 7400000, guid: b4f399b04f805304887b1351731ef056, type: 2}
+  attackClip: {fileID: 7400000, guid: 8c8cc1009cc461a488e8d660e68740eb, type: 2}
+  hurtClip: {fileID: 0}
+  deathClip: {fileID: 0}
+  telegraphSprite: {fileID: 0}
+  visualScale: 1
+  tint: {r: 1, g: 1, b: 1, a: 1}
+  behaviour: 6

@@ -1,0 +1,4875 @@
+fileFormatVersion: 2
+guid: abee3e1b50646704a88554206420606a
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1258153267600131395
+    second: bg_teraryum_mid_0
+  - first:
+      213: 7318718360733568046
+    second: bg_teraryum_mid_1
+  - first:
+      213: 1743551140703298862
+    second: bg_teraryum_mid_2
+  - first:
+      213: -6716909224134570239
+    second: bg_teraryum_mid_3
+  - first:
+      213: -3518489646017274643
+    second: bg_teraryum_mid_4
+  - first:
+      213: 1790534464930628479
+    second: bg_teraryum_mid_5
+  - first:
+      213: -7695782320589152826
+    second: bg_teraryum_mid_6
+  - first:
+      213: 2695804657297520477
+    second: bg_teraryum_mid_7
+  - first:
+      213: -5914586901573462658
+    second: bg_teraryum_mid_8
+  - first:
+      213: -396531005746746750
+    second: bg_teraryum_mid_9
+  - first:
+      213: 4050109052043766785
+    second: bg_teraryum_mid_10
+  - first:
+      213: 2293050867041958169
+    second: bg_teraryum_mid_11
+  - first:
+      213: 3740751117834922513
+    second: bg_teraryum_mid_12
+  - first:
+      213: -568628412886485885
+    second: bg_teraryum_mid_13
+  - first:
+      213: 1828839463166250090
+    second: bg_teraryum_mid_14
+  - first:
+      213: -2917743595030249415
+    second: bg_teraryum_mid_15
+  - first:
+      213: 4977967120519031325
+    second: bg_teraryum_mid_16
+  - first:
+      213: 8232416542665270796
+    second: bg_teraryum_mid_17
+  - first:
+      213: 6168524808069587060
+    second: bg_teraryum_mid_18
+  - first:
+      213: -2923646621338612941
+    second: bg_teraryum_mid_19
+  - first:
+      213: -7372703560386276598
+    second: bg_teraryum_mid_20
+  - first:
+      213: 5525645882726623213
+    second: bg_teraryum_mid_21
+  - first:
+      213: 6978875183549886176
+    second: bg_teraryum_mid_22
+  - first:
+      213: 4131933303572031088
+    second: bg_teraryum_mid_23
+  - first:
+      213: -6222930669104619257
+    second: bg_teraryum_mid_24
+  - first:
+      213: 1932354017400359916
+    second: bg_teraryum_mid_25
+  - first:
+      213: 8435427815700607950
+    second: bg_teraryum_mid_26
+  - first:
+      213: 3636458571644603947
+    second: bg_teraryum_mid_27
+  - first:
+      213: 7789542768839692518
+    second: bg_teraryum_mid_28
+  - first:
+      213: -867711531500655458
+    second: bg_teraryum_mid_29
+  - first:
+      213: -808270459423816915
+    second: bg_teraryum_mid_30
+  - first:
+      213: 8882905508109550596
+    second: bg_teraryum_mid_31
+  - first:
+      213: -8829353776045119913
+    second: bg_teraryum_mid_32
+  - first:
+      213: -805664595227814810
+    second: bg_teraryum_mid_33
+  - first:
+      213: -5716068176561391983
+    second: bg_teraryum_mid_34
+  - first:
+      213: -1587299609999423955
+    second: bg_teraryum_mid_35
+  - first:
+      213: 6170556236672163471
+    second: bg_teraryum_mid_36
+  - first:
+      213: -1409576826848679584
+    second: bg_teraryum_mid_37
+  - first:
+      213: -5071046581264229554
+    second: bg_teraryum_mid_38
+  - first:
+      213: -4429944616632774590
+    second: bg_teraryum_mid_39
+  - first:
+      213: -7880470036415996808
+    second: bg_teraryum_mid_40
+  - first:
+      213: -2770719216028410881
+    second: bg_teraryum_mid_41
+  - first:
+      213: 6266109617161685925
+    second: bg_teraryum_mid_42
+  - first:
+      213: -6828166957099572647
+    second: bg_teraryum_mid_43
+  - first:
+      213: -1618485575706044820
+    second: bg_teraryum_mid_44
+  - first:
+      213: -1560100286241621917
+    second: bg_teraryum_mid_45
+  - first:
+      213: 5372605894430024160
+    second: bg_teraryum_mid_46
+  - first:
+      213: 5248945289175616369
+    second: bg_teraryum_mid_47
+  - first:
+      213: 6686401502553524122
+    second: bg_teraryum_mid_48
+  - first:
+      213: 5480804989814537757
+    second: bg_teraryum_mid_49
+  - first:
+      213: -71398181650407059
+    second: bg_teraryum_mid_50
+  - first:
+      213: -1359772273816161830
+    second: bg_teraryum_mid_51
+  - first:
+      213: -819971697826650601
+    second: bg_teraryum_mid_52
+  - first:
+      213: 6873853986881255855
+    second: bg_teraryum_mid_53
+  - first:
+      213: 397737148303771836
+    second: bg_teraryum_mid_54
+  - first:
+      213: -1747207393113844770
+    second: bg_teraryum_mid_55
+  - first:
+      213: -9037711805948631212
+    second: bg_teraryum_mid_56
+  - first:
+      213: 7262407427642089463
+    second: bg_teraryum_mid_57
+  - first:
+      213: -2904574432151075364
+    second: bg_teraryum_mid_58
+  - first:
+      213: -1005921007473023913
+    second: bg_teraryum_mid_59
+  - first:
+      213: -5249173041893360764
+    second: bg_teraryum_mid_60
+  - first:
+      213: 8592661224113744709
+    second: bg_teraryum_mid_61
+  - first:
+      213: -2654434838403049561
+    second: bg_teraryum_mid_62
+  - first:
+      213: -8798536333363764703
+    second: bg_teraryum_mid_63
+  - first:
+      213: -2042171533060466730
+    second: bg_teraryum_mid_64
+  - first:
+      213: 3212210583199992314
+    second: bg_teraryum_mid_65
+  - first:
+      213: 7230831992351901004
+    second: bg_teraryum_mid_66
+  - first:
+      213: 7644375357370385975
+    second: bg_teraryum_mid_67
+  - first:
+      213: 1295290066287829347
+    second: bg_teraryum_mid_68
+  - first:
+      213: -1063323539529918764
+    second: bg_teraryum_mid_69
+  - first:
+      213: -3084182094424236792
+    second: bg_teraryum_mid_70
+  - first:
+      213: -7830809956171981552
+    second: bg_teraryum_mid_71
+  - first:
+      213: 2108127051901356004
+    second: bg_teraryum_mid_72
+  - first:
+      213: -821074207882399806
+    second: bg_teraryum_mid_73
+  - first:
+      213: -8812488826006345480
+    second: bg_teraryum_mid_74
+  - first:
+      213: 109551265061219235
+    second: bg_teraryum_mid_75
+  - first:
+      213: 1482616927923307638
+    second: bg_teraryum_mid_76
+  - first:
+      213: -8438273425494032904
+    second: bg_teraryum_mid_77
+  - first:
+      213: 3900886940247062321
+    second: bg_teraryum_mid_78
+  - first:
+      213: 5839504017445197951
+    second: bg_teraryum_mid_79
+  - first:
+      213: -6255666525290094933
+    second: bg_teraryum_mid_80
+  - first:
+      213: 1051647922103559301
+    second: bg_teraryum_mid_81
+  - first:
+      213: -1061402938446079583
+    second: bg_teraryum_mid_82
+  - first:
+      213: -4852121950330277089
+    second: bg_teraryum_mid_83
+  - first:
+      213: 5700674645094733244
+    second: bg_teraryum_mid_84
+  - first:
+      213: -6716898716753749569
+    second: bg_teraryum_mid_85
+  - first:
+      213: -9016081256043294734
+    second: bg_teraryum_mid_86
+  - first:
+      213: -348759464829877656
+    second: bg_teraryum_mid_87
+  - first:
+      213: 7097075394673271931
+    second: bg_teraryum_mid_88
+  - first:
+      213: -726271131850546734
+    second: bg_teraryum_mid_89
+  - first:
+      213: -3653494041958090517
+    second: bg_teraryum_mid_90
+  - first:
+      213: -8690789737600267541
+    second: bg_teraryum_mid_91
+  - first:
+      213: -5833185254857504653
+    second: bg_teraryum_mid_92
+  - first:
+      213: -2550420862823716552
+    second: bg_teraryum_mid_93
+  - first:
+      213: -4495445978121823564
+    second: bg_teraryum_mid_94
+  - first:
+      213: -192950155374810544
+    second: bg_teraryum_mid_95
+  - first:
+      213: 2033380628617380520
+    second: bg_teraryum_mid_96
+  - first:
+      213: 7481961883036489297
+    second: bg_teraryum_mid_97
+  - first:
+      213: -7434569982014943994
+    second: bg_teraryum_mid_98
+  - first:
+      213: -186761509922146888
+    second: bg_teraryum_mid_99
+  - first:
+      213: 4112472367636897764
+    second: bg_teraryum_mid_100
+  - first:
+      213: 6051116056709849932
+    second: bg_teraryum_mid_101
+  - first:
+      213: 6196009726717340676
+    second: bg_teraryum_mid_102
+  - first:
+      213: -5099067373272068728
+    second: bg_teraryum_mid_103
+  - first:
+      213: -4222516403790588827
+    second: bg_teraryum_mid_104
+  - first:
+      213: 7203773080477291136
+    second: bg_teraryum_mid_105
+  - first:
+      213: -5031733899933157781
+    second: bg_teraryum_mid_106
+  - first:
+      213: -3945417633117334988
+    second: bg_teraryum_mid_107
+  - first:
+      213: -371526562564721140
+    second: bg_teraryum_mid_108
+  - first:
+      213: -572452099735359737
+    second: bg_teraryum_mid_109
+  - first:
+      213: 8732974666238921300
+    second: bg_teraryum_mid_110
+  - first:
+      213: -7578453923306462095
+    second: bg_teraryum_mid_111
+  - first:
+      213: -3481058645294829062
+    second: bg_teraryum_mid_112
+  - first:
+      213: 8103797007501288977
+    second: bg_teraryum_mid_113
+  - first:
+      213: 8346953726105839497
+    second: bg_teraryum_mid_114
+  - first:
+      213: -8666323435767239873
+    second: bg_teraryum_mid_115
+  - first:
+      213: 8217258283104695244
+    second: bg_teraryum_mid_116
+  - first:
+      213: -3999139304407803064
+    second: bg_teraryum_mid_117
+  - first:
+      213: -5008393085833134500
+    second: bg_teraryum_mid_118
+  - first:
+      213: -5328513879141121894
+    second: bg_teraryum_mid_119
+  - first:
+      213: -8596445663770228868
+    second: bg_teraryum_mid_120
+  - first:
+      213: 7002019545793450627
+    second: bg_teraryum_mid_121
+  - first:
+      213: -219316353822835365
+    second: bg_teraryum_mid_122
+  - first:
+      213: 3863251775519973388
+    second: bg_teraryum_mid_123
+  - first:
+      213: 8915837429131950507
+    second: bg_teraryum_mid_124
+  - first:
+      213: 5642921317038649998
+    second: bg_teraryum_mid_125
+  - first:
+      213: 4874836846545570070
+    second: bg_teraryum_mid_126
+  - first:
+      213: 2386681928931947487
+    second: bg_teraryum_mid_127
+  - first:
+      213: 2402903608874751041
+    second: bg_teraryum_mid_128
+  - first:
+      213: 5716460133936643422
+    second: bg_teraryum_mid_129
+  - first:
+      213: -1537147205097478637
+    second: bg_teraryum_mid_130
+  - first:
+      213: 3541083479781171487
+    second: bg_teraryum_mid_131
+  - first:
+      213: -2079122713827043158
+    second: bg_teraryum_mid_132
+  - first:
+      213: -7970301765659928700
+    second: bg_teraryum_mid_133
+  - first:
+      213: 3433113144198922159
+    second: bg_teraryum_mid_134
+  - first:
+      213: 8484048483350060472
+    second: bg_teraryum_mid_135
+  - first:
+      213: -5525325571881206852
+    second: bg_teraryum_mid_136
+  - first:
+      213: 1429053823387715804
+    second: bg_teraryum_mid_137
+  - first:
+      213: -1215305702059967098
+    second: bg_teraryum_mid_138
+  - first:
+      213: -7866510793336232777
+    second: bg_teraryum_mid_139
+  - first:
+      213: 4448425492280237630
+    second: bg_teraryum_mid_140
+  - first:
+      213: 6927719908421917179
+    second: bg_teraryum_mid_141
+  - first:
+      213: 3839604660512881933
+    second: bg_teraryum_mid_142
+  - first:
+      213: -456163657209698813
+    second: bg_teraryum_mid_143
+  - first:
+      213: 5700326466972686395
+    second: bg_teraryum_mid_144
+  - first:
+      213: -8187173891386265501
+    second: bg_teraryum_mid_145
+  - first:
+      213: -4488360328250037303
+    second: bg_teraryum_mid_146
+  - first:
+      213: -6247341620780430186
+    second: bg_teraryum_mid_147
+  - first:
+      213: -8331700068334756801
+    second: bg_teraryum_mid_148
+  - first:
+      213: 4238826217082531065
+    second: bg_teraryum_mid_149
+  - first:
+      213: -8210031173741945463
+    second: bg_teraryum_mid_150
+  - first:
+      213: 7661763114133237811
+    second: bg_teraryum_mid_151
+  - first:
+      213: -5102979311094162420
+    second: bg_teraryum_mid_152
+  - first:
+      213: -3843636123555116256
+    second: bg_teraryum_mid_153
+  - first:
+      213: -3889774786215569202
+    second: bg_teraryum_mid_154
+  - first:
+      213: -659626839179313725
+    second: bg_teraryum_mid_155
+  - first:
+      213: 2987127552834633178
+    second: bg_teraryum_mid_156
+  - first:
+      213: -6824948471529562836
+    second: bg_teraryum_mid_157
+  - first:
+      213: 7315353730499173860
+    second: bg_teraryum_mid_158
+  - first:
+      213: 3174710733329716511
+    second: bg_teraryum_mid_159
+  - first:
+      213: 7600077342821935086
+    second: bg_teraryum_mid_160
+  - first:
+      213: -5612445846589925648
+    second: bg_teraryum_mid_161
+  - first:
+      213: 6927300347384235675
+    second: bg_teraryum_mid_162
+  - first:
+      213: 1322421708554391222
+    second: bg_teraryum_mid_163
+  - first:
+      213: -6290235195109986143
+    second: bg_teraryum_mid_164
+  - first:
+      213: -6281669214309134557
+    second: bg_teraryum_mid_165
+  - first:
+      213: -7193803272126576500
+    second: bg_teraryum_mid_166
+  - first:
+      213: 6165447347939616488
+    second: bg_teraryum_mid_167
+  - first:
+      213: 535122999657512951
+    second: bg_teraryum_mid_168
+  - first:
+      213: 10343080982437994
+    second: bg_teraryum_mid_169
+  - first:
+      213: 8836537976420053836
+    second: bg_teraryum_mid_170
+  - first:
+      213: -7086371638285007234
+    second: bg_teraryum_mid_171
+  - first:
+      213: 3111936638244415507
+    second: bg_teraryum_mid_172
+  - first:
+      213: 3172759295690392967
+    second: bg_teraryum_mid_173
+  - first:
+      213: -2732424804049662596
+    second: bg_teraryum_mid_174
+  - first:
+      213: -5074672289030178336
+    second: bg_teraryum_mid_175
+  - first:
+      213: 1179337737744248166
+    second: bg_teraryum_mid_176
+  - first:
+      213: -8361268951187548506
+    second: bg_teraryum_mid_177
+  - first:
+      213: -8959101048582387624
+    second: bg_teraryum_mid_178
+  - first:
+      213: -2985050019071495349
+    second: bg_teraryum_mid_179
+  - first:
+      213: -6128660856331693917
+    second: bg_teraryum_mid_180
+  - first:
+      213: 8108582037637335351
+    second: bg_teraryum_mid_181
+  - first:
+      213: 695274879332110843
+    second: bg_teraryum_mid_182
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 1
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 9
+  spritePivot: {x: 0.5, y: 0}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: bg_teraryum_mid_0
+      rect:
+        serializedVersion: 2
+        x: 868
+        y: 242
+        width: 15
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dba72b3e4442a8ee0800000000000000
+      internalID: -1258153267600131395
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_1
+      rect:
+        serializedVersion: 2
+        x: 890
+        y: 217
+        width: 67
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2c47a6a29f419560800000000000000
+      internalID: 7318718360733568046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_2
+      rect:
+        serializedVersion: 2
+        x: 1011
+        y: 255
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e25e8555686523810800000000000000
+      internalID: 1743551140703298862
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_3
+      rect:
+        serializedVersion: 2
+        x: 1140
+        y: 234
+        width: 18
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10f0aeaf5aeb8c2a0800000000000000
+      internalID: -6716909224134570239
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_4
+      rect:
+        serializedVersion: 2
+        x: 1221
+        y: 20
+        width: 48
+        height: 239
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dec10470f40db2fc0800000000000000
+      internalID: -3518489646017274643
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_5
+      rect:
+        serializedVersion: 2
+        x: 1275
+        y: 241
+        width: 11
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f73c844fb9149d810800000000000000
+      internalID: 1790534464930628479
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_6
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 19
+        width: 240
+        height: 242
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6cd5d80e0c6133590800000000000000
+      internalID: -7695782320589152826
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_7
+      rect:
+        serializedVersion: 2
+        x: 1541
+        y: 197
+        width: 122
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d57ff068d0c696520800000000000000
+      internalID: 2695804657297520477
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_8
+      rect:
+        serializedVersion: 2
+        x: 1677
+        y: 59
+        width: 175
+        height: 198
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e751982cc8a2beda0800000000000000
+      internalID: -5914586901573462658
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_9
+      rect:
+        serializedVersion: 2
+        x: 1703
+        y: 243
+        width: 40
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28a6904b62d3f7af0800000000000000
+      internalID: -396531005746746750
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_10
+      rect:
+        serializedVersion: 2
+        x: 1730
+        y: 199
+        width: 25
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10ca9a479b0e43830800000000000000
+      internalID: 4050109052043766785
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_11
+      rect:
+        serializedVersion: 2
+        x: 1741
+        y: 256
+        width: 59
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 919ffed4d9d82df10800000000000000
+      internalID: 2293050867041958169
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_12
+      rect:
+        serializedVersion: 2
+        x: 1772
+        y: 240
+        width: 17
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11a22b38251d9e330800000000000000
+      internalID: 3740751117834922513
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_13
+      rect:
+        serializedVersion: 2
+        x: 1800
+        y: 250
+        width: 20
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 384f4b0a873db18f0800000000000000
+      internalID: -568628412886485885
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_14
+      rect:
+        serializedVersion: 2
+        x: 1857
+        y: 209
+        width: 157
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6c8d395dc7516910800000000000000
+      internalID: 1828839463166250090
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_15
+      rect:
+        serializedVersion: 2
+        x: 2020
+        y: 215
+        width: 29
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9300d80c8a71287d0800000000000000
+      internalID: -2917743595030249415
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_16
+      rect:
+        serializedVersion: 2
+        x: 2041
+        y: 181
+        width: 33
+        height: 90
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1a6c12c8ba451540800000000000000
+      internalID: 4977967120519031325
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_17
+      rect:
+        serializedVersion: 2
+        x: 2085
+        y: 234
+        width: 7
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c06ec947a3b6f3270800000000000000
+      internalID: 8232416542665270796
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_18
+      rect:
+        serializedVersion: 2
+        x: 2100
+        y: 251
+        width: 7
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4702c2571a00b9550800000000000000
+      internalID: 6168524808069587060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_19
+      rect:
+        serializedVersion: 2
+        x: 2105
+        y: 239
+        width: 17
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33b475653ee1d67d0800000000000000
+      internalID: -2923646621338612941
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_20
+      rect:
+        serializedVersion: 2
+        x: 2215
+        y: 210
+        width: 34
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a031be09c25eea990800000000000000
+      internalID: -7372703560386276598
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_21
+      rect:
+        serializedVersion: 2
+        x: 2253
+        y: 251
+        width: 38
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de7258a77a90fac40800000000000000
+      internalID: 5525645882726623213
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_22
+      rect:
+        serializedVersion: 2
+        x: 2263
+        y: 179
+        width: 29
+        height: 78
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0eea747f002f9d060800000000000000
+      internalID: 6978875183549886176
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_23
+      rect:
+        serializedVersion: 2
+        x: 2294
+        y: 255
+        width: 63
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 076640b9273975930800000000000000
+      internalID: 4131933303572031088
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_24
+      rect:
+        serializedVersion: 2
+        x: 2357
+        y: 250
+        width: 66
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 701a226e685b3a9a0800000000000000
+      internalID: -6222930669104619257
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_25
+      rect:
+        serializedVersion: 2
+        x: 2398
+        y: 229
+        width: 16
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ceb8273adb911da10800000000000000
+      internalID: 1932354017400359916
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_26
+      rect:
+        serializedVersion: 2
+        x: 2413
+        y: 148
+        width: 34
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec3b843d7e8a01570800000000000000
+      internalID: 8435427815700607950
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_27
+      rect:
+        serializedVersion: 2
+        x: 2425
+        y: 254
+        width: 27
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2e0d4bddcb477230800000000000000
+      internalID: 3636458571644603947
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_28
+      rect:
+        serializedVersion: 2
+        x: 2458
+        y: 243
+        width: 17
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e01763a0e30a1c60800000000000000
+      internalID: 7789542768839692518
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_29
+      rect:
+        serializedVersion: 2
+        x: 822
+        y: 2
+        width: 285
+        height: 250
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9ca46d95f445f3f0800000000000000
+      internalID: -867711531500655458
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_30
+      rect:
+        serializedVersion: 2
+        x: 1335
+        y: 231
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d230a9fac4278c4f0800000000000000
+      internalID: -808270459423816915
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_31
+      rect:
+        serializedVersion: 2
+        x: 2071
+        y: 208
+        width: 14
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4040b38fe7b664b70800000000000000
+      internalID: 8882905508109550596
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_32
+      rect:
+        serializedVersion: 2
+        x: 2292
+        y: 212
+        width: 84
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 756a3964585d77580800000000000000
+      internalID: -8829353776045119913
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_33
+      rect:
+        serializedVersion: 2
+        x: 2382
+        y: 219
+        width: 15
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6645659b154b1d4f0800000000000000
+      internalID: -805664595227814810
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_34
+      rect:
+        serializedVersion: 2
+        x: 2392
+        y: 243
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 196b42847427ca0b0800000000000000
+      internalID: -5716068176561391983
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_35
+      rect:
+        serializedVersion: 2
+        x: 2469
+        y: 233
+        width: 16
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d264ed12a67c8f9e0800000000000000
+      internalID: -1587299609999423955
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_36
+      rect:
+        serializedVersion: 2
+        x: 41
+        y: 227
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8e5a69443832a550800000000000000
+      internalID: 6170556236672163471
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_37
+      rect:
+        serializedVersion: 2
+        x: 1133
+        y: 227
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 069ef00285d207ce0800000000000000
+      internalID: -1409576826848679584
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_38
+      rect:
+        serializedVersion: 2
+        x: 1145
+        y: 220
+        width: 16
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4b594c700600a9b0800000000000000
+      internalID: -5071046581264229554
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_39
+      rect:
+        serializedVersion: 2
+        x: 1285
+        y: 226
+        width: 9
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24013fe87dca582c0800000000000000
+      internalID: -4429944616632774590
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_40
+      rect:
+        serializedVersion: 2
+        x: 2087
+        y: 149
+        width: 7
+        height: 85
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87c90502142f2a290800000000000000
+      internalID: -7880470036415996808
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_41
+      rect:
+        serializedVersion: 2
+        x: 2094
+        y: 187
+        width: 20
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ffb174c8d8d6c89d0800000000000000
+      internalID: -2770719216028410881
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_42
+      rect:
+        serializedVersion: 2
+        x: 2102
+        y: 234
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5abc49e5f71b5f650800000000000000
+      internalID: 6266109617161685925
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_43
+      rect:
+        serializedVersion: 2
+        x: 2479
+        y: 225
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9522507645a7d31a0800000000000000
+      internalID: -6828166957099572647
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_44
+      rect:
+        serializedVersion: 2
+        x: 21
+        y: 213
+        width: 21
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6692f9a1fbf989e0800000000000000
+      internalID: -1618485575706044820
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_45
+      rect:
+        serializedVersion: 2
+        x: 729
+        y: 16
+        width: 279
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36835903e09695ae0800000000000000
+      internalID: -1560100286241621917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_46
+      rect:
+        serializedVersion: 2
+        x: 1139
+        y: 223
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e1ebaf78945f8a40800000000000000
+      internalID: 5372605894430024160
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_47
+      rect:
+        serializedVersion: 2
+        x: 1294
+        y: 208
+        width: 10
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17bc5ce2eeff7d840800000000000000
+      internalID: 5248945289175616369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_48
+      rect:
+        serializedVersion: 2
+        x: 1331
+        y: 223
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9747519dbedacc50800000000000000
+      internalID: 6686401502553524122
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_49
+      rect:
+        serializedVersion: 2
+        x: 1415
+        y: 207
+        width: 12
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1e7515891bbf0c40800000000000000
+      internalID: 5480804989814537757
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_50
+      rect:
+        serializedVersion: 2
+        x: 1974
+        y: 209
+        width: 6
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d616e196bb7520ff0800000000000000
+      internalID: -71398181650407059
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_51
+      rect:
+        serializedVersion: 2
+        x: 2318
+        y: 169
+        width: 10
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad133c3425e112de0800000000000000
+      internalID: -1359772273816161830
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_52
+      rect:
+        serializedVersion: 2
+        x: 2469
+        y: 216
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7162b21d510ee94f0800000000000000
+      internalID: -819971697826650601
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_53
+      rect:
+        serializedVersion: 2
+        x: 2472
+        y: 194
+        width: 17
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa9b5f528c5d46f50800000000000000
+      internalID: 6873853986881255855
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_54
+      rect:
+        serializedVersion: 2
+        x: 27
+        y: 204
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb88f9e34db058500800000000000000
+      internalID: 397737148303771836
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_55
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 206
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed35380122ca0c7e0800000000000000
+      internalID: -1747207393113844770
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_56
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 203
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 457e3101ff8939280800000000000000
+      internalID: -9037711805948631212
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_57
+      rect:
+        serializedVersion: 2
+        x: 650
+        y: 75
+        width: 277
+        height: 137
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ffd3cad31149c460800000000000000
+      internalID: 7262407427642089463
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_58
+      rect:
+        serializedVersion: 2
+        x: 1131
+        y: 192
+        width: 25
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd504fb61f0e0b7d0800000000000000
+      internalID: -2904574432151075364
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_59
+      rect:
+        serializedVersion: 2
+        x: 1314
+        y: 201
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 754a77d5c204a02f0800000000000000
+      internalID: -1005921007473023913
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_60
+      rect:
+        serializedVersion: 2
+        x: 1512
+        y: 207
+        width: 27
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48bb3610ee03727b0800000000000000
+      internalID: -5249173041893360764
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_61
+      rect:
+        serializedVersion: 2
+        x: 1563
+        y: 212
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54ba2928bd34f3770800000000000000
+      internalID: 8592661224113744709
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_62
+      rect:
+        serializedVersion: 2
+        x: 2376
+        y: 206
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a79099049d892bd0800000000000000
+      internalID: -2654434838403049561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_63
+      rect:
+        serializedVersion: 2
+        x: 2378
+        y: 196
+        width: 15
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1222c7a42d155e580800000000000000
+      internalID: -8798536333363764703
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_64
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 447
+        height: 199
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d714818fcfb8a3e0800000000000000
+      internalID: -2042171533060466730
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_65
+      rect:
+        serializedVersion: 2
+        x: 20
+        y: 190
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af9c263a180149c20800000000000000
+      internalID: 3212210583199992314
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_66
+      rect:
+        serializedVersion: 2
+        x: 1225
+        y: 197
+        width: 26
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c454aaee263195460800000000000000
+      internalID: 7230831992351901004
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_67
+      rect:
+        serializedVersion: 2
+        x: 1233
+        y: 23
+        width: 75
+        height: 182
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 736cfc9c2e6461a60800000000000000
+      internalID: 7644375357370385975
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_68
+      rect:
+        serializedVersion: 2
+        x: 1323
+        y: 199
+        width: 117
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 361ad2ad37bc9f110800000000000000
+      internalID: 1295290066287829347
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_69
+      rect:
+        serializedVersion: 2
+        x: 1657
+        y: 12
+        width: 148
+        height: 187
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d61201efd05e31f0800000000000000
+      internalID: -1063323539529918764
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_70
+      rect:
+        serializedVersion: 2
+        x: 1835
+        y: 55
+        width: 33
+        height: 147
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80d193fc9b8c235d0800000000000000
+      internalID: -3084182094424236792
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_71
+      rect:
+        serializedVersion: 2
+        x: 2391
+        y: 183
+        width: 13
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01dd6c295df535390800000000000000
+      internalID: -7830809956171981552
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_72
+      rect:
+        serializedVersion: 2
+        x: 1133
+        y: 162
+        width: 21
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e7c8f56262914d10800000000000000
+      internalID: 2108127051901356004
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_73
+      rect:
+        serializedVersion: 2
+        x: 1379
+        y: 34
+        width: 6
+        height: 163
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2cf2fe0bb55fa94f0800000000000000
+      internalID: -821074207882399806
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_74
+      rect:
+        serializedVersion: 2
+        x: 1792
+        y: 53
+        width: 21
+        height: 137
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f8eac27a10c3b580800000000000000
+      internalID: -8812488826006345480
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_75
+      rect:
+        serializedVersion: 2
+        x: 2377
+        y: 182
+        width: 14
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ab2bae8b44358100800000000000000
+      internalID: 109551265061219235
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_76
+      rect:
+        serializedVersion: 2
+        x: 2478
+        y: 188
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67489de9d30539410800000000000000
+      internalID: 1482616927923307638
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_77
+      rect:
+        serializedVersion: 2
+        x: 2267
+        y: 136
+        width: 16
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8fd3fc3070b35ea80800000000000000
+      internalID: -8438273425494032904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_78
+      rect:
+        serializedVersion: 2
+        x: 2276
+        y: 164
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 137f26e110cb22630800000000000000
+      internalID: 3900886940247062321
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_79
+      rect:
+        serializedVersion: 2
+        x: 2377
+        y: 172
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f78994007f51a0150800000000000000
+      internalID: 5839504017445197951
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_80
+      rect:
+        serializedVersion: 2
+        x: 2383
+        y: 156
+        width: 11
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bae18ce60786f29a0800000000000000
+      internalID: -6255666525290094933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_81
+      rect:
+        serializedVersion: 2
+        x: 2387
+        y: 174
+        width: 11
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 584a2c99634389e00800000000000000
+      internalID: 1051647922103559301
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_82
+      rect:
+        serializedVersion: 2
+        x: 1140
+        y: 149
+        width: 22
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a99d5aa6a32541f0800000000000000
+      internalID: -1061402938446079583
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_83
+      rect:
+        serializedVersion: 2
+        x: 1793
+        y: 146
+        width: 7
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1330b73bccc9acb0800000000000000
+      internalID: -4852121950330277089
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_84
+      rect:
+        serializedVersion: 2
+        x: 1796
+        y: 166
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb592f0e26ddc1f40800000000000000
+      internalID: 5700674645094733244
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_85
+      rect:
+        serializedVersion: 2
+        x: 1868
+        y: 37
+        width: 165
+        height: 136
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb99d9b6438c8c2a0800000000000000
+      internalID: -6716898716753749569
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_86
+      rect:
+        serializedVersion: 2
+        x: 1128
+        y: 127
+        width: 23
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ff4b7bedd170e280800000000000000
+      internalID: -9016081256043294734
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_87
+      rect:
+        serializedVersion: 2
+        x: 1148
+        y: 138
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86282c25d15f82bf0800000000000000
+      internalID: -348759464829877656
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_88
+      rect:
+        serializedVersion: 2
+        x: 1862
+        y: 135
+        width: 8
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b746aa33870ed7260800000000000000
+      internalID: 7097075394673271931
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_89
+      rect:
+        serializedVersion: 2
+        x: 2052
+        y: 54
+        width: 117
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d16d67e044cbe5f0800000000000000
+      internalID: -726271131850546734
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_90
+      rect:
+        serializedVersion: 2
+        x: 2159
+        y: 149
+        width: 13
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be8f410a68e2c4dc0800000000000000
+      internalID: -3653494041958090517
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_91
+      rect:
+        serializedVersion: 2
+        x: 2321
+        y: 144
+        width: 16
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: beac9b887cc146780800000000000000
+      internalID: -8690789737600267541
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_92
+      rect:
+        serializedVersion: 2
+        x: 2433
+        y: 113
+        width: 14
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3780c2f8aec5c0fa0800000000000000
+      internalID: -5833185254857504653
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_93
+      rect:
+        serializedVersion: 2
+        x: 1520
+        y: 135
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 839a5abecb51b9cd0800000000000000
+      internalID: -2550420862823716552
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_94
+      rect:
+        serializedVersion: 2
+        x: 2285
+        y: 16
+        width: 82
+        height: 132
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ba171763b7fc91c0800000000000000
+      internalID: -4495445978121823564
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_95
+      rect:
+        serializedVersion: 2
+        x: 2430
+        y: 141
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05a27812bd0825df0800000000000000
+      internalID: -192950155374810544
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_96
+      rect:
+        serializedVersion: 2
+        x: 565
+        y: 90
+        width: 40
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a246ed88e4083c10800000000000000
+      internalID: 2033380628617380520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_97
+      rect:
+        serializedVersion: 2
+        x: 1114
+        y: 80
+        width: 49
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 156176501b445d760800000000000000
+      internalID: 7481961883036489297
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_98
+      rect:
+        serializedVersion: 2
+        x: 1232
+        y: 73
+        width: 32
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60d873ccdf913d890800000000000000
+      internalID: -7434569982014943994
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_99
+      rect:
+        serializedVersion: 2
+        x: 1521
+        y: 117
+        width: 20
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b5ff5f656d786df0800000000000000
+      internalID: -186761509922146888
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_100
+      rect:
+        serializedVersion: 2
+        x: 1561
+        y: 91
+        width: 21
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ef5b9d54df621930800000000000000
+      internalID: 4112472367636897764
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_101
+      rect:
+        serializedVersion: 2
+        x: 1582
+        y: 110
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c436ade4ef1e9f350800000000000000
+      internalID: 6051116056709849932
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_102
+      rect:
+        serializedVersion: 2
+        x: 1593
+        y: 112
+        width: 27
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40c2ad1c406acf550800000000000000
+      internalID: 6196009726717340676
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_103
+      rect:
+        serializedVersion: 2
+        x: 1654
+        y: 87
+        width: 24
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88d85527d397c39b0800000000000000
+      internalID: -5099067373272068728
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_104
+      rect:
+        serializedVersion: 2
+        x: 1776
+        y: 96
+        width: 25
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5645dcdd3bb9665c0800000000000000
+      internalID: -4222516403790588827
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_105
+      rect:
+        serializedVersion: 2
+        x: 1810
+        y: 113
+        width: 8
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 082de501371f8f360800000000000000
+      internalID: 7203773080477291136
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_106
+      rect:
+        serializedVersion: 2
+        x: 1821
+        y: 115
+        width: 6
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6671326da0bb2ab0800000000000000
+      internalID: -5031733899933157781
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_107
+      rect:
+        serializedVersion: 2
+        x: 2268
+        y: 119
+        width: 10
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4329a7ff09f0f39c0800000000000000
+      internalID: -3945417633117334988
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_108
+      rect:
+        serializedVersion: 2
+        x: 1516
+        y: 93
+        width: 28
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0635bd4f8218daf0800000000000000
+      internalID: -371526562564721140
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_109
+      rect:
+        serializedVersion: 2
+        x: 1541
+        y: 110
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70fe85829dd3e08f0800000000000000
+      internalID: -572452099735359737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_110
+      rect:
+        serializedVersion: 2
+        x: 1581
+        y: 69
+        width: 36
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45a08ad8032c13970800000000000000
+      internalID: 8732974666238921300
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_111
+      rect:
+        serializedVersion: 2
+        x: 1612
+        y: 21
+        width: 51
+        height: 91
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17427a22f4ce3d690800000000000000
+      internalID: -7578453923306462095
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_112
+      rect:
+        serializedVersion: 2
+        x: 423
+        y: 94
+        width: 39
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af136e40b9bc0bfc0800000000000000
+      internalID: -3481058645294829062
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_113
+      rect:
+        serializedVersion: 2
+        x: 473
+        y: 42
+        width: 179
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 116ecfb4178767070800000000000000
+      internalID: 8103797007501288977
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_114
+      rect:
+        serializedVersion: 2
+        x: 604
+        y: 86
+        width: 14
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9876929903656d370800000000000000
+      internalID: 8346953726105839497
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_115
+      rect:
+        serializedVersion: 2
+        x: 639
+        y: 89
+        width: 8
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3b637650c80bb780800000000000000
+      internalID: -8666323435767239873
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_116
+      rect:
+        serializedVersion: 2
+        x: 1151
+        y: 89
+        width: 13
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc377102fd0990270800000000000000
+      internalID: 8217258283104695244
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_117
+      rect:
+        serializedVersion: 2
+        x: 1512
+        y: 96
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84b5871bdf33088c0800000000000000
+      internalID: -3999139304407803064
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_118
+      rect:
+        serializedVersion: 2
+        x: 1531
+        y: 70
+        width: 29
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5eb467260d9e7ab0800000000000000
+      internalID: -5008393085833134500
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_119
+      rect:
+        serializedVersion: 2
+        x: 1549
+        y: 0
+        width: 90
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a900e0dcbd05d06b0800000000000000
+      internalID: -5328513879141121894
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_120
+      rect:
+        serializedVersion: 2
+        x: 1810
+        y: 80
+        width: 17
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c774708f63a43b880800000000000000
+      internalID: -8596445663770228868
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_121
+      rect:
+        serializedVersion: 2
+        x: 2240
+        y: 77
+        width: 26
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3825c59bdab2c2160800000000000000
+      internalID: 7002019545793450627
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_122
+      rect:
+        serializedVersion: 2
+        x: 2373
+        y: 4
+        width: 64
+        height: 100
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5db4fc20f4d4fcf0800000000000000
+      internalID: -219316353822835365
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_123
+      rect:
+        serializedVersion: 2
+        x: 1113
+        y: 52
+        width: 28
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c00e3cd75070d9530800000000000000
+      internalID: 3863251775519973388
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_124
+      rect:
+        serializedVersion: 2
+        x: 1520
+        y: 74
+        width: 8
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba9ba8657ea6bbb70800000000000000
+      internalID: 8915837429131950507
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_125
+      rect:
+        serializedVersion: 2
+        x: 2025
+        y: 85
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8271955a0faf4e40800000000000000
+      internalID: 5642921317038649998
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_126
+      rect:
+        serializedVersion: 2
+        x: 2205
+        y: 0
+        width: 77
+        height: 88
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6198550b846e6a340800000000000000
+      internalID: 4874836846545570070
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_127
+      rect:
+        serializedVersion: 2
+        x: 402
+        y: 50
+        width: 72
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd335d5b1923f1120800000000000000
+      internalID: 2386681928931947487
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_128
+      rect:
+        serializedVersion: 2
+        x: 669
+        y: 44
+        width: 137
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 144db74e914d85120800000000000000
+      internalID: 2402903608874751041
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_129
+      rect:
+        serializedVersion: 2
+        x: 1135
+        y: 21
+        width: 26
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5db9f76432f45f40800000000000000
+      internalID: 5716460133936643422
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_130
+      rect:
+        serializedVersion: 2
+        x: 1145
+        y: 73
+        width: 15
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3162ea8d2c4faaae0800000000000000
+      internalID: -1537147205097478637
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_131
+      rect:
+        serializedVersion: 2
+        x: 1495
+        y: 70
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f116c54d9a4742130800000000000000
+      internalID: 3541083479781171487
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_132
+      rect:
+        serializedVersion: 2
+        x: 1810
+        y: 65
+        width: 10
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa894ed48e87523e0800000000000000
+      internalID: -2079122713827043158
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_133
+      rect:
+        serializedVersion: 2
+        x: 2133
+        y: 47
+        width: 48
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 487db29c5ccc36190800000000000000
+      internalID: -7970301765659928700
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_134
+      rect:
+        serializedVersion: 2
+        x: 1490
+        y: 54
+        width: 6
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: faf73b9173ed4af20800000000000000
+      internalID: 3433113144198922159
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_135
+      rect:
+        serializedVersion: 2
+        x: 1499
+        y: 49
+        width: 14
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8bd954b25256db570800000000000000
+      internalID: 8484048483350060472
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_136
+      rect:
+        serializedVersion: 2
+        x: 1508
+        y: 57
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cbb73a3baa91253b0800000000000000
+      internalID: -5525325571881206852
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_137
+      rect:
+        serializedVersion: 2
+        x: 1522
+        y: 63
+        width: 12
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd840f381e405d310800000000000000
+      internalID: 1429053823387715804
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_138
+      rect:
+        serializedVersion: 2
+        x: 1865
+        y: 49
+        width: 11
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68d753727ed522fe0800000000000000
+      internalID: -1215305702059967098
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_139
+      rect:
+        serializedVersion: 2
+        x: 2046
+        y: 52
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b4ea6dac1a84d290800000000000000
+      internalID: -7866510793336232777
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_140
+      rect:
+        serializedVersion: 2
+        x: 314
+        y: 13
+        width: 145
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3ed72d9a6bfbbd30800000000000000
+      internalID: 4448425492280237630
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_141
+      rect:
+        serializedVersion: 2
+        x: 577
+        y: 48
+        width: 16
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf9d3e45d84342060800000000000000
+      internalID: 6927719908421917179
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_142
+      rect:
+        serializedVersion: 2
+        x: 1100
+        y: 0
+        width: 63
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0dfdcb7814094530800000000000000
+      internalID: 3839604660512881933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_143
+      rect:
+        serializedVersion: 2
+        x: 1244
+        y: 26
+        width: 22
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 306a29412916ba9f0800000000000000
+      internalID: -456163657209698813
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_144
+      rect:
+        serializedVersion: 2
+        x: 1515
+        y: 30
+        width: 25
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b381aa758b0ab1f40800000000000000
+      internalID: 5700326466972686395
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_145
+      rect:
+        serializedVersion: 2
+        x: 1811
+        y: 55
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 360b19929b0516e80800000000000000
+      internalID: -8187173891386265501
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_146
+      rect:
+        serializedVersion: 2
+        x: 1877
+        y: 32
+        width: 11
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9cb63b2df0426b1c0800000000000000
+      internalID: -4488360328250037303
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_147
+      rect:
+        serializedVersion: 2
+        x: 1911
+        y: 0
+        width: 123
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69c8ede45ebfc49a0800000000000000
+      internalID: -6247341620780430186
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_148
+      rect:
+        serializedVersion: 2
+        x: 2028
+        y: 0
+        width: 112
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3c1fcb5eeadf5c80800000000000000
+      internalID: -8331700068334756801
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_149
+      rect:
+        serializedVersion: 2
+        x: 2120
+        y: 47
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9fc21d57cf553da30800000000000000
+      internalID: 4238826217082531065
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_150
+      rect:
+        serializedVersion: 2
+        x: 518
+        y: 13
+        width: 45
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98d5a36652c101e80800000000000000
+      internalID: -8210031173741945463
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_151
+      rect:
+        serializedVersion: 2
+        x: 679
+        y: 0
+        width: 53
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3303a1365fc045a60800000000000000
+      internalID: 7661763114133237811
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_152
+      rect:
+        serializedVersion: 2
+        x: 727
+        y: 0
+        width: 142
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0c90127a539e29b0800000000000000
+      internalID: -5102979311094162420
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_153
+      rect:
+        serializedVersion: 2
+        x: 1232
+        y: 29
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02b43a16f49a8aac0800000000000000
+      internalID: -3843636123555116256
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_154
+      rect:
+        serializedVersion: 2
+        x: 1477
+        y: 26
+        width: 11
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec8995bd07eb40ac0800000000000000
+      internalID: -3889774786215569202
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_155
+      rect:
+        serializedVersion: 2
+        x: 1511
+        y: 30
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3cd376672e888d6f0800000000000000
+      internalID: -659626839179313725
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_156
+      rect:
+        serializedVersion: 2
+        x: 1534
+        y: 37
+        width: 13
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: add7d7dcea8647920800000000000000
+      internalID: 2987127552834633178
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_157
+      rect:
+        serializedVersion: 2
+        x: 1890
+        y: 30
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2d92287689e841a0800000000000000
+      internalID: -6824948471529562836
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_158
+      rect:
+        serializedVersion: 2
+        x: 1910
+        y: 32
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ed5bb0a57b558560800000000000000
+      internalID: 7315353730499173860
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_159
+      rect:
+        serializedVersion: 2
+        x: 2141
+        y: 28
+        width: 28
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f15dcb47796de0c20800000000000000
+      internalID: 3174710733329716511
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_160
+      rect:
+        serializedVersion: 2
+        x: 2193
+        y: 22
+        width: 36
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee7656c8316e87960800000000000000
+      internalID: 7600077342821935086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_161
+      rect:
+        serializedVersion: 2
+        x: 424
+        y: 0
+        width: 125
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f614e01d369c12b0800000000000000
+      internalID: -5612445846589925648
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_162
+      rect:
+        serializedVersion: 2
+        x: 505
+        y: 19
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b96074aa6f6b22060800000000000000
+      internalID: 6927300347384235675
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_163
+      rect:
+        serializedVersion: 2
+        x: 570
+        y: 10
+        width: 127
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6be46a5998f2a5210800000000000000
+      internalID: 1322421708554391222
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_164
+      rect:
+        serializedVersion: 2
+        x: 1528
+        y: 17
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a03fc9ca6894b8a0800000000000000
+      internalID: -6290235195109986143
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_165
+      rect:
+        serializedVersion: 2
+        x: 1535
+        y: 22
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32fc89c912703d8a0800000000000000
+      internalID: -6281669214309134557
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_166
+      rect:
+        serializedVersion: 2
+        x: 1544
+        y: 20
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c884ad4d90a7a2c90800000000000000
+      internalID: -7193803272126576500
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_167
+      rect:
+        serializedVersion: 2
+        x: 1666
+        y: 2
+        width: 56
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e6a05f62b1109550800000000000000
+      internalID: 6165447347939616488
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_168
+      rect:
+        serializedVersion: 2
+        x: 558
+        y: 8
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ff3ab178832d6700800000000000000
+      internalID: 535122999657512951
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_169
+      rect:
+        serializedVersion: 2
+        x: 562
+        y: 0
+        width: 107
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6067d33afeb42000800000000000000
+      internalID: 10343080982437994
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_170
+      rect:
+        serializedVersion: 2
+        x: 833
+        y: 0
+        width: 126
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4334c8b870b1aa70800000000000000
+      internalID: 8836537976420053836
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_171
+      rect:
+        serializedVersion: 2
+        x: 957
+        y: 0
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e768e994a8628ad90800000000000000
+      internalID: -7086371638285007234
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_172
+      rect:
+        serializedVersion: 2
+        x: 967
+        y: 0
+        width: 34
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 318e41e72e1df2b20800000000000000
+      internalID: 3111936638244415507
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_173
+      rect:
+        serializedVersion: 2
+        x: 998
+        y: 0
+        width: 24
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 785c179f4c7e70c20800000000000000
+      internalID: 3172759295690392967
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_174
+      rect:
+        serializedVersion: 2
+        x: 1022
+        y: 0
+        width: 27
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7d47232e1a741ad0800000000000000
+      internalID: -2732424804049662596
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_175
+      rect:
+        serializedVersion: 2
+        x: 1150
+        y: 4
+        width: 11
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e976dc90742399b0800000000000000
+      internalID: -5074672289030178336
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_176
+      rect:
+        serializedVersion: 2
+        x: 1642
+        y: 4
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66d65709c69dd5010800000000000000
+      internalID: 1179337737744248166
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_177
+      rect:
+        serializedVersion: 2
+        x: 2286
+        y: 1
+        width: 47
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a696f4503ec6fb80800000000000000
+      internalID: -8361268951187548506
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_178
+      rect:
+        serializedVersion: 2
+        x: 2337
+        y: 4
+        width: 32
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 858ca6c4011eaa380800000000000000
+      internalID: -8959101048582387624
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_179
+      rect:
+        serializedVersion: 2
+        x: 2431
+        y: 2
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b437878b2d8f296d0800000000000000
+      internalID: -2985050019071495349
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_180
+      rect:
+        serializedVersion: 2
+        x: 677
+        y: 0
+        width: 6
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a012851c6f92faa0800000000000000
+      internalID: -6128660856331693917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_181
+      rect:
+        serializedVersion: 2
+        x: 1057
+        y: 0
+        width: 12
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7398c71f668778070800000000000000
+      internalID: 8108582037637335351
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_teraryum_mid_182
+      rect:
+        serializedVersion: 2
+        x: 1084
+        y: 0
+        width: 16
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf1d7dba1dc16a900800000000000000
+      internalID: 695274879332110843
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      bg_teraryum_mid_0: -1258153267600131395
+      bg_teraryum_mid_1: 7318718360733568046
+      bg_teraryum_mid_10: 4050109052043766785
+      bg_teraryum_mid_100: 4112472367636897764
+      bg_teraryum_mid_101: 6051116056709849932
+      bg_teraryum_mid_102: 6196009726717340676
+      bg_teraryum_mid_103: -5099067373272068728
+      bg_teraryum_mid_104: -4222516403790588827
+      bg_teraryum_mid_105: 7203773080477291136
+      bg_teraryum_mid_106: -5031733899933157781
+      bg_teraryum_mid_107: -3945417633117334988
+      bg_teraryum_mid_108: -371526562564721140
+      bg_teraryum_mid_109: -572452099735359737
+      bg_teraryum_mid_11: 2293050867041958169
+      bg_teraryum_mid_110: 8732974666238921300
+      bg_teraryum_mid_111: -7578453923306462095
+      bg_teraryum_mid_112: -3481058645294829062
+      bg_teraryum_mid_113: 8103797007501288977
+      bg_teraryum_mid_114: 8346953726105839497
+      bg_teraryum_mid_115: -8666323435767239873
+      bg_teraryum_mid_116: 8217258283104695244
+      bg_teraryum_mid_117: -3999139304407803064
+      bg_teraryum_mid_118: -5008393085833134500
+      bg_teraryum_mid_119: -5328513879141121894
+      bg_teraryum_mid_12: 3740751117834922513
+      bg_teraryum_mid_120: -8596445663770228868
+      bg_teraryum_mid_121: 7002019545793450627
+      bg_teraryum_mid_122: -219316353822835365
+      bg_teraryum_mid_123: 3863251775519973388
+      bg_teraryum_mid_124: 8915837429131950507
+      bg_teraryum_mid_125: 5642921317038649998
+      bg_teraryum_mid_126: 4874836846545570070
+      bg_teraryum_mid_127: 2386681928931947487
+      bg_teraryum_mid_128: 2402903608874751041
+      bg_teraryum_mid_129: 5716460133936643422
+      bg_teraryum_mid_13: -568628412886485885
+      bg_teraryum_mid_130: -1537147205097478637
+      bg_teraryum_mid_131: 3541083479781171487
+      bg_teraryum_mid_132: -2079122713827043158
+      bg_teraryum_mid_133: -7970301765659928700
+      bg_teraryum_mid_134: 3433113144198922159
+      bg_teraryum_mid_135: 8484048483350060472
+      bg_teraryum_mid_136: -5525325571881206852
+      bg_teraryum_mid_137: 1429053823387715804
+      bg_teraryum_mid_138: -1215305702059967098
+      bg_teraryum_mid_139: -7866510793336232777
+      bg_teraryum_mid_14: 1828839463166250090
+      bg_teraryum_mid_140: 4448425492280237630
+      bg_teraryum_mid_141: 6927719908421917179
+      bg_teraryum_mid_142: 3839604660512881933
+      bg_teraryum_mid_143: -456163657209698813
+      bg_teraryum_mid_144: 5700326466972686395
+      bg_teraryum_mid_145: -8187173891386265501
+      bg_teraryum_mid_146: -4488360328250037303
+      bg_teraryum_mid_147: -6247341620780430186
+      bg_teraryum_mid_148: -8331700068334756801
+      bg_teraryum_mid_149: 4238826217082531065
+      bg_teraryum_mid_15: -2917743595030249415
+      bg_teraryum_mid_150: -8210031173741945463
+      bg_teraryum_mid_151: 7661763114133237811
+      bg_teraryum_mid_152: -5102979311094162420
+      bg_teraryum_mid_153: -3843636123555116256
+      bg_teraryum_mid_154: -3889774786215569202
+      bg_teraryum_mid_155: -659626839179313725
+      bg_teraryum_mid_156: 2987127552834633178
+      bg_teraryum_mid_157: -6824948471529562836
+      bg_teraryum_mid_158: 7315353730499173860
+      bg_teraryum_mid_159: 3174710733329716511
+      bg_teraryum_mid_16: 4977967120519031325
+      bg_teraryum_mid_160: 7600077342821935086
+      bg_teraryum_mid_161: -5612445846589925648
+      bg_teraryum_mid_162: 6927300347384235675
+      bg_teraryum_mid_163: 1322421708554391222
+      bg_teraryum_mid_164: -6290235195109986143
+      bg_teraryum_mid_165: -6281669214309134557
+      bg_teraryum_mid_166: -7193803272126576500
+      bg_teraryum_mid_167: 6165447347939616488
+      bg_teraryum_mid_168: 535122999657512951
+      bg_teraryum_mid_169: 10343080982437994
+      bg_teraryum_mid_17: 8232416542665270796
+      bg_teraryum_mid_170: 8836537976420053836
+      bg_teraryum_mid_171: -7086371638285007234
+      bg_teraryum_mid_172: 3111936638244415507
+      bg_teraryum_mid_173: 3172759295690392967
+      bg_teraryum_mid_174: -2732424804049662596
+      bg_teraryum_mid_175: -5074672289030178336
+      bg_teraryum_mid_176: 1179337737744248166
+      bg_teraryum_mid_177: -8361268951187548506
+      bg_teraryum_mid_178: -8959101048582387624
+      bg_teraryum_mid_179: -2985050019071495349
+      bg_teraryum_mid_18: 6168524808069587060
+      bg_teraryum_mid_180: -6128660856331693917
+      bg_teraryum_mid_181: 8108582037637335351
+      bg_teraryum_mid_182: 695274879332110843
+      bg_teraryum_mid_19: -2923646621338612941
+      bg_teraryum_mid_2: 1743551140703298862
+      bg_teraryum_mid_20: -7372703560386276598
+      bg_teraryum_mid_21: 5525645882726623213
+      bg_teraryum_mid_22: 6978875183549886176
+      bg_teraryum_mid_23: 4131933303572031088
+      bg_teraryum_mid_24: -6222930669104619257
+      bg_teraryum_mid_25: 1932354017400359916
+      bg_teraryum_mid_26: 8435427815700607950
+      bg_teraryum_mid_27: 3636458571644603947
+      bg_teraryum_mid_28: 7789542768839692518
+      bg_teraryum_mid_29: -867711531500655458
+      bg_teraryum_mid_3: -6716909224134570239
+      bg_teraryum_mid_30: -808270459423816915
+      bg_teraryum_mid_31: 8882905508109550596
+      bg_teraryum_mid_32: -8829353776045119913
+      bg_teraryum_mid_33: -805664595227814810
+      bg_teraryum_mid_34: -5716068176561391983
+      bg_teraryum_mid_35: -1587299609999423955
+      bg_teraryum_mid_36: 6170556236672163471
+      bg_teraryum_mid_37: -1409576826848679584
+      bg_teraryum_mid_38: -5071046581264229554
+      bg_teraryum_mid_39: -4429944616632774590
+      bg_teraryum_mid_4: -3518489646017274643
+      bg_teraryum_mid_40: -7880470036415996808
+      bg_teraryum_mid_41: -2770719216028410881
+      bg_teraryum_mid_42: 6266109617161685925
+      bg_teraryum_mid_43: -6828166957099572647
+      bg_teraryum_mid_44: -1618485575706044820
+      bg_teraryum_mid_45: -1560100286241621917
+      bg_teraryum_mid_46: 5372605894430024160
+      bg_teraryum_mid_47: 5248945289175616369
+      bg_teraryum_mid_48: 6686401502553524122
+      bg_teraryum_mid_49: 5480804989814537757
+      bg_teraryum_mid_5: 1790534464930628479
+      bg_teraryum_mid_50: -71398181650407059
+      bg_teraryum_mid_51: -1359772273816161830
+      bg_teraryum_mid_52: -819971697826650601
+      bg_teraryum_mid_53: 6873853986881255855
+      bg_teraryum_mid_54: 397737148303771836
+      bg_teraryum_mid_55: -1747207393113844770
+      bg_teraryum_mid_56: -9037711805948631212
+      bg_teraryum_mid_57: 7262407427642089463
+      bg_teraryum_mid_58: -2904574432151075364
+      bg_teraryum_mid_59: -1005921007473023913
+      bg_teraryum_mid_6: -7695782320589152826
+      bg_teraryum_mid_60: -5249173041893360764
+      bg_teraryum_mid_61: 8592661224113744709
+      bg_teraryum_mid_62: -2654434838403049561
+      bg_teraryum_mid_63: -8798536333363764703
+      bg_teraryum_mid_64: -2042171533060466730
+      bg_teraryum_mid_65: 3212210583199992314
+      bg_teraryum_mid_66: 7230831992351901004
+      bg_teraryum_mid_67: 7644375357370385975
+      bg_teraryum_mid_68: 1295290066287829347
+      bg_teraryum_mid_69: -1063323539529918764
+      bg_teraryum_mid_7: 2695804657297520477
+      bg_teraryum_mid_70: -3084182094424236792
+      bg_teraryum_mid_71: -7830809956171981552
+      bg_teraryum_mid_72: 2108127051901356004
+      bg_teraryum_mid_73: -821074207882399806
+      bg_teraryum_mid_74: -8812488826006345480
+      bg_teraryum_mid_75: 109551265061219235
+      bg_teraryum_mid_76: 1482616927923307638
+      bg_teraryum_mid_77: -8438273425494032904
+      bg_teraryum_mid_78: 3900886940247062321
+      bg_teraryum_mid_79: 5839504017445197951
+      bg_teraryum_mid_8: -5914586901573462658
+      bg_teraryum_mid_80: -6255666525290094933
+      bg_teraryum_mid_81: 1051647922103559301
+      bg_teraryum_mid_82: -1061402938446079583
+      bg_teraryum_mid_83: -4852121950330277089
+      bg_teraryum_mid_84: 5700674645094733244
+      bg_teraryum_mid_85: -6716898716753749569
+      bg_teraryum_mid_86: -9016081256043294734
+      bg_teraryum_mid_87: -348759464829877656
+      bg_teraryum_mid_88: 7097075394673271931
+      bg_teraryum_mid_89: -726271131850546734
+      bg_teraryum_mid_9: -396531005746746750
+      bg_teraryum_mid_90: -3653494041958090517
+      bg_teraryum_mid_91: -8690789737600267541
+      bg_teraryum_mid_92: -5833185254857504653
+      bg_teraryum_mid_93: -2550420862823716552
+      bg_teraryum_mid_94: -4495445978121823564
+      bg_teraryum_mid_95: -192950155374810544
+      bg_teraryum_mid_96: 2033380628617380520
+      bg_teraryum_mid_97: 7481961883036489297
+      bg_teraryum_mid_98: -7434569982014943994
+      bg_teraryum_mid_99: -186761509922146888
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

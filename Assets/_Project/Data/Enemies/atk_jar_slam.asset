@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: atk_jar_slam
   m_EditorClassIdentifier: IstenmeyenMiras.Runtime::IstenmeyenMiras.AttackDefinition
   id: jar_slam
+  pattern: 0
   phases: 0100000002000000
   telegraph: 0.8
   telegraphLock: 0.3

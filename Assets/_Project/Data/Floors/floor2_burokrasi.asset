@@ -1,0 +1,128 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5e238c83aba5d574a8aaf6771fa67074, type: 3}
+  m_Name: floor2_burokrasi
+  m_EditorClassIdentifier: IstenmeyenMiras.Runtime::IstenmeyenMiras.FloorDefinition
+  floorIndex: 2
+  displayName: "Lanet B\xFCrokrasi ve Ar\u015Fiv"
+  sizeTiles: {x: 139, y: 40}
+  sceneName: 
+  tilemapPrefab: {fileID: 0}
+  sections: []
+  glyphs:
+  - glyph: F
+    enemy: {fileID: 11400000, guid: 5f7ce2185e2760346ae2c8413743d30c, type: 2}
+    hazard: {fileID: 0}
+    healPoint: 0
+    prop: {fileID: 0}
+  - glyph: Z
+    enemy: {fileID: 11400000, guid: 3d4a35884ea497f4788acd5bd205455c, type: 2}
+    hazard: {fileID: 0}
+    healPoint: 0
+    prop: {fileID: 0}
+  - glyph: I
+    enemy: {fileID: 11400000, guid: bde680bc4c7ae304286148fb531b0ac9, type: 2}
+    hazard: {fileID: 0}
+    healPoint: 0
+    prop: {fileID: 0}
+  - glyph: M
+    enemy: {fileID: 0}
+    hazard: {fileID: 11400000, guid: 712c3cdd488b26348bc9f30d0a729548, type: 2}
+    healPoint: 0
+    prop: {fileID: 0}
+  - glyph: Q
+    enemy: {fileID: 0}
+    hazard: {fileID: 11400000, guid: 0a863cc3c6953c64186fb52c0f598b75, type: 2}
+    healPoint: 0
+    prop: {fileID: 0}
+  - glyph: N
+    enemy: {fileID: 0}
+    hazard: {fileID: 0}
+    healPoint: 0
+    prop: {fileID: 0}
+  - glyph: T
+    enemy: {fileID: 0}
+    hazard: {fileID: 0}
+    healPoint: 0
+    prop: {fileID: 0}
+  dressing:
+  - sprite: {fileID: 21300000, guid: d6cd136253d53484c84747f1b328de06, type: 3}
+    every: 14
+    jitter: 6
+  - sprite: {fileID: 21300000, guid: c5f90f0ae67a8c5418ffa2fc4e15ad4d, type: 3}
+    every: 24
+    jitter: 8
+  - sprite: {fileID: 21300000, guid: 463ab34469a4d714da9de34ea5facf50, type: 3}
+    every: 30
+    jitter: 8
+  - sprite: {fileID: 21300000, guid: 682efbab6147b554ba0508e3d75adbca, type: 3}
+    every: 36
+    jitter: 10
+  bossArena:
+    x: 105
+    y: 0
+    width: 34
+    height: 18
+  bossDoor:
+    x: 105
+    y: 10
+    width: 1
+    height: 6
+  bossViewHeightTiles: 17
+  bossDefinition: {fileID: 11400000, guid: a4b8c0bfb5ac12e4c8fb8c03938cb7c9, type: 2}
+  lightRadius: 96
+  ambientBrightness: 0.15
+  lanternRadius: 48
+  witchNote:
+    speaker: 2
+    text: 
+    stageDirection: 
+    skippableUnseen: 0
+    portraitSprite: {fileID: 0}
+    panelArt: {fileID: 0}
+  dedeDialogue: {fileID: 0}
+  sliceEnd: 0
+  backgroundSprite: {fileID: 0}
+  windowBackdropSprite: {fileID: 0}
+  bannerSprite: {fileID: 0}
+  bossDoorSprite: {fileID: 0}
+  parallaxLayers:
+  - sprite: {fileID: 21300000, guid: 3d9fb93524562524ca24a4a6fb0b9e28, type: 3}
+    scroll: 0.8
+    heightPx: 128
+    yOffsetPx: 0
+    repeatYPx: 128
+    tint: {r: 1, g: 1, b: 1, a: 1}
+  - sprite: {fileID: 21300000, guid: 469febf513675f64785749bdd2d624e0, type: 3}
+    scroll: 0.35
+    heightPx: 64
+    yOffsetPx: 64
+    repeatYPx: 0
+    tint: {r: 1, g: 1, b: 1, a: 1}
+  - sprite: {fileID: 21300000, guid: 469febf513675f64785749bdd2d624e0, type: 3}
+    scroll: 0.35
+    heightPx: 64
+    yOffsetPx: 192
+    repeatYPx: 0
+    tint: {r: 1, g: 1, b: 1, a: 1}
+  - sprite: {fileID: 21300000, guid: 469febf513675f64785749bdd2d624e0, type: 3}
+    scroll: 0.35
+    heightPx: 64
+    yOffsetPx: 352
+    repeatYPx: 0
+    tint: {r: 1, g: 1, b: 1, a: 1}
+  tileTint: {r: 0.82, g: 0.84, b: 0.95, a: 1}
+  wallTileArt: {fileID: 3294311807287940388, guid: 02f3ed9cd14758442a8f4cf277071ae9, type: 3}
+  floorTileArt: {fileID: -5883451724291947454, guid: 6993cd0dfa9284043884ac158f465e8c, type: 3}
+  npcIdleClip: {fileID: 0}
+  hearthSprite: {fileID: 0}
+  samovarSprite: {fileID: 0}

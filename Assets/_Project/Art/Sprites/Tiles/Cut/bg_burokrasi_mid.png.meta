@@ -1,0 +1,6149 @@
+fileFormatVersion: 2
+guid: 469febf513675f64785749bdd2d624e0
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8140256595066012083
+    second: bg_burokrasi_mid_0
+  - first:
+      213: -6337578022197717807
+    second: bg_burokrasi_mid_1
+  - first:
+      213: -6188197366545490440
+    second: bg_burokrasi_mid_2
+  - first:
+      213: 7800690717725798354
+    second: bg_burokrasi_mid_3
+  - first:
+      213: -6720420703950469846
+    second: bg_burokrasi_mid_4
+  - first:
+      213: -1323299494834712885
+    second: bg_burokrasi_mid_5
+  - first:
+      213: -6817083196453754095
+    second: bg_burokrasi_mid_6
+  - first:
+      213: 6445467379449161965
+    second: bg_burokrasi_mid_7
+  - first:
+      213: -8869677418902493735
+    second: bg_burokrasi_mid_8
+  - first:
+      213: 2265547215997074162
+    second: bg_burokrasi_mid_9
+  - first:
+      213: 8178049004629264376
+    second: bg_burokrasi_mid_10
+  - first:
+      213: 9149285786775384358
+    second: bg_burokrasi_mid_11
+  - first:
+      213: -8290877197688242012
+    second: bg_burokrasi_mid_12
+  - first:
+      213: 8602928079895720972
+    second: bg_burokrasi_mid_13
+  - first:
+      213: -731256639893433981
+    second: bg_burokrasi_mid_14
+  - first:
+      213: -3815694797600358885
+    second: bg_burokrasi_mid_15
+  - first:
+      213: -1904863628460721289
+    second: bg_burokrasi_mid_16
+  - first:
+      213: -3074549063034693105
+    second: bg_burokrasi_mid_17
+  - first:
+      213: -8119553803323385469
+    second: bg_burokrasi_mid_18
+  - first:
+      213: -2954718575729637621
+    second: bg_burokrasi_mid_19
+  - first:
+      213: -8905857845602921018
+    second: bg_burokrasi_mid_20
+  - first:
+      213: 1765157255752147980
+    second: bg_burokrasi_mid_21
+  - first:
+      213: -4498909500626175322
+    second: bg_burokrasi_mid_22
+  - first:
+      213: 523207740466857476
+    second: bg_burokrasi_mid_23
+  - first:
+      213: -5066584561691678576
+    second: bg_burokrasi_mid_24
+  - first:
+      213: -2678069043994278635
+    second: bg_burokrasi_mid_25
+  - first:
+      213: -2696468067901746905
+    second: bg_burokrasi_mid_26
+  - first:
+      213: 1779659982544064439
+    second: bg_burokrasi_mid_27
+  - first:
+      213: 6356053688780520520
+    second: bg_burokrasi_mid_28
+  - first:
+      213: 3665109946911835324
+    second: bg_burokrasi_mid_29
+  - first:
+      213: -344706764124596053
+    second: bg_burokrasi_mid_30
+  - first:
+      213: -7044578505325678848
+    second: bg_burokrasi_mid_31
+  - first:
+      213: -201768591519088714
+    second: bg_burokrasi_mid_32
+  - first:
+      213: -7865500686924193664
+    second: bg_burokrasi_mid_33
+  - first:
+      213: 2863204600810394365
+    second: bg_burokrasi_mid_34
+  - first:
+      213: 7006359549702709490
+    second: bg_burokrasi_mid_35
+  - first:
+      213: 1041826321579112100
+    second: bg_burokrasi_mid_36
+  - first:
+      213: -6774037984181206072
+    second: bg_burokrasi_mid_37
+  - first:
+      213: -5112247585840058433
+    second: bg_burokrasi_mid_38
+  - first:
+      213: -2659194684859595193
+    second: bg_burokrasi_mid_39
+  - first:
+      213: -2344408725925658763
+    second: bg_burokrasi_mid_40
+  - first:
+      213: -2947579108751197823
+    second: bg_burokrasi_mid_41
+  - first:
+      213: 3304500581639577928
+    second: bg_burokrasi_mid_42
+  - first:
+      213: 5547542955149069835
+    second: bg_burokrasi_mid_43
+  - first:
+      213: -3956256307536910074
+    second: bg_burokrasi_mid_44
+  - first:
+      213: -6017081059543563781
+    second: bg_burokrasi_mid_45
+  - first:
+      213: -1807929550669225835
+    second: bg_burokrasi_mid_46
+  - first:
+      213: 6105228568436608399
+    second: bg_burokrasi_mid_47
+  - first:
+      213: -7253308508067085623
+    second: bg_burokrasi_mid_48
+  - first:
+      213: 2413200088785072846
+    second: bg_burokrasi_mid_49
+  - first:
+      213: -1230884447951064441
+    second: bg_burokrasi_mid_50
+  - first:
+      213: 8270251729964185160
+    second: bg_burokrasi_mid_51
+  - first:
+      213: 3326700413481523400
+    second: bg_burokrasi_mid_52
+  - first:
+      213: -7155733782541600648
+    second: bg_burokrasi_mid_53
+  - first:
+      213: 7736207778068449265
+    second: bg_burokrasi_mid_54
+  - first:
+      213: -7679359482827246873
+    second: bg_burokrasi_mid_55
+  - first:
+      213: -6783201792440842200
+    second: bg_burokrasi_mid_56
+  - first:
+      213: -3485266611930893328
+    second: bg_burokrasi_mid_57
+  - first:
+      213: 1830895097932089069
+    second: bg_burokrasi_mid_58
+  - first:
+      213: -3816481359838309460
+    second: bg_burokrasi_mid_59
+  - first:
+      213: -7642306597006873620
+    second: bg_burokrasi_mid_60
+  - first:
+      213: 1043107238949376051
+    second: bg_burokrasi_mid_61
+  - first:
+      213: -5894901137083646916
+    second: bg_burokrasi_mid_62
+  - first:
+      213: 6453443020625291447
+    second: bg_burokrasi_mid_63
+  - first:
+      213: -8335963903784497476
+    second: bg_burokrasi_mid_64
+  - first:
+      213: 3601969795549669822
+    second: bg_burokrasi_mid_65
+  - first:
+      213: 6655105727686608847
+    second: bg_burokrasi_mid_66
+  - first:
+      213: -95917643283483907
+    second: bg_burokrasi_mid_67
+  - first:
+      213: 1598771685878146991
+    second: bg_burokrasi_mid_68
+  - first:
+      213: -3926457415763665446
+    second: bg_burokrasi_mid_69
+  - first:
+      213: -1202147063142833666
+    second: bg_burokrasi_mid_70
+  - first:
+      213: -8336679984955702677
+    second: bg_burokrasi_mid_71
+  - first:
+      213: 6996913312230420583
+    second: bg_burokrasi_mid_72
+  - first:
+      213: 2916903552757844968
+    second: bg_burokrasi_mid_73
+  - first:
+      213: -4302877936919889901
+    second: bg_burokrasi_mid_74
+  - first:
+      213: -2504512503630342107
+    second: bg_burokrasi_mid_75
+  - first:
+      213: -5341891061797476258
+    second: bg_burokrasi_mid_76
+  - first:
+      213: 5760548927488595595
+    second: bg_burokrasi_mid_77
+  - first:
+      213: 6181662672639849741
+    second: bg_burokrasi_mid_78
+  - first:
+      213: 1048024268892842518
+    second: bg_burokrasi_mid_79
+  - first:
+      213: 2308562179073759573
+    second: bg_burokrasi_mid_80
+  - first:
+      213: 4510991467858155621
+    second: bg_burokrasi_mid_81
+  - first:
+      213: -7742112007952858188
+    second: bg_burokrasi_mid_82
+  - first:
+      213: -8385866509789824859
+    second: bg_burokrasi_mid_83
+  - first:
+      213: 3870259279385397682
+    second: bg_burokrasi_mid_84
+  - first:
+      213: -4822474482110033830
+    second: bg_burokrasi_mid_85
+  - first:
+      213: -4875429380630122058
+    second: bg_burokrasi_mid_86
+  - first:
+      213: -5825884056992880066
+    second: bg_burokrasi_mid_87
+  - first:
+      213: 798853096448750196
+    second: bg_burokrasi_mid_88
+  - first:
+      213: 9177027349874647702
+    second: bg_burokrasi_mid_89
+  - first:
+      213: 7105558536804978363
+    second: bg_burokrasi_mid_90
+  - first:
+      213: -6154179069369832089
+    second: bg_burokrasi_mid_91
+  - first:
+      213: 91773210809277795
+    second: bg_burokrasi_mid_92
+  - first:
+      213: 3278241243362281739
+    second: bg_burokrasi_mid_93
+  - first:
+      213: 7772851702274880750
+    second: bg_burokrasi_mid_94
+  - first:
+      213: -119238840756942813
+    second: bg_burokrasi_mid_95
+  - first:
+      213: -326093321036860837
+    second: bg_burokrasi_mid_96
+  - first:
+      213: 4381033192147794208
+    second: bg_burokrasi_mid_97
+  - first:
+      213: 4353674694376696791
+    second: bg_burokrasi_mid_98
+  - first:
+      213: 9212154010213214073
+    second: bg_burokrasi_mid_99
+  - first:
+      213: 2293703079071202742
+    second: bg_burokrasi_mid_100
+  - first:
+      213: 2236809239446969837
+    second: bg_burokrasi_mid_101
+  - first:
+      213: -2473500661263908558
+    second: bg_burokrasi_mid_102
+  - first:
+      213: 748449064406359043
+    second: bg_burokrasi_mid_103
+  - first:
+      213: 5562436847264857571
+    second: bg_burokrasi_mid_104
+  - first:
+      213: -2781821056418321304
+    second: bg_burokrasi_mid_105
+  - first:
+      213: 7838923233755293480
+    second: bg_burokrasi_mid_106
+  - first:
+      213: -2695518090715726475
+    second: bg_burokrasi_mid_107
+  - first:
+      213: -1820620173240118984
+    second: bg_burokrasi_mid_108
+  - first:
+      213: 5735037196275402396
+    second: bg_burokrasi_mid_109
+  - first:
+      213: -3407273541465686793
+    second: bg_burokrasi_mid_110
+  - first:
+      213: 9063387406183347839
+    second: bg_burokrasi_mid_111
+  - first:
+      213: -7279842779439110117
+    second: bg_burokrasi_mid_112
+  - first:
+      213: -926314050115986411
+    second: bg_burokrasi_mid_113
+  - first:
+      213: -7442735119431406731
+    second: bg_burokrasi_mid_114
+  - first:
+      213: 8835329783693940343
+    second: bg_burokrasi_mid_115
+  - first:
+      213: -4117329385622603525
+    second: bg_burokrasi_mid_116
+  - first:
+      213: -2394077707075395054
+    second: bg_burokrasi_mid_117
+  - first:
+      213: -224010646008184097
+    second: bg_burokrasi_mid_118
+  - first:
+      213: -2833528389836191862
+    second: bg_burokrasi_mid_119
+  - first:
+      213: 8634751254944130619
+    second: bg_burokrasi_mid_120
+  - first:
+      213: 3489755657069348003
+    second: bg_burokrasi_mid_121
+  - first:
+      213: 7858581903181628100
+    second: bg_burokrasi_mid_122
+  - first:
+      213: -2908668414612841138
+    second: bg_burokrasi_mid_123
+  - first:
+      213: 8696816624534443221
+    second: bg_burokrasi_mid_124
+  - first:
+      213: 7774512415960333177
+    second: bg_burokrasi_mid_125
+  - first:
+      213: -1296196441978700577
+    second: bg_burokrasi_mid_126
+  - first:
+      213: 7610108078635466030
+    second: bg_burokrasi_mid_127
+  - first:
+      213: 1544068911231344144
+    second: bg_burokrasi_mid_128
+  - first:
+      213: 3436809678743611912
+    second: bg_burokrasi_mid_129
+  - first:
+      213: 2755010377072578585
+    second: bg_burokrasi_mid_130
+  - first:
+      213: 1481219307877161706
+    second: bg_burokrasi_mid_131
+  - first:
+      213: 4443423626454124536
+    second: bg_burokrasi_mid_132
+  - first:
+      213: 5756697740200926330
+    second: bg_burokrasi_mid_133
+  - first:
+      213: -3440516630779192202
+    second: bg_burokrasi_mid_134
+  - first:
+      213: 8829550498778271431
+    second: bg_burokrasi_mid_135
+  - first:
+      213: -3371733431882569609
+    second: bg_burokrasi_mid_136
+  - first:
+      213: 3080518185198190547
+    second: bg_burokrasi_mid_137
+  - first:
+      213: 5252439594732305599
+    second: bg_burokrasi_mid_138
+  - first:
+      213: 4393127330581078567
+    second: bg_burokrasi_mid_139
+  - first:
+      213: -8279929382347551260
+    second: bg_burokrasi_mid_140
+  - first:
+      213: -942312732563108488
+    second: bg_burokrasi_mid_141
+  - first:
+      213: 7865581083253317110
+    second: bg_burokrasi_mid_142
+  - first:
+      213: 709092102562521083
+    second: bg_burokrasi_mid_143
+  - first:
+      213: 5243691900518125182
+    second: bg_burokrasi_mid_144
+  - first:
+      213: 8571191666279582570
+    second: bg_burokrasi_mid_145
+  - first:
+      213: -6452095959972819397
+    second: bg_burokrasi_mid_146
+  - first:
+      213: -4788216368681294922
+    second: bg_burokrasi_mid_147
+  - first:
+      213: -5061176236771327376
+    second: bg_burokrasi_mid_148
+  - first:
+      213: 2575331299415537483
+    second: bg_burokrasi_mid_149
+  - first:
+      213: -6089236809198506251
+    second: bg_burokrasi_mid_150
+  - first:
+      213: -640251978585779119
+    second: bg_burokrasi_mid_151
+  - first:
+      213: -7978966422846393367
+    second: bg_burokrasi_mid_152
+  - first:
+      213: 6079018229937260747
+    second: bg_burokrasi_mid_153
+  - first:
+      213: -1863890615429269032
+    second: bg_burokrasi_mid_154
+  - first:
+      213: 7660256256402102987
+    second: bg_burokrasi_mid_155
+  - first:
+      213: -2253044632331321391
+    second: bg_burokrasi_mid_156
+  - first:
+      213: -1380944723222124806
+    second: bg_burokrasi_mid_157
+  - first:
+      213: -7419517248682878083
+    second: bg_burokrasi_mid_158
+  - first:
+      213: -501421148000470038
+    second: bg_burokrasi_mid_159
+  - first:
+      213: -1110006354906278455
+    second: bg_burokrasi_mid_160
+  - first:
+      213: 3309616311879158906
+    second: bg_burokrasi_mid_161
+  - first:
+      213: -5542511027651402867
+    second: bg_burokrasi_mid_162
+  - first:
+      213: -700268363685384498
+    second: bg_burokrasi_mid_163
+  - first:
+      213: 3606718759148137717
+    second: bg_burokrasi_mid_164
+  - first:
+      213: 6500831810417347576
+    second: bg_burokrasi_mid_165
+  - first:
+      213: -1542922275298313427
+    second: bg_burokrasi_mid_166
+  - first:
+      213: 3380606406651278146
+    second: bg_burokrasi_mid_167
+  - first:
+      213: 6786474755179483817
+    second: bg_burokrasi_mid_168
+  - first:
+      213: 3759968379346728102
+    second: bg_burokrasi_mid_169
+  - first:
+      213: -9006414121466283750
+    second: bg_burokrasi_mid_170
+  - first:
+      213: 5604275939211598208
+    second: bg_burokrasi_mid_171
+  - first:
+      213: 8966810453159654936
+    second: bg_burokrasi_mid_172
+  - first:
+      213: 4682870524653303576
+    second: bg_burokrasi_mid_173
+  - first:
+      213: -7783759854758846179
+    second: bg_burokrasi_mid_174
+  - first:
+      213: -6614974011058270410
+    second: bg_burokrasi_mid_175
+  - first:
+      213: 8697217628705319984
+    second: bg_burokrasi_mid_176
+  - first:
+      213: -674245499532113678
+    second: bg_burokrasi_mid_177
+  - first:
+      213: 1667063733664498750
+    second: bg_burokrasi_mid_178
+  - first:
+      213: -589200495333629109
+    second: bg_burokrasi_mid_179
+  - first:
+      213: 6906856730911669707
+    second: bg_burokrasi_mid_180
+  - first:
+      213: -4072399637624180228
+    second: bg_burokrasi_mid_181
+  - first:
+      213: 847737765021887471
+    second: bg_burokrasi_mid_182
+  - first:
+      213: 8475865144060828625
+    second: bg_burokrasi_mid_183
+  - first:
+      213: 3564002398763643030
+    second: bg_burokrasi_mid_184
+  - first:
+      213: -3175384056477487278
+    second: bg_burokrasi_mid_185
+  - first:
+      213: 4096435149832633963
+    second: bg_burokrasi_mid_186
+  - first:
+      213: 4907808299359136478
+    second: bg_burokrasi_mid_187
+  - first:
+      213: -1305247882123030973
+    second: bg_burokrasi_mid_188
+  - first:
+      213: 1316793377148605096
+    second: bg_burokrasi_mid_189
+  - first:
+      213: 4695963980988800230
+    second: bg_burokrasi_mid_190
+  - first:
+      213: 2709065748955444745
+    second: bg_burokrasi_mid_191
+  - first:
+      213: -5624022968366600096
+    second: bg_burokrasi_mid_192
+  - first:
+      213: -6729107506418110822
+    second: bg_burokrasi_mid_193
+  - first:
+      213: 7224307044202792630
+    second: bg_burokrasi_mid_194
+  - first:
+      213: -6105664484711022896
+    second: bg_burokrasi_mid_195
+  - first:
+      213: 7029497113437529443
+    second: bg_burokrasi_mid_196
+  - first:
+      213: -4672386515060419927
+    second: bg_burokrasi_mid_197
+  - first:
+      213: -2984883898835418265
+    second: bg_burokrasi_mid_198
+  - first:
+      213: 6712673963413556073
+    second: bg_burokrasi_mid_199
+  - first:
+      213: -3294912569929865556
+    second: bg_burokrasi_mid_200
+  - first:
+      213: -7345688434520181624
+    second: bg_burokrasi_mid_201
+  - first:
+      213: 5302734152240583406
+    second: bg_burokrasi_mid_202
+  - first:
+      213: -1523118682532436047
+    second: bg_burokrasi_mid_203
+  - first:
+      213: 6507562807689899953
+    second: bg_burokrasi_mid_204
+  - first:
+      213: 1927248731426737426
+    second: bg_burokrasi_mid_205
+  - first:
+      213: -815442524449922075
+    second: bg_burokrasi_mid_206
+  - first:
+      213: 4054212156985223292
+    second: bg_burokrasi_mid_207
+  - first:
+      213: -4736623860160807996
+    second: bg_burokrasi_mid_208
+  - first:
+      213: 311828866763376511
+    second: bg_burokrasi_mid_209
+  - first:
+      213: -6866292749920120640
+    second: bg_burokrasi_mid_210
+  - first:
+      213: -8068106086258370823
+    second: bg_burokrasi_mid_211
+  - first:
+      213: -3371820165341153849
+    second: bg_burokrasi_mid_212
+  - first:
+      213: 7041757752024310963
+    second: bg_burokrasi_mid_213
+  - first:
+      213: -4255105960372010236
+    second: bg_burokrasi_mid_214
+  - first:
+      213: -7700974888524203127
+    second: bg_burokrasi_mid_215
+  - first:
+      213: -8029199549652673159
+    second: bg_burokrasi_mid_216
+  - first:
+      213: -1680791414780375566
+    second: bg_burokrasi_mid_217
+  - first:
+      213: 8199488613411949069
+    second: bg_burokrasi_mid_218
+  - first:
+      213: 2998131233259419331
+    second: bg_burokrasi_mid_219
+  - first:
+      213: 6661952752490223128
+    second: bg_burokrasi_mid_220
+  - first:
+      213: -4350815544822018626
+    second: bg_burokrasi_mid_221
+  - first:
+      213: 3152932566635190876
+    second: bg_burokrasi_mid_222
+  - first:
+      213: -6787684430344917827
+    second: bg_burokrasi_mid_223
+  - first:
+      213: 5387831323657203139
+    second: bg_burokrasi_mid_224
+  - first:
+      213: -379744301957421975
+    second: bg_burokrasi_mid_225
+  - first:
+      213: 4935631614134133081
+    second: bg_burokrasi_mid_226
+  - first:
+      213: -9190796014849053995
+    second: bg_burokrasi_mid_227
+  - first:
+      213: 8975210667739381091
+    second: bg_burokrasi_mid_228
+  - first:
+      213: -3420558505409057119
+    second: bg_burokrasi_mid_229
+  - first:
+      213: -916530594604209014
+    second: bg_burokrasi_mid_230
+  - first:
+      213: -9024535745251807255
+    second: bg_burokrasi_mid_231
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 1
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 9
+  spritePivot: {x: 0.5, y: 0}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_0
+      rect:
+        serializedVersion: 2
+        x: 469
+        y: 244
+        width: 39
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4e3f8671cff70f80800000000000000
+      internalID: -8140256595066012083
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_1
+      rect:
+        serializedVersion: 2
+        x: 776
+        y: 247
+        width: 65
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d41592ed566c08a0800000000000000
+      internalID: -6337578022197717807
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_2
+      rect:
+        serializedVersion: 2
+        x: 848
+        y: 246
+        width: 58
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8fd5c07184b1f1aa0800000000000000
+      internalID: -6188197366545490440
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_3
+      rect:
+        serializedVersion: 2
+        x: 985
+        y: 232
+        width: 52
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2dfabb0c0ee914c60800000000000000
+      internalID: 7800690717725798354
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_4
+      rect:
+        serializedVersion: 2
+        x: 1029
+        y: 232
+        width: 49
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a250adfd9f44cb2a0800000000000000
+      internalID: -6720420703950469846
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_5
+      rect:
+        serializedVersion: 2
+        x: 1071
+        y: 217
+        width: 63
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bce4ceede12b2ade0800000000000000
+      internalID: -1323299494834712885
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_6
+      rect:
+        serializedVersion: 2
+        x: 1286
+        y: 256
+        width: 57
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11be61783fad461a0800000000000000
+      internalID: -6817083196453754095
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_7
+      rect:
+        serializedVersion: 2
+        x: 1347
+        y: 271
+        width: 14
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de86f6b9e66e27950800000000000000
+      internalID: 6445467379449161965
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_8
+      rect:
+        serializedVersion: 2
+        x: 1349
+        y: 250
+        width: 11
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d5630e816398e480800000000000000
+      internalID: -8869677418902493735
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_9
+      rect:
+        serializedVersion: 2
+        x: 1360
+        y: 247
+        width: 48
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2fa71678037d07f10800000000000000
+      internalID: 2265547215997074162
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_10
+      rect:
+        serializedVersion: 2
+        x: 1505
+        y: 231
+        width: 114
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f70aa49d344e7170800000000000000
+      internalID: 8178049004629264376
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_11
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 231
+        width: 42
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 621f645b2fac8fe70800000000000000
+      internalID: 9149285786775384358
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_12
+      rect:
+        serializedVersion: 2
+        x: 503
+        y: 233
+        width: 44
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a0086b9d13e0fc80800000000000000
+      internalID: -8290877197688242012
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_13
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 257
+        width: 41
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c04fa66228db36770800000000000000
+      internalID: 8602928079895720972
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_14
+      rect:
+        serializedVersion: 2
+        x: 741
+        y: 248
+        width: 18
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 381918bd5fd0ad5f0800000000000000
+      internalID: -731256639893433981
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_15
+      rect:
+        serializedVersion: 2
+        x: 760
+        y: 248
+        width: 16
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1e79b94ccdeb0bc0800000000000000
+      internalID: -3815694797600358885
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_16
+      rect:
+        serializedVersion: 2
+        x: 1196
+        y: 246
+        width: 76
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77b79005f909095e0800000000000000
+      internalID: -1904863628460721289
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_17
+      rect:
+        serializedVersion: 2
+        x: 403
+        y: 201
+        width: 42
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0a9e45bae10555d0800000000000000
+      internalID: -3074549063034693105
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_18
+      rect:
+        serializedVersion: 2
+        x: 535
+        y: 218
+        width: 28
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 389dc3ac5dc815f80800000000000000
+      internalID: -8119553803323385469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_19
+      rect:
+        serializedVersion: 2
+        x: 639
+        y: 247
+        width: 44
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0703623c1bbef6d0800000000000000
+      internalID: -2954718575729637621
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_20
+      rect:
+        serializedVersion: 2
+        x: 966
+        y: 232
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c556b48979086480800000000000000
+      internalID: -8905857845602921018
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_21
+      rect:
+        serializedVersion: 2
+        x: 975
+        y: 216
+        width: 33
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c046fc10c291f7810800000000000000
+      internalID: 1765157255752147980
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_22
+      rect:
+        serializedVersion: 2
+        x: 1186
+        y: 236
+        width: 255
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6aafb8a35a9a091c0800000000000000
+      internalID: -4498909500626175322
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_23
+      rect:
+        serializedVersion: 2
+        x: 1291
+        y: 245
+        width: 55
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 406034afaaec24700800000000000000
+      internalID: 523207740466857476
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_24
+      rect:
+        serializedVersion: 2
+        x: 1470
+        y: 180
+        width: 48
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 098a3ef5f20efa9b0800000000000000
+      internalID: -5066584561691678576
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_25
+      rect:
+        serializedVersion: 2
+        x: 1605
+        y: 180
+        width: 47
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51540ccb46695dad0800000000000000
+      internalID: -2678069043994278635
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_26
+      rect:
+        serializedVersion: 2
+        x: 20
+        y: 237
+        width: 254
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72158882498349ad0800000000000000
+      internalID: -2696468067901746905
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_27
+      rect:
+        serializedVersion: 2
+        x: 613
+        y: 236
+        width: 305
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7bf4488335f92b810800000000000000
+      internalID: 1779659982544064439
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_28
+      rect:
+        serializedVersion: 2
+        x: 1677
+        y: 237
+        width: 195
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84cf215772d353850800000000000000
+      internalID: 6356053688780520520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_29
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 135
+        width: 49
+        height: 99
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb44e6004161dd230800000000000000
+      internalID: 3665109946911835324
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_30
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 204
+        width: 13
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba8ddac360b573bf0800000000000000
+      internalID: -344706764124596053
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_31
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 203
+        width: 46
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00fe5b55c21ac3e90800000000000000
+      internalID: -7044578505325678848
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_32
+      rect:
+        serializedVersion: 2
+        x: 75
+        y: 0
+        width: 202
+        height: 233
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6bf7ca7f88c233df0800000000000000
+      internalID: -201768591519088714
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_33
+      rect:
+        serializedVersion: 2
+        x: 543
+        y: 200
+        width: 32
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 080ea476cc028d290800000000000000
+      internalID: -7865500686924193664
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_34
+      rect:
+        serializedVersion: 2
+        x: 616
+        y: 0
+        width: 32
+        height: 234
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df2519e1a652cb720800000000000000
+      internalID: 2863204600810394365
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_35
+      rect:
+        serializedVersion: 2
+        x: 626
+        y: 191
+        width: 25
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f022b0a3e69b3160800000000000000
+      internalID: 7006359549702709490
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_36
+      rect:
+        serializedVersion: 2
+        x: 637
+        y: 190
+        width: 27
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a6ff57058f457e00800000000000000
+      internalID: 1041826321579112100
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_37
+      rect:
+        serializedVersion: 2
+        x: 667
+        y: 203
+        width: 39
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c340e10858cdf1a0800000000000000
+      internalID: -6774037984181206072
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_38
+      rect:
+        serializedVersion: 2
+        x: 706
+        y: 201
+        width: 20
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fbfa72218e5ad09b0800000000000000
+      internalID: -5112247585840058433
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_39
+      rect:
+        serializedVersion: 2
+        x: 734
+        y: 190
+        width: 28
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 746465ce584a81bd0800000000000000
+      internalID: -2659194684859595193
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_40
+      rect:
+        serializedVersion: 2
+        x: 761
+        y: 189
+        width: 36
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57fffda5facf67fd0800000000000000
+      internalID: -2344408725925658763
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_41
+      rect:
+        serializedVersion: 2
+        x: 796
+        y: 189
+        width: 62
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 189b583ea681817d0800000000000000
+      internalID: -2947579108751197823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_42
+      rect:
+        serializedVersion: 2
+        x: 824
+        y: 0
+        width: 118
+        height: 234
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 841e2b065c1fbdd20800000000000000
+      internalID: 3304500581639577928
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_43
+      rect:
+        serializedVersion: 2
+        x: 957
+        y: 196
+        width: 39
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0e81e1fce4dcfc40800000000000000
+      internalID: 5547542955149069835
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_44
+      rect:
+        serializedVersion: 2
+        x: 1112
+        y: 179
+        width: 40
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6092dd479dd8819c0800000000000000
+      internalID: -3956256307536910074
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_45
+      rect:
+        serializedVersion: 2
+        x: 1186
+        y: 31
+        width: 12
+        height: 203
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf1cc2df7a80f7ca0800000000000000
+      internalID: -6017081059543563781
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_46
+      rect:
+        serializedVersion: 2
+        x: 1199
+        y: 182
+        width: 226
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 590ed6907a1f8e6e0800000000000000
+      internalID: -1807929550669225835
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_47
+      rect:
+        serializedVersion: 2
+        x: 1246
+        y: 190
+        width: 46
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8d0b3e39012ab450800000000000000
+      internalID: 6105228568436608399
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_48
+      rect:
+        serializedVersion: 2
+        x: 1381
+        y: 210
+        width: 43
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c2c7527752175b90800000000000000
+      internalID: -7253308508067085623
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_49
+      rect:
+        serializedVersion: 2
+        x: 1428
+        y: 105
+        width: 10
+        height: 129
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec2b9ffe1b86d7120800000000000000
+      internalID: 2413200088785072846
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_50
+      rect:
+        serializedVersion: 2
+        x: 1678
+        y: 61
+        width: 11
+        height: 173
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 782f258bd150beee0800000000000000
+      internalID: -1230884447951064441
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_51
+      rect:
+        serializedVersion: 2
+        x: 1694
+        y: 193
+        width: 16
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84633977126d5c270800000000000000
+      internalID: 8270251729964185160
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_52
+      rect:
+        serializedVersion: 2
+        x: 1704
+        y: 203
+        width: 48
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c816b38660da2e20800000000000000
+      internalID: 3326700413481523400
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_53
+      rect:
+        serializedVersion: 2
+        x: 1749
+        y: 190
+        width: 29
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8787858990ab1bc90800000000000000
+      internalID: -7155733782541600648
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_54
+      rect:
+        serializedVersion: 2
+        x: 1787
+        y: 190
+        width: 65
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f742686cf78c5b60800000000000000
+      internalID: 7736207778068449265
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_55
+      rect:
+        serializedVersion: 2
+        x: 1852
+        y: 190
+        width: 14
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e2fd83cc3f6d6590800000000000000
+      internalID: -7679359482827246873
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_56
+      rect:
+        serializedVersion: 2
+        x: 1865
+        y: 190
+        width: 7
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82845c1a8e93dd1a0800000000000000
+      internalID: -6783201792440842200
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_57
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 189
+        width: 37
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f374507b78d1afc0800000000000000
+      internalID: -3485266611930893328
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_58
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 196
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de60f3d1465a86910800000000000000
+      internalID: 1830895097932089069
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_59
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 193
+        width: 37
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca310fe7c62290bc0800000000000000
+      internalID: -3816481359838309460
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_60
+      rect:
+        serializedVersion: 2
+        x: 398
+        y: 180
+        width: 29
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cebe7c404a211f590800000000000000
+      internalID: -7642306597006873620
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_61
+      rect:
+        serializedVersion: 2
+        x: 552
+        y: 180
+        width: 28
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3305738d18cd97e00800000000000000
+      internalID: 1043107238949376051
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_62
+      rect:
+        serializedVersion: 2
+        x: 628
+        y: 182
+        width: 273
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3c351af5aa113ea0800000000000000
+      internalID: -5894901137083646916
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_63
+      rect:
+        serializedVersion: 2
+        x: 677
+        y: 193
+        width: 36
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b828964c3c3f8950800000000000000
+      internalID: 6453443020625291447
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_64
+      rect:
+        serializedVersion: 2
+        x: 951
+        y: 179
+        width: 38
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cbe427ecef4b05c80800000000000000
+      internalID: -8335963903784497476
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_65
+      rect:
+        serializedVersion: 2
+        x: 1707
+        y: 196
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb9ac6be174ccf130800000000000000
+      internalID: 3601969795549669822
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_66
+      rect:
+        serializedVersion: 2
+        x: 1712
+        y: 190
+        width: 18
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc78d69266fab5c50800000000000000
+      internalID: 6655105727686608847
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_67
+      rect:
+        serializedVersion: 2
+        x: 1716
+        y: 193
+        width: 37
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df23560696b3baef0800000000000000
+      internalID: -95917643283483907
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_68
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 182
+        width: 225
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa728bda06aff2610800000000000000
+      internalID: 1598771685878146991
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_69
+      rect:
+        serializedVersion: 2
+        x: 279
+        y: 135
+        width: 63
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: add55bb98cb6289c0800000000000000
+      internalID: -3926457415763665446
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_70
+      rect:
+        serializedVersion: 2
+        x: 463
+        y: 139
+        width: 60
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef1a7958d9d115fe0800000000000000
+      internalID: -1202147063142833666
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_71
+      rect:
+        serializedVersion: 2
+        x: 1690
+        y: 183
+        width: 182
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b624b9a29b92e4c80800000000000000
+      internalID: -8336679984955702677
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_72
+      rect:
+        serializedVersion: 2
+        x: 331
+        y: 0
+        width: 122
+        height: 180
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76032b316970a1160800000000000000
+      internalID: 6996913312230420583
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_73
+      rect:
+        serializedVersion: 2
+        x: 339
+        y: 137
+        width: 41
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ebc43aa35cea7820800000000000000
+      internalID: 2916903552757844968
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_74
+      rect:
+        serializedVersion: 2
+        x: 546
+        y: 167
+        width: 37
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3183602605b1944c0800000000000000
+      internalID: -4302877936919889901
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_75
+      rect:
+        serializedVersion: 2
+        x: 643
+        y: 144
+        width: 15
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 528d69db52f2e3dd0800000000000000
+      internalID: -2504512503630342107
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_76
+      rect:
+        serializedVersion: 2
+        x: 666
+        y: 134
+        width: 29
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e582ab0c16acdd5b0800000000000000
+      internalID: -5341891061797476258
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_77
+      rect:
+        serializedVersion: 2
+        x: 694
+        y: 134
+        width: 15
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8617369ab491ff40800000000000000
+      internalID: 5760548927488595595
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_78
+      rect:
+        serializedVersion: 2
+        x: 708
+        y: 134
+        width: 60
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d057dfbe27da9c550800000000000000
+      internalID: 6181662672639849741
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_79
+      rect:
+        serializedVersion: 2
+        x: 820
+        y: 134
+        width: 27
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61aa85715845b8e00800000000000000
+      internalID: 1048024268892842518
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_80
+      rect:
+        serializedVersion: 2
+        x: 943
+        y: 166
+        width: 56
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 559d7911219a90020800000000000000
+      internalID: 2308562179073759573
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_81
+      rect:
+        serializedVersion: 2
+        x: 1108
+        y: 160
+        width: 53
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 568d08af6d24a9e30800000000000000
+      internalID: 4510991467858155621
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_82
+      rect:
+        serializedVersion: 2
+        x: 1199
+        y: 134
+        width: 18
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b30fa2f52e7e8490800000000000000
+      internalID: -7742112007952858188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_83
+      rect:
+        serializedVersion: 2
+        x: 1217
+        y: 134
+        width: 19
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a8f12ee6da6f9b80800000000000000
+      internalID: -8385866509789824859
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_84
+      rect:
+        serializedVersion: 2
+        x: 1235
+        y: 134
+        width: 30
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b90d602f4ce5b530800000000000000
+      internalID: 3870259279385397682
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_85
+      rect:
+        serializedVersion: 2
+        x: 1255
+        y: 171
+        width: 13
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5012735201231db0800000000000000
+      internalID: -4822474482110033830
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_86
+      rect:
+        serializedVersion: 2
+        x: 1269
+        y: 171
+        width: 12
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b1f9083fcef65cb0800000000000000
+      internalID: -4875429380630122058
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_87
+      rect:
+        serializedVersion: 2
+        x: 1281
+        y: 163
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3ae358215d462fa0800000000000000
+      internalID: -5825884056992880066
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_88
+      rect:
+        serializedVersion: 2
+        x: 1372
+        y: 148
+        width: 53
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4727c81a8a8161b00800000000000000
+      internalID: 798853096448750196
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_89
+      rect:
+        serializedVersion: 2
+        x: 1465
+        y: 167
+        width: 34
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 692a253b0c95b5f70800000000000000
+      internalID: 9177027349874647702
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_90
+      rect:
+        serializedVersion: 2
+        x: 1621
+        y: 167
+        width: 35
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bbe4105a7d30c9260800000000000000
+      internalID: 7105558536804978363
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_91
+      rect:
+        serializedVersion: 2
+        x: 1690
+        y: 134
+        width: 17
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76d211e1eb6f79aa0800000000000000
+      internalID: -6154179069369832089
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_92
+      rect:
+        serializedVersion: 2
+        x: 1707
+        y: 134
+        width: 16
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36d1f2ebf3b064100800000000000000
+      internalID: 91773210809277795
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_93
+      rect:
+        serializedVersion: 2
+        x: 1724
+        y: 134
+        width: 17
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b09c4aeba07ae7d20800000000000000
+      internalID: 3278241243362281739
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_94
+      rect:
+        serializedVersion: 2
+        x: 1740
+        y: 135
+        width: 19
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee472edd077bedb60800000000000000
+      internalID: 7772851702274880750
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_95
+      rect:
+        serializedVersion: 2
+        x: 541
+        y: 139
+        width: 49
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 328c045f7e0685ef0800000000000000
+      internalID: -119238840756942813
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_96
+      rect:
+        serializedVersion: 2
+        x: 948
+        y: 156
+        width: 41
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5278fb2adb797bf0800000000000000
+      internalID: -326093321036860837
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_97
+      rect:
+        serializedVersion: 2
+        x: 988
+        y: 160
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0293a2ff97e8ccc30800000000000000
+      internalID: 4381033192147794208
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_98
+      rect:
+        serializedVersion: 2
+        x: 1116
+        y: 157
+        width: 42
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7db2ee9511c5b6c30800000000000000
+      internalID: 4353674694376696791
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_99
+      rect:
+        serializedVersion: 2
+        x: 1256
+        y: 135
+        width: 11
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 977e2f2a34528df70800000000000000
+      internalID: 9212154010213214073
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_100
+      rect:
+        serializedVersion: 2
+        x: 1269
+        y: 135
+        width: 12
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6bd32404cced4df10800000000000000
+      internalID: 2293703079071202742
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_101
+      rect:
+        serializedVersion: 2
+        x: 1282
+        y: 134
+        width: 11
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ded5c83f62eba0f10800000000000000
+      internalID: 2236809239446969837
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_102
+      rect:
+        serializedVersion: 2
+        x: 1299
+        y: 140
+        width: 28
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 231cba5f04c5cadd0800000000000000
+      internalID: -2473500661263908558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_103
+      rect:
+        serializedVersion: 2
+        x: 1468
+        y: 143
+        width: 25
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30c1a686576036a00800000000000000
+      internalID: 748449064406359043
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_104
+      rect:
+        serializedVersion: 2
+        x: 1628
+        y: 145
+        width: 24
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3edf3ce67deb13d40800000000000000
+      internalID: 5562436847264857571
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_105
+      rect:
+        serializedVersion: 2
+        x: 1810
+        y: 135
+        width: 61
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86ceb77ec7cf469d0800000000000000
+      internalID: -2781821056418321304
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_106
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 144
+        width: 34
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8276a81162379cc60800000000000000
+      internalID: 7838923233755293480
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_107
+      rect:
+        serializedVersion: 2
+        x: 767
+        y: 139
+        width: 53
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57dff35f398979ad0800000000000000
+      internalID: -2695518090715726475
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_108
+      rect:
+        serializedVersion: 2
+        x: 953
+        y: 35
+        width: 69
+        height: 119
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 831dc17399bdbb6e0800000000000000
+      internalID: -1820620173240118984
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_109
+      rect:
+        serializedVersion: 2
+        x: 1062
+        y: 10
+        width: 123
+        height: 137
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c96c5a9c1f1f69f40800000000000000
+      internalID: 5735037196275402396
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_110
+      rect:
+        serializedVersion: 2
+        x: 1124
+        y: 146
+        width: 26
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7fcb95c34cee6b0d0800000000000000
+      internalID: -3407273541465686793
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_111
+      rect:
+        serializedVersion: 2
+        x: 1334
+        y: 136
+        width: 46
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f76be4773de97cd70800000000000000
+      internalID: 9063387406183347839
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_112
+      rect:
+        serializedVersion: 2
+        x: 1381
+        y: 135
+        width: 20
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b18e6d6ff8dc8fa90800000000000000
+      internalID: -7279842779439110117
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_113
+      rect:
+        serializedVersion: 2
+        x: 1401
+        y: 135
+        width: 24
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51c126c77421523f0800000000000000
+      internalID: -926314050115986411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_114
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 4
+        width: 245
+        height: 131
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57b67f897d716b890800000000000000
+      internalID: -7442735119431406731
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_115
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 135
+        width: 24
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 776918e60a56d9a70800000000000000
+      internalID: 8835329783693940343
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_116
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 84
+        width: 59
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf8ffa20dbe4cd6c0800000000000000
+      internalID: -4117329385622603525
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_117
+      rect:
+        serializedVersion: 2
+        x: 473
+        y: 7
+        width: 61
+        height: 131
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 212e611820786ced0800000000000000
+      internalID: -2394077707075395054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_118
+      rect:
+        serializedVersion: 2
+        x: 536
+        y: 62
+        width: 63
+        height: 76
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd2c6ca118724ecf0800000000000000
+      internalID: -224010646008184097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_119
+      rect:
+        serializedVersion: 2
+        x: 627
+        y: 113
+        width: 156
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8744de21f84da8d0800000000000000
+      internalID: -2833528389836191862
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_120
+      rect:
+        serializedVersion: 2
+        x: 786
+        y: 128
+        width: 119
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b36adca748cc4d770800000000000000
+      internalID: 8634751254944130619
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_121
+      rect:
+        serializedVersion: 2
+        x: 1425
+        y: 75
+        width: 90
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a44784d74a1e6030800000000000000
+      internalID: 3489755657069348003
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_122
+      rect:
+        serializedVersion: 2
+        x: 1623
+        y: 107
+        width: 28
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c24479ba9a4f0d60800000000000000
+      internalID: 7858581903181628100
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_123
+      rect:
+        serializedVersion: 2
+        x: 783
+        y: 125
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4d5a99dc7552a7d0800000000000000
+      internalID: -2908668414612841138
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_124
+      rect:
+        serializedVersion: 2
+        x: 791
+        y: 117
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d4561e64ac41b870800000000000000
+      internalID: 8696816624534443221
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_125
+      rect:
+        serializedVersion: 2
+        x: 1199
+        y: 128
+        width: 189
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97bfd27e9dd94eb60800000000000000
+      internalID: 7774512415960333177
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_126
+      rect:
+        serializedVersion: 2
+        x: 1349
+        y: 65
+        width: 235
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fdcfbbc143cf20ee0800000000000000
+      internalID: -1296196441978700577
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_127
+      rect:
+        serializedVersion: 2
+        x: 1690
+        y: 128
+        width: 181
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2db5693af88c9960800000000000000
+      internalID: 7610108078635466030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_128
+      rect:
+        serializedVersion: 2
+        x: 278
+        y: 92
+        width: 46
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01e1ba27e72ad6510800000000000000
+      internalID: 1544068911231344144
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_129
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 90
+        width: 47
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80a232e913002bf20800000000000000
+      internalID: 3436809678743611912
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_130
+      rect:
+        serializedVersion: 2
+        x: 633
+        y: 106
+        width: 34
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9101ded5753cb3620800000000000000
+      internalID: 2755010377072578585
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_131
+      rect:
+        serializedVersion: 2
+        x: 667
+        y: 97
+        width: 47
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aead778dc195e8410800000000000000
+      internalID: 1481219307877161706
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_132
+      rect:
+        serializedVersion: 2
+        x: 693
+        y: 78
+        width: 85
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f74069fe363aad30800000000000000
+      internalID: 4443423626454124536
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_133
+      rect:
+        serializedVersion: 2
+        x: 769
+        y: 101
+        width: 29
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7c58fb2816e3ef40800000000000000
+      internalID: 5756697740200926330
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_134
+      rect:
+        serializedVersion: 2
+        x: 799
+        y: 109
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67c159a5a54d040d0800000000000000
+      internalID: -3440516630779192202
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_135
+      rect:
+        serializedVersion: 2
+        x: 799
+        y: 98
+        width: 37
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ce4d0ec56dd88a70800000000000000
+      internalID: 8829550498778271431
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_136
+      rect:
+        serializedVersion: 2
+        x: 1239
+        y: 82
+        width: 51
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 778a453de423531d0800000000000000
+      internalID: -3371733431882569609
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_137
+      rect:
+        serializedVersion: 2
+        x: 1293
+        y: 79
+        width: 48
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3df7ed8d7f230ca20800000000000000
+      internalID: 3080518185198190547
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_138
+      rect:
+        serializedVersion: 2
+        x: 1340
+        y: 103
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fbc37389bf964e840800000000000000
+      internalID: 5252439594732305599
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_139
+      rect:
+        serializedVersion: 2
+        x: 1345
+        y: 106
+        width: 21
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7226858080687fc30800000000000000
+      internalID: 4393127330581078567
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_140
+      rect:
+        serializedVersion: 2
+        x: 1691
+        y: 75
+        width: 107
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4edcadf7818c71d80800000000000000
+      internalID: -8279929382347551260
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_141
+      rect:
+        serializedVersion: 2
+        x: 1797
+        y: 79
+        width: 18
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87d8f34ff8b3ce2f0800000000000000
+      internalID: -942312732563108488
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_142
+      rect:
+        serializedVersion: 2
+        x: 1815
+        y: 80
+        width: 42
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6fd98535258282d60800000000000000
+      internalID: 7865581083253317110
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_143
+      rect:
+        serializedVersion: 2
+        x: 645
+        y: 93
+        width: 18
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bff1646a28337d900800000000000000
+      internalID: 709092102562521083
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_144
+      rect:
+        serializedVersion: 2
+        x: 664
+        y: 93
+        width: 31
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7ec9f1500655c840800000000000000
+      internalID: 5243691900518125182
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_145
+      rect:
+        serializedVersion: 2
+        x: 772
+        y: 80
+        width: 30
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6b026a886df2f670800000000000000
+      internalID: 8571191666279582570
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_146
+      rect:
+        serializedVersion: 2
+        x: 793
+        y: 83
+        width: 56
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3e4619b8ec8576a0800000000000000
+      internalID: -6452095959972819397
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_147
+      rect:
+        serializedVersion: 2
+        x: 1199
+        y: 79
+        width: 50
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b36a0de496dc8db0800000000000000
+      internalID: -4788216368681294922
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_148
+      rect:
+        serializedVersion: 2
+        x: 1340
+        y: 82
+        width: 35
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 072c895270713c9b0800000000000000
+      internalID: -5061176236771327376
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_149
+      rect:
+        serializedVersion: 2
+        x: 1628
+        y: 70
+        width: 23
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b47bb901c2a6db320800000000000000
+      internalID: 2575331299415537483
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_150
+      rect:
+        serializedVersion: 2
+        x: 1845
+        y: 86
+        width: 17
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5fe6d7a526fae7ba0800000000000000
+      internalID: -6089236809198506251
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_151
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 51
+        width: 53
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15457a9b73e5d17f0800000000000000
+      internalID: -640251978585779119
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_152
+      rect:
+        serializedVersion: 2
+        x: 326
+        y: 0
+        width: 124
+        height: 87
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e3b8731054054190800000000000000
+      internalID: -7978966422846393367
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_153
+      rect:
+        serializedVersion: 2
+        x: 539
+        y: 52
+        width: 6
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc8c8824fd20d5450800000000000000
+      internalID: 6079018229937260747
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_154
+      rect:
+        serializedVersion: 2
+        x: 546
+        y: 54
+        width: 52
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d9772f4c512226e0800000000000000
+      internalID: -1863890615429269032
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_155
+      rect:
+        serializedVersion: 2
+        x: 641
+        y: 80
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bca9f4bba72be4a60800000000000000
+      internalID: 7660256256402102987
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_156
+      rect:
+        serializedVersion: 2
+        x: 659
+        y: 80
+        width: 23
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1df7ac218d39bb0e0800000000000000
+      internalID: -2253044632331321391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_157
+      rect:
+        serializedVersion: 2
+        x: 682
+        y: 79
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af625ed3716e5dce0800000000000000
+      internalID: -1380944723222124806
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_158
+      rect:
+        serializedVersion: 2
+        x: 809
+        y: 79
+        width: 24
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7b9f536f54980990800000000000000
+      internalID: -7419517248682878083
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_159
+      rect:
+        serializedVersion: 2
+        x: 826
+        y: 71
+        width: 79
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aeb309e5f189a09f0800000000000000
+      internalID: -501421148000470038
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_160
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 71
+        width: 145
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c5926de9177890f0800000000000000
+      internalID: -1110006354906278455
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_161
+      rect:
+        serializedVersion: 2
+        x: 1597
+        y: 80
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7c4564208e1eed20800000000000000
+      internalID: 3309616311879158906
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_162
+      rect:
+        serializedVersion: 2
+        x: 1768
+        y: 73
+        width: 104
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d832729f59b0513b0800000000000000
+      internalID: -5542511027651402867
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_163
+      rect:
+        serializedVersion: 2
+        x: 630
+        y: 68
+        width: 195
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ecea61722a52846f0800000000000000
+      internalID: -700268363685384498
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_164
+      rect:
+        serializedVersion: 2
+        x: 1597
+        y: 63
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5fc23cb2a93ad0230800000000000000
+      internalID: 3606718759148137717
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_165
+      rect:
+        serializedVersion: 2
+        x: 1629
+        y: 49
+        width: 16
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8fb4c74b618973a50800000000000000
+      internalID: 6500831810417347576
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_166
+      rect:
+        serializedVersion: 2
+        x: 1644
+        y: 49
+        width: 7
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2b7ec88d50769ae0800000000000000
+      internalID: -1542922275298313427
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_167
+      rect:
+        serializedVersion: 2
+        x: 1691
+        y: 66
+        width: 19
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 243fbd99d935aee20800000000000000
+      internalID: 3380606406651278146
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_168
+      rect:
+        serializedVersion: 2
+        x: 1692
+        y: 62
+        width: 12
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a211a365d66e2e50800000000000000
+      internalID: 6786474755179483817
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_169
+      rect:
+        serializedVersion: 2
+        x: 1710
+        y: 64
+        width: 20
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a4b9a1e1571e2430800000000000000
+      internalID: 3759968379346728102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_170
+      rect:
+        serializedVersion: 2
+        x: 1729
+        y: 62
+        width: 21
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a19b0f5131ac20380800000000000000
+      internalID: -9006414121466283750
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_171
+      rect:
+        serializedVersion: 2
+        x: 1750
+        y: 66
+        width: 18
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 089d9f3264366cd40800000000000000
+      internalID: 5604275939211598208
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_172
+      rect:
+        serializedVersion: 2
+        x: 639
+        y: 25
+        width: 48
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81637d45992807c70800000000000000
+      internalID: 8966810453159654936
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_173
+      rect:
+        serializedVersion: 2
+        x: 679
+        y: 43
+        width: 12
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8177b176ee5ecf040800000000000000
+      internalID: 4682870524653303576
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_174
+      rect:
+        serializedVersion: 2
+        x: 707
+        y: 52
+        width: 42
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d112728f6a78af390800000000000000
+      internalID: -7783759854758846179
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_175
+      rect:
+        serializedVersion: 2
+        x: 750
+        y: 0
+        width: 39
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63f4e604f24e234a0800000000000000
+      internalID: -6614974011058270410
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_176
+      rect:
+        serializedVersion: 2
+        x: 759
+        y: 49
+        width: 27
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03cee3d7a59b2b870800000000000000
+      internalID: 8697217628705319984
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_177
+      rect:
+        serializedVersion: 2
+        x: 790
+        y: 0
+        width: 29
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f88bfc5a4994a6f0800000000000000
+      internalID: -674245499532113678
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_178
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 52
+        width: 6
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e34420f12a9922710800000000000000
+      internalID: 1667063733664498750
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_179
+      rect:
+        serializedVersion: 2
+        x: 1209
+        y: 35
+        width: 19
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b43a72e654db2d7f0800000000000000
+      internalID: -589200495333629109
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_180
+      rect:
+        serializedVersion: 2
+        x: 1231
+        y: 56
+        width: 41
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bcd71884a951adf50800000000000000
+      internalID: 6906856730911669707
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_181
+      rect:
+        serializedVersion: 2
+        x: 1233
+        y: 33
+        width: 32
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf13bf72b1eeb77c0800000000000000
+      internalID: -4072399637624180228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_182
+      rect:
+        serializedVersion: 2
+        x: 1251
+        y: 23
+        width: 52
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: feb20da7105c3cb00800000000000000
+      internalID: 847737765021887471
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_183
+      rect:
+        serializedVersion: 2
+        x: 1306
+        y: 34
+        width: 17
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1db5cd3017250a570800000000000000
+      internalID: 8475865144060828625
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_184
+      rect:
+        serializedVersion: 2
+        x: 1352
+        y: 0
+        width: 8
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69072fc7c41e57130800000000000000
+      internalID: 3564002398763643030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_185
+      rect:
+        serializedVersion: 2
+        x: 1360
+        y: 2
+        width: 46
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25f68384605cee3d0800000000000000
+      internalID: -3175384056477487278
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_186
+      rect:
+        serializedVersion: 2
+        x: 1406
+        y: 0
+        width: 6
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6eb23f901679d830800000000000000
+      internalID: 4096435149832633963
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_187
+      rect:
+        serializedVersion: 2
+        x: 1413
+        y: 0
+        width: 85
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: edae30545a90c1440800000000000000
+      internalID: 4907808299359136478
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_188
+      rect:
+        serializedVersion: 2
+        x: 1500
+        y: 7
+        width: 43
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34ec93a77f3d2ede0800000000000000
+      internalID: -1305247882123030973
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_189
+      rect:
+        serializedVersion: 2
+        x: 1543
+        y: 0
+        width: 7
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a2978f8990364210800000000000000
+      internalID: 1316793377148605096
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_190
+      rect:
+        serializedVersion: 2
+        x: 1669
+        y: 0
+        width: 73
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ecddd44c5a6b2140800000000000000
+      internalID: 4695963980988800230
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_191
+      rect:
+        serializedVersion: 2
+        x: 1743
+        y: 49
+        width: 47
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 906baa702f8889520800000000000000
+      internalID: 2709065748955444745
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_192
+      rect:
+        serializedVersion: 2
+        x: 1834
+        y: 25
+        width: 38
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 060fed958e473f1b0800000000000000
+      internalID: -5624022968366600096
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_193
+      rect:
+        serializedVersion: 2
+        x: 278
+        y: 1
+        width: 46
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9ea88010686d92a0800000000000000
+      internalID: -6729107506418110822
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_194
+      rect:
+        serializedVersion: 2
+        x: 539
+        y: 7
+        width: 53
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b64f0e0bf4e14460800000000000000
+      internalID: 7224307044202792630
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_195
+      rect:
+        serializedVersion: 2
+        x: 580
+        y: 8
+        width: 19
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0deb4171082544ba0800000000000000
+      internalID: -6105664484711022896
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_196
+      rect:
+        serializedVersion: 2
+        x: 706
+        y: 32
+        width: 22
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 365e31c716acd8160800000000000000
+      internalID: 7029497113437529443
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_197
+      rect:
+        serializedVersion: 2
+        x: 731
+        y: 35
+        width: 18
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a29f7c4839582fb0800000000000000
+      internalID: -4672386515060419927
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_198
+      rect:
+        serializedVersion: 2
+        x: 756
+        y: 32
+        width: 33
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 763c12a98ef8396d0800000000000000
+      internalID: -2984883898835418265
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_199
+      rect:
+        serializedVersion: 2
+        x: 821
+        y: 45
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96b474a8765382d50800000000000000
+      internalID: 6712673963413556073
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_200
+      rect:
+        serializedVersion: 2
+        x: 982
+        y: 20
+        width: 6
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca66c5f897e1642d0800000000000000
+      internalID: -3294912569929865556
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_201
+      rect:
+        serializedVersion: 2
+        x: 1430
+        y: 44
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 884bab5b94fde0a90800000000000000
+      internalID: -7345688434520181624
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_202
+      rect:
+        serializedVersion: 2
+        x: 1598
+        y: 13
+        width: 69
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee2d1aacd98179940800000000000000
+      internalID: 5302734152240583406
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_203
+      rect:
+        serializedVersion: 2
+        x: 1125
+        y: 0
+        width: 103
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b7a4e8c0abccdae0800000000000000
+      internalID: -1523118682532436047
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_204
+      rect:
+        serializedVersion: 2
+        x: 1416
+        y: 37
+        width: 24
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1bf66e125e18f4a50800000000000000
+      internalID: 6507562807689899953
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_205
+      rect:
+        serializedVersion: 2
+        x: 1737
+        y: 24
+        width: 8
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21d438e9286feba10800000000000000
+      internalID: 1927248731426737426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_206
+      rect:
+        serializedVersion: 2
+        x: 1783
+        y: 32
+        width: 21
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e32a6b2857fea4f0800000000000000
+      internalID: -815442524449922075
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_207
+      rect:
+        serializedVersion: 2
+        x: 1805
+        y: 28
+        width: 22
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c78ac250a74734830800000000000000
+      internalID: 4054212156985223292
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_208
+      rect:
+        serializedVersion: 2
+        x: 706
+        y: 10
+        width: 23
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4cbb974e1b1244eb0800000000000000
+      internalID: -4736623860160807996
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_209
+      rect:
+        serializedVersion: 2
+        x: 726
+        y: 22
+        width: 23
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f77c422c3b6d35400800000000000000
+      internalID: 311828866763376511
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_210
+      rect:
+        serializedVersion: 2
+        x: 756
+        y: 20
+        width: 32
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c0db258f1706b0a0800000000000000
+      internalID: -6866292749920120640
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_211
+      rect:
+        serializedVersion: 2
+        x: 953
+        y: 11
+        width: 28
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f6176ed244580090800000000000000
+      internalID: -8068106086258370823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_212
+      rect:
+        serializedVersion: 2
+        x: 1204
+        y: 0
+        width: 56
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c5775e9c63e431d0800000000000000
+      internalID: -3371820165341153849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_213
+      rect:
+        serializedVersion: 2
+        x: 1310
+        y: 22
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b423cbdd5959b160800000000000000
+      internalID: 7041757752024310963
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_214
+      rect:
+        serializedVersion: 2
+        x: 1431
+        y: 22
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 403016e6ca3d2f4c0800000000000000
+      internalID: -4255105960372010236
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_215
+      rect:
+        serializedVersion: 2
+        x: 1748
+        y: 2
+        width: 32
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98bbf41f324a02590800000000000000
+      internalID: -7700974888524203127
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_216
+      rect:
+        serializedVersion: 2
+        x: 1785
+        y: 24
+        width: 20
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97dd934dc8d829090800000000000000
+      internalID: -8029199549652673159
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_217
+      rect:
+        serializedVersion: 2
+        x: 1839
+        y: 22
+        width: 12
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2fd4d7c0d11aca8e0800000000000000
+      internalID: -1680791414780375566
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_218
+      rect:
+        serializedVersion: 2
+        x: 1852
+        y: 23
+        width: 20
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0a874e737f6ac170800000000000000
+      internalID: 8199488613411949069
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_219
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 0
+        width: 6
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c67e6cc8708b9920800000000000000
+      internalID: 2998131233259419331
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_220
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 5
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8169d9a5bb2047c50800000000000000
+      internalID: 6661952752490223128
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_221
+      rect:
+        serializedVersion: 2
+        x: 638
+        y: 0
+        width: 22
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ebdc2a7405cce93c0800000000000000
+      internalID: -4350815544822018626
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_222
+      rect:
+        serializedVersion: 2
+        x: 678
+        y: 0
+        width: 10
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5a1d03e67771cb20800000000000000
+      internalID: 3152932566635190876
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_223
+      rect:
+        serializedVersion: 2
+        x: 729
+        y: 9
+        width: 20
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dbc67d929fc4dc1a0800000000000000
+      internalID: -6787684430344917827
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_224
+      rect:
+        serializedVersion: 2
+        x: 764
+        y: 10
+        width: 17
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3cd6f4cfa0c65ca40800000000000000
+      internalID: 5387831323657203139
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_225
+      rect:
+        serializedVersion: 2
+        x: 820
+        y: 9
+        width: 61
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9646950c190eabaf0800000000000000
+      internalID: -379744301957421975
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_226
+      rect:
+        serializedVersion: 2
+        x: 945
+        y: 0
+        width: 50
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95127ae8dc2ee7440800000000000000
+      internalID: 4935631614134133081
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_227
+      rect:
+        serializedVersion: 2
+        x: 1258
+        y: 9
+        width: 65
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5daa8db28bbb37080800000000000000
+      internalID: -9190796014849053995
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_228
+      rect:
+        serializedVersion: 2
+        x: 1597
+        y: 0
+        width: 69
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36df6e2bc8a5e8c70800000000000000
+      internalID: 8975210667739381091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_229
+      rect:
+        serializedVersion: 2
+        x: 1782
+        y: 9
+        width: 90
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1aee6a7892cb780d0800000000000000
+      internalID: -3420558505409057119
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_230
+      rect:
+        serializedVersion: 2
+        x: 1105
+        y: 0
+        width: 13
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8ca6dab744d743f0800000000000000
+      internalID: -916530594604209014
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_burokrasi_mid_231
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 3
+        width: 16
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ef6371cd8862c280800000000000000
+      internalID: -9024535745251807255
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      bg_burokrasi_mid_0: -8140256595066012083
+      bg_burokrasi_mid_1: -6337578022197717807
+      bg_burokrasi_mid_10: 8178049004629264376
+      bg_burokrasi_mid_100: 2293703079071202742
+      bg_burokrasi_mid_101: 2236809239446969837
+      bg_burokrasi_mid_102: -2473500661263908558
+      bg_burokrasi_mid_103: 748449064406359043
+      bg_burokrasi_mid_104: 5562436847264857571
+      bg_burokrasi_mid_105: -2781821056418321304
+      bg_burokrasi_mid_106: 7838923233755293480
+      bg_burokrasi_mid_107: -2695518090715726475
+      bg_burokrasi_mid_108: -1820620173240118984
+      bg_burokrasi_mid_109: 5735037196275402396
+      bg_burokrasi_mid_11: 9149285786775384358
+      bg_burokrasi_mid_110: -3407273541465686793
+      bg_burokrasi_mid_111: 9063387406183347839
+      bg_burokrasi_mid_112: -7279842779439110117
+      bg_burokrasi_mid_113: -926314050115986411
+      bg_burokrasi_mid_114: -7442735119431406731
+      bg_burokrasi_mid_115: 8835329783693940343
+      bg_burokrasi_mid_116: -4117329385622603525
+      bg_burokrasi_mid_117: -2394077707075395054
+      bg_burokrasi_mid_118: -224010646008184097
+      bg_burokrasi_mid_119: -2833528389836191862
+      bg_burokrasi_mid_12: -8290877197688242012
+      bg_burokrasi_mid_120: 8634751254944130619
+      bg_burokrasi_mid_121: 3489755657069348003
+      bg_burokrasi_mid_122: 7858581903181628100
+      bg_burokrasi_mid_123: -2908668414612841138
+      bg_burokrasi_mid_124: 8696816624534443221
+      bg_burokrasi_mid_125: 7774512415960333177
+      bg_burokrasi_mid_126: -1296196441978700577
+      bg_burokrasi_mid_127: 7610108078635466030
+      bg_burokrasi_mid_128: 1544068911231344144
+      bg_burokrasi_mid_129: 3436809678743611912
+      bg_burokrasi_mid_13: 8602928079895720972
+      bg_burokrasi_mid_130: 2755010377072578585
+      bg_burokrasi_mid_131: 1481219307877161706
+      bg_burokrasi_mid_132: 4443423626454124536
+      bg_burokrasi_mid_133: 5756697740200926330
+      bg_burokrasi_mid_134: -3440516630779192202
+      bg_burokrasi_mid_135: 8829550498778271431
+      bg_burokrasi_mid_136: -3371733431882569609
+      bg_burokrasi_mid_137: 3080518185198190547
+      bg_burokrasi_mid_138: 5252439594732305599
+      bg_burokrasi_mid_139: 4393127330581078567
+      bg_burokrasi_mid_14: -731256639893433981
+      bg_burokrasi_mid_140: -8279929382347551260
+      bg_burokrasi_mid_141: -942312732563108488
+      bg_burokrasi_mid_142: 7865581083253317110
+      bg_burokrasi_mid_143: 709092102562521083
+      bg_burokrasi_mid_144: 5243691900518125182
+      bg_burokrasi_mid_145: 8571191666279582570
+      bg_burokrasi_mid_146: -6452095959972819397
+      bg_burokrasi_mid_147: -4788216368681294922
+      bg_burokrasi_mid_148: -5061176236771327376
+      bg_burokrasi_mid_149: 2575331299415537483
+      bg_burokrasi_mid_15: -3815694797600358885
+      bg_burokrasi_mid_150: -6089236809198506251
+      bg_burokrasi_mid_151: -640251978585779119
+      bg_burokrasi_mid_152: -7978966422846393367
+      bg_burokrasi_mid_153: 6079018229937260747
+      bg_burokrasi_mid_154: -1863890615429269032
+      bg_burokrasi_mid_155: 7660256256402102987
+      bg_burokrasi_mid_156: -2253044632331321391
+      bg_burokrasi_mid_157: -1380944723222124806
+      bg_burokrasi_mid_158: -7419517248682878083
+      bg_burokrasi_mid_159: -501421148000470038
+      bg_burokrasi_mid_16: -1904863628460721289
+      bg_burokrasi_mid_160: -1110006354906278455
+      bg_burokrasi_mid_161: 3309616311879158906
+      bg_burokrasi_mid_162: -5542511027651402867
+      bg_burokrasi_mid_163: -700268363685384498
+      bg_burokrasi_mid_164: 3606718759148137717
+      bg_burokrasi_mid_165: 6500831810417347576
+      bg_burokrasi_mid_166: -1542922275298313427
+      bg_burokrasi_mid_167: 3380606406651278146
+      bg_burokrasi_mid_168: 6786474755179483817
+      bg_burokrasi_mid_169: 3759968379346728102
+      bg_burokrasi_mid_17: -3074549063034693105
+      bg_burokrasi_mid_170: -9006414121466283750
+      bg_burokrasi_mid_171: 5604275939211598208
+      bg_burokrasi_mid_172: 8966810453159654936
+      bg_burokrasi_mid_173: 4682870524653303576
+      bg_burokrasi_mid_174: -7783759854758846179
+      bg_burokrasi_mid_175: -6614974011058270410
+      bg_burokrasi_mid_176: 8697217628705319984
+      bg_burokrasi_mid_177: -674245499532113678
+      bg_burokrasi_mid_178: 1667063733664498750
+      bg_burokrasi_mid_179: -589200495333629109
+      bg_burokrasi_mid_18: -8119553803323385469
+      bg_burokrasi_mid_180: 6906856730911669707
+      bg_burokrasi_mid_181: -4072399637624180228
+      bg_burokrasi_mid_182: 847737765021887471
+      bg_burokrasi_mid_183: 8475865144060828625
+      bg_burokrasi_mid_184: 3564002398763643030
+      bg_burokrasi_mid_185: -3175384056477487278
+      bg_burokrasi_mid_186: 4096435149832633963
+      bg_burokrasi_mid_187: 4907808299359136478
+      bg_burokrasi_mid_188: -1305247882123030973
+      bg_burokrasi_mid_189: 1316793377148605096
+      bg_burokrasi_mid_19: -2954718575729637621
+      bg_burokrasi_mid_190: 4695963980988800230
+      bg_burokrasi_mid_191: 2709065748955444745
+      bg_burokrasi_mid_192: -5624022968366600096
+      bg_burokrasi_mid_193: -6729107506418110822
+      bg_burokrasi_mid_194: 7224307044202792630
+      bg_burokrasi_mid_195: -6105664484711022896
+      bg_burokrasi_mid_196: 7029497113437529443
+      bg_burokrasi_mid_197: -4672386515060419927
+      bg_burokrasi_mid_198: -2984883898835418265
+      bg_burokrasi_mid_199: 6712673963413556073
+      bg_burokrasi_mid_2: -6188197366545490440
+      bg_burokrasi_mid_20: -8905857845602921018
+      bg_burokrasi_mid_200: -3294912569929865556
+      bg_burokrasi_mid_201: -7345688434520181624
+      bg_burokrasi_mid_202: 5302734152240583406
+      bg_burokrasi_mid_203: -1523118682532436047
+      bg_burokrasi_mid_204: 6507562807689899953
+      bg_burokrasi_mid_205: 1927248731426737426
+      bg_burokrasi_mid_206: -815442524449922075
+      bg_burokrasi_mid_207: 4054212156985223292
+      bg_burokrasi_mid_208: -4736623860160807996
+      bg_burokrasi_mid_209: 311828866763376511
+      bg_burokrasi_mid_21: 1765157255752147980
+      bg_burokrasi_mid_210: -6866292749920120640
+      bg_burokrasi_mid_211: -8068106086258370823
+      bg_burokrasi_mid_212: -3371820165341153849
+      bg_burokrasi_mid_213: 7041757752024310963
+      bg_burokrasi_mid_214: -4255105960372010236
+      bg_burokrasi_mid_215: -7700974888524203127
+      bg_burokrasi_mid_216: -8029199549652673159
+      bg_burokrasi_mid_217: -1680791414780375566
+      bg_burokrasi_mid_218: 8199488613411949069
+      bg_burokrasi_mid_219: 2998131233259419331
+      bg_burokrasi_mid_22: -4498909500626175322
+      bg_burokrasi_mid_220: 6661952752490223128
+      bg_burokrasi_mid_221: -4350815544822018626
+      bg_burokrasi_mid_222: 3152932566635190876
+      bg_burokrasi_mid_223: -6787684430344917827
+      bg_burokrasi_mid_224: 5387831323657203139
+      bg_burokrasi_mid_225: -379744301957421975
+      bg_burokrasi_mid_226: 4935631614134133081
+      bg_burokrasi_mid_227: -9190796014849053995
+      bg_burokrasi_mid_228: 8975210667739381091
+      bg_burokrasi_mid_229: -3420558505409057119
+      bg_burokrasi_mid_23: 523207740466857476
+      bg_burokrasi_mid_230: -916530594604209014
+      bg_burokrasi_mid_231: -9024535745251807255
+      bg_burokrasi_mid_24: -5066584561691678576
+      bg_burokrasi_mid_25: -2678069043994278635
+      bg_burokrasi_mid_26: -2696468067901746905
+      bg_burokrasi_mid_27: 1779659982544064439
+      bg_burokrasi_mid_28: 6356053688780520520
+      bg_burokrasi_mid_29: 3665109946911835324
+      bg_burokrasi_mid_3: 7800690717725798354
+      bg_burokrasi_mid_30: -344706764124596053
+      bg_burokrasi_mid_31: -7044578505325678848
+      bg_burokrasi_mid_32: -201768591519088714
+      bg_burokrasi_mid_33: -7865500686924193664
+      bg_burokrasi_mid_34: 2863204600810394365
+      bg_burokrasi_mid_35: 7006359549702709490
+      bg_burokrasi_mid_36: 1041826321579112100
+      bg_burokrasi_mid_37: -6774037984181206072
+      bg_burokrasi_mid_38: -5112247585840058433
+      bg_burokrasi_mid_39: -2659194684859595193
+      bg_burokrasi_mid_4: -6720420703950469846
+      bg_burokrasi_mid_40: -2344408725925658763
+      bg_burokrasi_mid_41: -2947579108751197823
+      bg_burokrasi_mid_42: 3304500581639577928
+      bg_burokrasi_mid_43: 5547542955149069835
+      bg_burokrasi_mid_44: -3956256307536910074
+      bg_burokrasi_mid_45: -6017081059543563781
+      bg_burokrasi_mid_46: -1807929550669225835
+      bg_burokrasi_mid_47: 6105228568436608399
+      bg_burokrasi_mid_48: -7253308508067085623
+      bg_burokrasi_mid_49: 2413200088785072846
+      bg_burokrasi_mid_5: -1323299494834712885
+      bg_burokrasi_mid_50: -1230884447951064441
+      bg_burokrasi_mid_51: 8270251729964185160
+      bg_burokrasi_mid_52: 3326700413481523400
+      bg_burokrasi_mid_53: -7155733782541600648
+      bg_burokrasi_mid_54: 7736207778068449265
+      bg_burokrasi_mid_55: -7679359482827246873
+      bg_burokrasi_mid_56: -6783201792440842200
+      bg_burokrasi_mid_57: -3485266611930893328
+      bg_burokrasi_mid_58: 1830895097932089069
+      bg_burokrasi_mid_59: -3816481359838309460
+      bg_burokrasi_mid_6: -6817083196453754095
+      bg_burokrasi_mid_60: -7642306597006873620
+      bg_burokrasi_mid_61: 1043107238949376051
+      bg_burokrasi_mid_62: -5894901137083646916
+      bg_burokrasi_mid_63: 6453443020625291447
+      bg_burokrasi_mid_64: -8335963903784497476
+      bg_burokrasi_mid_65: 3601969795549669822
+      bg_burokrasi_mid_66: 6655105727686608847
+      bg_burokrasi_mid_67: -95917643283483907
+      bg_burokrasi_mid_68: 1598771685878146991
+      bg_burokrasi_mid_69: -3926457415763665446
+      bg_burokrasi_mid_7: 6445467379449161965
+      bg_burokrasi_mid_70: -1202147063142833666
+      bg_burokrasi_mid_71: -8336679984955702677
+      bg_burokrasi_mid_72: 6996913312230420583
+      bg_burokrasi_mid_73: 2916903552757844968
+      bg_burokrasi_mid_74: -4302877936919889901
+      bg_burokrasi_mid_75: -2504512503630342107
+      bg_burokrasi_mid_76: -5341891061797476258
+      bg_burokrasi_mid_77: 5760548927488595595
+      bg_burokrasi_mid_78: 6181662672639849741
+      bg_burokrasi_mid_79: 1048024268892842518
+      bg_burokrasi_mid_8: -8869677418902493735
+      bg_burokrasi_mid_80: 2308562179073759573
+      bg_burokrasi_mid_81: 4510991467858155621
+      bg_burokrasi_mid_82: -7742112007952858188
+      bg_burokrasi_mid_83: -8385866509789824859
+      bg_burokrasi_mid_84: 3870259279385397682
+      bg_burokrasi_mid_85: -4822474482110033830
+      bg_burokrasi_mid_86: -4875429380630122058
+      bg_burokrasi_mid_87: -5825884056992880066
+      bg_burokrasi_mid_88: 798853096448750196
+      bg_burokrasi_mid_89: 9177027349874647702
+      bg_burokrasi_mid_9: 2265547215997074162
+      bg_burokrasi_mid_90: 7105558536804978363
+      bg_burokrasi_mid_91: -6154179069369832089
+      bg_burokrasi_mid_92: 91773210809277795
+      bg_burokrasi_mid_93: 3278241243362281739
+      bg_burokrasi_mid_94: 7772851702274880750
+      bg_burokrasi_mid_95: -119238840756942813
+      bg_burokrasi_mid_96: -326093321036860837
+      bg_burokrasi_mid_97: 4381033192147794208
+      bg_burokrasi_mid_98: 4353674694376696791
+      bg_burokrasi_mid_99: 9212154010213214073
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

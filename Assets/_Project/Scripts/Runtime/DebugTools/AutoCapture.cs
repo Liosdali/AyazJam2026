@@ -76,6 +76,17 @@ namespace IstenmeyenMiras.DebugTools
             yield return Wait(0.6f);
             yield return Shot("08-hub-dede");
 
+            // Floors 2-5 at their start, then the ending screen (each floor is entered as if the one below was cleared).
+            for (int floor = 2; floor <= 5; floor++)
+            {
+                s.ReportFloorCleared(floor);
+                yield return Wait(2f);
+                yield return Shot($"{7 + floor:00}-floor{floor}");
+            }
+            s.ReportSliceEnd();
+            yield return Wait(0.6f);
+            yield return Shot("13-ending");
+
             yield return Wait(0.5f);
             Debug.Log("[AutoCapture] done");
             Application.Quit();
