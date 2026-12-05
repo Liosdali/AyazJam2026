@@ -77,19 +77,26 @@ MonoBehaviour:
     heightPx: 128
     yOffsetPx: 48
     repeatYPx: 128
+    grounded: 0
     tint: {r: 0.75, g: 0.75, b: 0.8, a: 1}
   - sprite: {fileID: 21300000, guid: 1ea1fba0478f75340be682c478fc7902, type: 3}
     scroll: 0.6
     heightPx: 40
     yOffsetPx: 120
     repeatYPx: 320
+    grounded: 0
     tint: {r: 0.8, g: 0.8, b: 0.85, a: 1}
   - sprite: {fileID: 21300000, guid: 22b99fbb91281f344aab1a954aaf3863, type: 3}
     scroll: 0.35
     heightPx: 56
     yOffsetPx: 48
     repeatYPx: 320
+    grounded: 1
     tint: {r: 0.7, g: 0.68, b: 0.68, a: 1}
+  foundationSprite: {fileID: 0}
+  stepSprite: {fileID: -1436626094894324041, guid: 30a3bcb74f15b4c4cb2db82fe0834fca, type: 3}
+  stepTopSprite: {fileID: 1100042429610028044, guid: 9558b835ddfdb764091414a63dad5fdd, type: 3}
+  exitSprite: {fileID: 3571715725011963239, guid: 25ef2d984278e2f4c94a3cb05905c427, type: 3}
   tileTint: {r: 1, g: 1, b: 1, a: 1}
   wallTileArt: {fileID: 3294311807287940388, guid: 02f3ed9cd14758442a8f4cf277071ae9, type: 3}
   floorTileArt: {fileID: -315697553493352691, guid: d48bdb444d677c141887f9be54a10386, type: 3}

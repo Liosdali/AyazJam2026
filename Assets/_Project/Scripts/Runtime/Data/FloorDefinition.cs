@@ -83,6 +83,12 @@ namespace IstenmeyenMiras
         public Sprite bossDoorSprite;
         [Tooltip("Arka plan katmanları (arkadan öne). Boşsa arka tuğla tile'ları çizilir; doluysa onların yerine bunlar çizilir.")]
         public ParallaxLayer[] parallaxLayers = Array.Empty<ParallaxLayer>();
+        [Tooltip("Zemine basan (grounded) arka plan katmanlarının altına çizilen kaide: üstte raf/çıkıntı, altta kararan duvar, en altta solarak biter. "
+                 + "Yalnız yatay tekrarlanır; zeminin düştüğü yerlerde eşyalar havada durmasın diye. Boşsa kaide yok.")]
+        public Sprite foundationSprite;
+        [Tooltip("Boss ölünce yükselen merdiven basamağı (16×16). Boşsa yer tutucu kutu.")] public Sprite stepSprite;
+        [Tooltip("Basamak sütununun en üstteki parçası (16×16). Boşsa stepSprite.")] public Sprite stepTopSprite;
+        [Tooltip("Çıkış merdiven boşluğu; çıkış bölgesinin alt ortasına konur, ayna odalarda çevrilir. Boşsa yer tutucu.")] public Sprite exitSprite;
         [Tooltip("Ön (katı) tile rengi çarpanı; sanatla uyum için.")]
         public Color tileTint = Color.white;
         [Tooltip("Katı duvar dokusu. Her tile bu resmin 16×16 bir parçasını gösterir, komşular kesintisiz. Boşsa yer tutucu tuğla.")]
@@ -115,6 +121,8 @@ namespace IstenmeyenMiras
         public float yOffsetPx = 0f;
         [Tooltip("Dikey tekrar aralığı (px). 0 = tek kopya.")]
         public float repeatYPx = 0f;
+        [Tooltip("Alt kenarı bir zemine basan eşya şeridi (raf, dolap). Altına katın kaidesi (foundationSprite) çizilir.")]
+        public bool grounded;
         public Color tint = Color.white;
     }
 }

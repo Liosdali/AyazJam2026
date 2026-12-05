@@ -77,6 +77,42 @@ namespace IstenmeyenMiras.Gameplay
             return false;
         }
 
+        /// <summary>
+        /// Makes the hidden steps ('x') solid (stairs open after the boss dies) and returns the offset that moves
+        /// <paramref name="box"/> out of them if it now sits inside one (otherwise zero).
+        /// </summary>
+        public Vector2 OpenHiddenSteps(Rect box)
+        {
+            HiddenStepsSolid = true;
+            if (!Overlaps(box)) return Vector2.zero;
+            // Lift first (on a staircase that is where he would end up): the first tile top above his feet that frees him.
+            int baseRow = Mathf.FloorToInt(box.yMin / Tile);
+            for (int k = 1; k <= MaxUnstickTiles; k++)
+            {
+                var up = new Vector2(0f, (baseRow + k) * Tile - box.yMin);
+                if (Overlaps(Shift(box, up))) continue;
+                // Only through the steps themselves: never up through a wall or ceiling onto whatever lies above it.
+                HiddenStepsSolid = false;
+                bool blocked = Overlaps(Rect.MinMaxRect(box.xMin, box.yMin, box.xMax, box.yMax + up.y));
+                HiddenStepsSolid = true;
+                if (blocked) break;
+                return up;
+            }
+            // No room above: the nearest free spot sideways at the same height, 1 px at a time.
+            for (int d = 1; d <= MaxUnstickTiles * (int)Tile; d++)
+                foreach (float s in new[] { -1f, 1f })
+                {
+                    var side = new Vector2(s * d, 0f);
+                    if (!Overlaps(Shift(box, side))) return side;
+                }
+            return Vector2.zero;   // walled in: leave him; cannot happen with boss_room() stairs
+        }
+
+        /// <summary>How far <see cref="OpenHiddenSteps"/> looks for a free spot (boss_room() stairs are 5 tiles high).</summary>
+        const int MaxUnstickTiles = 6;
+
+        static Rect Shift(Rect r, Vector2 d) { r.position += d; return r; }
+
         /// <summary>True if a point is inside a solid.</summary>
         public bool IsSolidPoint(Vector2 p)
         {

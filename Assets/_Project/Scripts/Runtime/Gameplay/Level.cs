@@ -195,7 +195,8 @@ namespace IstenmeyenMiras.Gameplay
                 float y = layer.yOffsetPx;
                 do
                 {
-                    var sr = Vis.Sprite(Root, "Parallax" + i, layer.sprite, Order.Backdrop + i, new Vector2(Map.WidthPx * 0.5f, y));
+                    // Order: the first (far) layer, then the foundations (Backdrop + 1), then the rest above them.
+                    var sr = Vis.Sprite(Root, "Parallax" + i, layer.sprite, Order.Backdrop + (i == 0 ? 0 : i + 1), new Vector2(Map.WidthPx * 0.5f, y));
                     sr.drawMode = SpriteDrawMode.Tiled;
                     sr.tileMode = SpriteTileMode.Continuous;
                     sr.size = new Vector2(widthUnits, b.y);
@@ -205,11 +206,33 @@ namespace IstenmeyenMiras.Gameplay
                     float pivotY = layer.sprite.pivot.y / Mathf.Max(1f, layer.sprite.rect.height);
                     sr.transform.position = Vis.ToWorld(new Vector2(Map.WidthPx * 0.5f, y + layer.heightPx * pivotY));
                     _parallax.Add((sr, layer));
+                    if (layer.grounded) BuildFoundation(layer, y);
                     built++;
                     y += layer.repeatYPx;
                 } while (layer.repeatYPx > 0f && y < Map.HeightPx);
             }
             return built > 0;
+        }
+
+        /// <summary>
+        /// Ledge + darkened wall under a grounded furniture band whose bottom edge is at <paramref name="bottomPx"/>
+        /// (todo-playtest-2026-12-05 item 1). The band spans the whole map at one height, so wherever the floor drops
+        /// away the furniture would float; the foundation fills that gap and is hidden behind the front tiles elsewhere.
+        /// It scrolls with its band, so the two never come apart.
+        /// </summary>
+        void BuildFoundation(ParallaxLayer layer, float bottomPx)
+        {
+            var art = Art != null ? Art.foundationSprite : null;
+            if (art == null) return;
+            var r = art.rect; var pv = art.pivot;
+            var sr = Vis.Sprite(Root, "Foundation", art, Order.Backdrop + 1, Vector2.zero);
+            sr.drawMode = SpriteDrawMode.Tiled;
+            sr.tileMode = SpriteTileMode.Continuous;
+            sr.size = new Vector2(Map.WidthPx * 3f / TileWorld.Tile, r.height / TileWorld.Tile);   // repeats across only
+            sr.color = layer.tint;
+            float centreY = bottomPx - r.height + pv.y;   // top edge on the band's bottom edge
+            sr.transform.position = Vis.ToWorld(new Vector2(Map.WidthPx * 0.5f, centreY));
+            _parallax.Add((sr, layer));
         }
 
         /// <summary>Scrolls the parallax layers for a camera centred at <paramref name="camWorld"/> (world units).</summary>
@@ -597,13 +620,130 @@ namespace IstenmeyenMiras.Gameplay
         /// <summary>Called by the boss on death: steps become solid, stairs appear (design §7.4 "1.5 s sonra merdiven açılır").</summary>
         public void OpenStairs()
         {
-            StairsOpen = true; Map.HiddenStepsSolid = true;
-            if (_hasExit) PlayFx(Data.Rules.stairsFxClip, new Vector2(_exitPx.center.x, _exitPx.yMin));
-            for (int row = 0; row < Map.Height; row++)
-                for (int x = 0; x < Map.Width; x++)
-                    if (Map.At(x, row) == 'x') _front.SetTile(new Vector3Int(x, Map.Height - 1 - row, 0), _stepTile);
-            if (_hasExit) _stairs = Vis.Sprite(Root, "Stairs", PlaceholderArt.Stairs(), Order.Prop, new Vector2(_exitPx.center.x, _exitPx.yMin));
+            StairsOpen = true;
+            // Steps turn solid at once: lift Torun out if he stands where one appears (todo-playtest-2026-12-05 3a).
+            var unstick = Map.OpenHiddenSteps(Player != null ? Player.Box : Rect.zero);
+            if (Player != null && unstick != Vector2.zero) { Player.Pos += unstick; if (unstick.y > 0f) Player.Vel.y = 0f; }
+            QueueStepReveal();
+        }
+
+        /// <summary>QA only (GameplayDirector "-debugopenstairs"): Torun stands where the 3-high step column will rise, then the stairs open.</summary>
+        public void DebugOpenStairsOnStep()
+        {
+            if (StairsOpen || Player == null) return;
+            for (int x = 0; x < Map.Width; x++)
+                for (int row = 0; row < Map.Height; row++)
+                    if (Map.At(x, row) == 'x' && Map.At(x, row + 1) != 'x' && Map.At(x, row - 3) != 'x' && Map.At(x, row - 2) == 'x')
+                    { Player.Pos = Map.TileBottom(x, row); Player.Vel = Vector2.zero; OpenStairs(); return; }
+            OpenStairs();
+        }
+
+        // ---------------- stairs reveal (todo-playtest-2026-12-05 3b-3d) ----------------
+
+        /// <summary>One step block rising into place: a sprite slides up and fades in, then the real tile is set.</summary>
+        sealed class StepReveal { public Vector3Int Cell; public Vector2 Px; public Tile Tile; public Sprite Sprite; public float At; public SpriteRenderer Sr; public bool Base; }
+
+        const float StepColumnGap = 0.12f, StepCellGap = 0.03f, StepRise = 0.09f, StepRisePx = 6f;
+        readonly List<StepReveal> _stepReveals = new List<StepReveal>();
+        float _revealT;
+        SpriteRenderer _exitArrow, _exitGlow;
+
+        /// <summary>
+        /// Collision is already solid (<see cref="TileWorld.OpenHiddenSteps"/>); this only stages the look: columns rise
+        /// shortest first, each bottom to top, with dust and a small shake; then the exit and its guide appear.
+        /// </summary>
+        void QueueStepReveal()
+        {
+            Sprite body = Art != null ? Art.stepSprite : null, top = Art != null && Art.stepTopSprite != null ? Art.stepTopSprite : body;
+            Tile bodyTile = body != null ? MakeTile(body) : _stepTile, topTile = top != null ? MakeTile(top) : _stepTile;
+            var cols = new List<(int x, int height, int bottomRow)>();
+            for (int x = 0; x < Map.Width; x++)
+            {
+                int n = 0, bottom = -1;
+                for (int row = 0; row < Map.Height; row++) if (Map.At(x, row) == 'x') { n++; bottom = Mathf.Max(bottom, row); }
+                if (n > 0) cols.Add((x, n, bottom));
+            }
+            cols.Sort((a, b) => a.height != b.height ? a.height.CompareTo(b.height) : a.x.CompareTo(b.x));
+            _revealT = 0f;
+            for (int c = 0; c < cols.Count; c++)
+            {
+                var (x, height, bottomRow) = cols[c];
+                for (int k = 0; k < height; k++)
+                {
+                    int row = bottomRow - k;
+                    if (Map.At(x, row) != 'x') continue;
+                    bool isTop = Map.At(x, row - 1) != 'x';
+                    _stepReveals.Add(new StepReveal
+                    {
+                        Cell = new Vector3Int(x, Map.Height - 1 - row, 0), Px = Map.TileBottom(x, row) - new Vector2(TileWorld.Tile * 0.5f, 0f),
+                        Tile = isTop ? topTile : bodyTile, Sprite = isTop ? top : body, At = c * StepColumnGap + k * StepCellGap, Base = k == 0,
+                    });
+                }
+            }
+            if (_stepReveals.Count == 0) FinishStairs();
+        }
+
+        void TickStepReveal(float dt)
+        {
+            if (_stepReveals.Count == 0) { TickExitGuide(); return; }
+            _revealT += dt;
+            for (int i = _stepReveals.Count - 1; i >= 0; i--)
+            {
+                var s = _stepReveals[i];
+                if (_revealT < s.At) continue;
+                if (s.Sr == null)
+                {
+                    if (s.Sprite == null) { _front.SetTile(s.Cell, s.Tile); _stepReveals.RemoveAt(i); continue; }
+                    s.Sr = Vis.Sprite(Root, "StepRise", s.Sprite, Order.Tile + 1, s.Px);
+                    s.Sr.transform.localScale = Vector3.one;
+                    var piv = s.Sprite.pivot; s.Px += new Vector2(piv.x, piv.y);   // tile cells are drawn from their bottom-left
+                    if (s.Base)
+                    {
+                        Feedback(0f, 1.5f, 0.08f);
+                        for (int d = 0; d < 3; d++)
+                        {
+                            var fx = Burst(PlaceholderArt.Dust, s.Px + new Vector2((d - 1) * 6f, -piv.y + 1f), 0.35f, new Color(0.85f, 0.78f, 0.68f, 0.7f));
+                            fx.Velocity = new Vector2((d - 1) * 20f, 10f);
+                        }
+                    }
+                }
+                float k = Mathf.Clamp01((_revealT - s.At) / StepRise);
+                s.Sr.transform.position = Vis.ToWorld(s.Px - new Vector2(0f, StepRisePx * (1f - k)));
+                s.Sr.color = new Color(1f, 1f, 1f, k);
+                if (k >= 1f) { _front.SetTile(s.Cell, s.Tile); Object.Destroy(s.Sr.gameObject); _stepReveals.RemoveAt(i); }
+            }
+            if (_stepReveals.Count == 0) FinishStairs();
+        }
+
+        /// <summary>Exit stairwell, unlock effect and the bobbing guide arrow once the last step is in place.</summary>
+        void FinishStairs()
+        {
             Session.ReportToast("Merdiven açıldı");
+            if (!_hasExit) return;
+            var foot = new Vector2(_exitPx.center.x, _exitPx.yMin);
+            PlayFx(Data.Rules.stairsFxClip, foot);
+            var art = Art != null ? Art.exitSprite : null;
+            if (art != null)
+            {
+                var r = art.rect; var pv = art.pivot;
+                _stairs = Vis.Sprite(Root, "Exit", art, Order.Prop, foot + new Vector2(0f, pv.y));
+                _stairs.flipX = _exitPx.center.x < ArenaPx.center.x;   // mirrored boss room: the stairwell climbs the other way
+                _exitTopPx = foot.y + r.height;
+            }
+            else { _stairs = Vis.Sprite(Root, "Stairs", PlaceholderArt.Stairs(), Order.Prop, foot); _exitTopPx = foot.y + 80f; }
+            _exitGlow = Vis.Sprite(Root, "ExitGlow", PlaceholderArt.Glow("exit_glow", 40, new Color(1f, 0.85f, 0.5f, 0.3f)), Order.Darkness + 1, foot + new Vector2(0f, 24f));
+            _exitArrow = Vis.Sprite(Root, "ExitArrow", PlaceholderArt.ExitArrow, Order.Telegraph, foot);
+            TickExitGuide();
+        }
+
+        float _exitTopPx;
+
+        void TickExitGuide()
+        {
+            if (_exitArrow == null) return;
+            float bob = Mathf.Abs(Mathf.Sin(Time * 4f)) * 4f;
+            _exitArrow.transform.position = Vis.ToWorld(new Vector2(_exitPx.center.x, _exitTopPx + 4f + bob));
+            if (_exitGlow != null) { var c = _exitGlow.color; c.a = 0.75f + 0.25f * Mathf.Sin(Time * 3f); _exitGlow.color = c; }
         }
 
         // ---------------- tick ----------------
@@ -662,6 +802,7 @@ namespace IstenmeyenMiras.Gameplay
             foreach (var s in _shelves) s.Tick(dtG);
             TickZones(dtG);
             TickProjectiles(dtG);
+            if (StairsOpen) TickStepReveal(dtG);
             TickOrbs(dtG);
             for (int i = _fx.Count - 1; i >= 0; i--) if (!_fx[i].Tick(dtG)) _fx.RemoveAt(i);
             Enemies.RemoveAll(e => { if (e.Dead) { e.Destroy(); return true; } return false; });

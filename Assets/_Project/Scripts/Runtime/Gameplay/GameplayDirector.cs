@@ -58,6 +58,11 @@ namespace IstenmeyenMiras.Gameplay
 
         void OnFloorRequested(int index) => Build(index, true);
 
+        /// <summary>QA only: "-debugopenstairs" puts Torun on a step column of every boss room and opens the stairs 0.5 s in.</summary>
+        static readonly bool DebugOpenStairs = System.Array.Exists(System.Environment.GetCommandLineArgs(),
+            a => string.Equals(a, "-debugopenstairs", System.StringComparison.OrdinalIgnoreCase));
+        float _debugStairsT = -1f;
+
         void Build(int index, bool report)
         {
             _level?.Destroy();
@@ -66,6 +71,7 @@ namespace IstenmeyenMiras.Gameplay
             _framing = new CameraFraming(_session.Flow.viewTransitionSeconds);
             _framing.Snap(_level.WantsBossView);
             UpdateCamera(1f);
+            _debugStairsT = DebugOpenStairs && index >= 1 ? 0.5f : -1f;
             if (report) _session.ReportFloorEntered(index, index == 0 ? "Diriliş Ocağı" : _level.Floor != null ? _level.Floor.displayName : "Kat " + index);
             WriteSession();
         }
@@ -80,6 +86,7 @@ namespace IstenmeyenMiras.Gameplay
                 float dt = Mathf.Min(Time.deltaTime, maxDelta);
                 if (_level.Boss == null || !_level.Boss.Active) _session.BossName = null;
                 _level.Tick(dt);
+                if (_debugStairsT > 0f && (_debugStairsT -= dt) <= 0f) _level.DebugOpenStairsOnStep();
             }
             else if (_ticking)
             {

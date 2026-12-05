@@ -160,7 +160,7 @@ namespace IstenmeyenMiras.EditorSetup
         static IEnumerable<ParallaxLayer> Mid(Sprite s, float scroll, float heightPx, Color tint, params int[] surfaceRows)
         {
             foreach (int r in surfaceRows)
-                yield return new ParallaxLayer { sprite = s, scroll = scroll, heightPx = heightPx, yOffsetPx = (40 - r) * 16f, repeatYPx = 0f, tint = tint };
+                yield return new ParallaxLayer { sprite = s, scroll = scroll, heightPx = heightPx, yOffsetPx = (40 - r) * 16f, repeatYPx = 0f, tint = tint, grounded = true };
         }
 
         static StateTiming St(string name, float duration = 0f, float durationMax = 0f, float speed = 0f, float range = 0f) =>
@@ -376,7 +376,11 @@ namespace IstenmeyenMiras.EditorSetup
             f.floorIndex = index; f.displayName = name; f.sizeTiles = size; f.bossArena = arena; f.bossDoor = door; f.bossViewHeightTiles = 17f;
             f.bossDefinition = boss; f.glyphs = glyphs; f.sliceEnd = index == 5;
             f.wallTileArt = wall; f.floorTileArt = floorArt; f.tileTint = tint;
-            f.windowBackdropSprite = LoadSprite("Tiles/Windows/window_" + file.Substring(file.IndexOf('_') + 1).Replace("_odasi", ""));
+            string key = file.Substring(file.IndexOf('_') + 1).Replace("_odasi", "");
+            f.windowBackdropSprite = LoadSprite("Tiles/Windows/window_" + key);
+            f.foundationSprite = LoadSprite("Tiles/Foundations/foundation_" + key);
+            f.stepSprite = LoadSprite("Tiles/Stairs/step_" + key); f.stepTopSprite = LoadSprite("Tiles/Stairs/steptop_" + key);
+            f.exitSprite = LoadSprite("Tiles/Stairs/exit_" + key);
             f.ambientBrightness = ambient;
             f.parallaxLayers = layers; f.dressing = dressing;
             EditorUtility.SetDirty(f);

@@ -82,25 +82,33 @@ MonoBehaviour:
     heightPx: 128
     yOffsetPx: 0
     repeatYPx: 128
+    grounded: 0
     tint: {r: 1, g: 1, b: 1, a: 1}
   - sprite: {fileID: 21300000, guid: 08b7e318543323e47b7d56fee2c9132e, type: 3}
     scroll: 0.35
     heightPx: 72
     yOffsetPx: 480
     repeatYPx: 0
+    grounded: 1
     tint: {r: 1, g: 1, b: 1, a: 1}
   - sprite: {fileID: 21300000, guid: 08b7e318543323e47b7d56fee2c9132e, type: 3}
     scroll: 0.35
     heightPx: 72
     yOffsetPx: 256
     repeatYPx: 0
+    grounded: 1
     tint: {r: 1, g: 1, b: 1, a: 1}
   - sprite: {fileID: 21300000, guid: 08b7e318543323e47b7d56fee2c9132e, type: 3}
     scroll: 0.35
     heightPx: 72
     yOffsetPx: 32
     repeatYPx: 0
+    grounded: 1
     tint: {r: 1, g: 1, b: 1, a: 1}
+  foundationSprite: {fileID: 0}
+  stepSprite: {fileID: -4474192636174484969, guid: 7fd1827d77cf53042ab5b31f4c2f3c30, type: 3}
+  stepTopSprite: {fileID: 4653400675651394135, guid: dffa17adbf0b4c348acb6dd1efae3b39, type: 3}
+  exitSprite: {fileID: 3174459059067051894, guid: 8860ca763a5258744bf249e70cd325de, type: 3}
   tileTint: {r: 1, g: 1, b: 1, a: 1}
   wallTileArt: {fileID: 4286737088464758443, guid: 287097dfefbfca246a7b2bc2a7df23ea, type: 3}
   floorTileArt: {fileID: 2277396382991814774, guid: 82e4442564ccd0c428a0f38130607c90, type: 3}

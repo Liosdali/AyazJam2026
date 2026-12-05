@@ -356,6 +356,9 @@ namespace IstenmeyenMiras.Gameplay
         /// <summary>3 px L bracket, its corner pixel on the pivot; rotate 0/90/180/270 for the four corners.</summary>
         public static Sprite DangerCorner => Pattern("danger_corner", new[] { "www", "w..", "w.." }, new Vector2(0.5f / 3f, 2.5f / 3f));
 
+        /// <summary>Gold down-pointing arrow over the open exit (todo-playtest-2026-12-05 3d).</summary>
+        public static Sprite ExitArrow => Pattern("exit_arrow", new[] { ".kkkkkkk.", "kyyyyyyyk", ".kyyyyyk.", "..kyyyk..", "...kyk...", "....k...." }, Bottom);
+
         public static Sprite Ember => Box("ember", 1, 2, Color.white, Color.white, Center);
         public static Sprite Dust => Circle("dust", 2, new Color(1f, 1f, 1f, 0.9f), true);
 
