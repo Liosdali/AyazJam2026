@@ -83,6 +83,12 @@ MonoBehaviour:
   killRollCdRefund: 0.25
   rollPlaceholderSquash: 0.7
   rollClip: {fileID: 7400000, guid: 01b83745b590eb8498266f2399ca608e, type: 2}
+  meleeFxClip: {fileID: 7400000, guid: 3e93d2653b82b3546b32dbaff5e8876c, type: 2}
+  tongueFxClip: {fileID: 7400000, guid: 425f6293b0ed2cd44b0c145ea7229bb1, type: 2}
+  tongueFxLengthPx: 25.15873
+  boltSprite: {fileID: 21300000, guid: 781fd43e0ac14fc41b2ec8e8a8fff0eb, type: 3}
+  boltHitFxClip: {fileID: 7400000, guid: 461b1df3be7e6df4abf482de3d11f4fc, type: 2}
+  healFxClip: {fileID: 7400000, guid: a15d3d2246eb6f34084d76e7bd33ade5, type: 2}
   idleClip: {fileID: 7400000, guid: 030e822495dd425488d606c0a65f3249, type: 2}
   runClip: {fileID: 7400000, guid: 105bbea3a1a91334481af708ac381ffd, type: 2}
   jumpClip: {fileID: 7400000, guid: ad0f53d81947de048aa1a211950403c8, type: 2}

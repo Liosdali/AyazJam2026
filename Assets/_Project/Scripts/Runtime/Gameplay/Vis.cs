@@ -63,6 +63,14 @@ namespace IstenmeyenMiras.Gameplay
 
         /// <summary>Sprite from data or placeholder; if a clip exists it is sampled on the object every frame by <see cref="ClipPlayer"/>.</summary>
         public static Sprite Pick(Sprite data, Sprite fallback) => data != null ? data : fallback;
+
+        /// <summary>Scales <paramref name="sr"/> so its sprite is <paramref name="px"/> game px tall (art projectiles of any import size).</summary>
+        public static void FitHeight(SpriteRenderer sr, float px)
+        {
+            if (sr == null || sr.sprite == null) return;
+            float h = sr.sprite.bounds.size.y;
+            if (h > 0f) sr.transform.localScale = Vector3.one * (px / TileWorld.Tile / h);
+        }
     }
 
     /// <summary>Plays a data AnimationClip by sampling it (no Animator needed). Falls back to whatever sprite is set.</summary>

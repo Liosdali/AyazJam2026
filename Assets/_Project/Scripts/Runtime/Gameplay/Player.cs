@@ -452,7 +452,10 @@ namespace IstenmeyenMiras.Gameplay
                 else L.Feedback(_t.hitStopMelee, _t.shakeMeleePx, _t.shakeMeleeDur);
             }
             float ang = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
-            var fx = L.Burst(PlaceholderArt.MeleeArc(Mathf.RoundToInt(_t.meleeRange), _t.meleeArc), o, 0.12f, Color.white, ang, Order.Projectile);
+            bool left = dir.x < 0f;
+            var fx = _t.meleeFxClip != null
+                ? L.PlayFx(_t.meleeFxClip, Center, left ? ang - 180f : ang, left, 1f, Order.Projectile) // arc art opens away from Torun (pivot at its back)
+                : L.Burst(PlaceholderArt.MeleeArc(Mathf.RoundToInt(_t.meleeRange), _t.meleeArc), o, 0.12f, Color.white, ang, Order.Projectile);
             fx.Follow = this;
         }
 
@@ -461,7 +464,9 @@ namespace IstenmeyenMiras.Gameplay
             if (_boltCd > 0f || Mana < _t.manaCost) return;
             Mana -= _t.manaCost; _boltCd = _t.boltCooldown;
             var pr = new Projectile { Kind = ProjKind.Bolt, Pos = Center + dir * 6f, Vel = dir * _t.boltSpeed, Damage = _t.boltDmg * OutMult(), Radius = 3f, Life = 3f };
-            pr.Sr = Vis.Sprite(L.Root, "Bolt", PlaceholderArt.BoltSprite, Order.Projectile, pr.Pos);
+            pr.Sr = Vis.Sprite(L.Root, "Bolt", Vis.Pick(_t.boltSprite, PlaceholderArt.BoltSprite), Order.Projectile, pr.Pos);
+            if (_t.boltSprite != null) { Vis.FitHeight(pr.Sr, 7f); pr.Sr.transform.rotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg); }
+            pr.HitFx = _t.boltHitFxClip;
             L.Projectiles.Add(pr);
         }
 
@@ -484,8 +489,18 @@ namespace IstenmeyenMiras.Gameplay
                 caught.Hurt(new Hit { Damage = p.tongueDamage * OutMult(), ArmorDamage = p.tongueDamage, Kind = HitKind.Tongue, Dir = -dir, Knock = 0f, FromPlayer = true });
                 caught.PullTowards(o, p.tonguePullSpeed);
             }
-            var line = L.Burst(PlaceholderArt.White, o + dir * len * 0.5f, 0.15f, new Color(0.95f, 0.45f, 0.65f), Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg, Order.Projectile);
-            line.Sr.transform.localScale = new Vector3(len / 16f, 2f / 16f, 1f);
+            float tAng = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
+            if (_t.tongueFxClip != null && _t.tongueFxLengthPx > 0f)
+            {
+                bool left = dir.x < 0f;
+                var tf = L.PlayFx(_t.tongueFxClip, o, left ? tAng - 180f : tAng, left, 1f, Order.Projectile);
+                tf.Sr.transform.localScale = new Vector3((left ? -1f : 1f) * len / _t.tongueFxLengthPx, 1f, 1f); // stretched to the reach
+            }
+            else
+            {
+                var line = L.Burst(PlaceholderArt.White, o + dir * len * 0.5f, 0.15f, new Color(0.95f, 0.45f, 0.65f), tAng, Order.Projectile);
+                line.Sr.transform.localScale = new Vector3(len / 16f, 2f / 16f, 1f);
+            }
         }
 
         void TryFlame(Vector2 dir, float cost)

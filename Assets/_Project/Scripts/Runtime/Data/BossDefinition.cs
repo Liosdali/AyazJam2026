@@ -26,5 +26,6 @@ namespace IstenmeyenMiras
         public AnimationClip brokenClip;
         public AnimationClip lidOpenClip;
         public AnimationClip defeatClip;
+        [Tooltip("Zırh kırılınca bir kez oynar.")] public AnimationClip armorBreakFxClip;
     }
 }

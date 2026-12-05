@@ -1,0 +1,611 @@
+fileFormatVersion: 2
+guid: 60c0db8050345d3498ece29b6e69a958
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5068170706033856887
+    second: fx_potion_burst_03_0
+  - first:
+      213: 4300620518484913078
+    second: fx_potion_burst_03_1
+  - first:
+      213: 6936169230599078166
+    second: fx_potion_burst_03_2
+  - first:
+      213: 4927621999321947031
+    second: fx_potion_burst_03_3
+  - first:
+      213: 8462785076525055096
+    second: fx_potion_burst_03_4
+  - first:
+      213: 4577235334647774541
+    second: fx_potion_burst_03_5
+  - first:
+      213: 1674931361882168534
+    second: fx_potion_burst_03_6
+  - first:
+      213: -235520781574999314
+    second: fx_potion_burst_03_7
+  - first:
+      213: 5979674394555499362
+    second: fx_potion_burst_03_8
+  - first:
+      213: -8621345783536078240
+    second: fx_potion_burst_03_9
+  - first:
+      213: -4538018328437392489
+    second: fx_potion_burst_03_10
+  - first:
+      213: 6260878056875798652
+    second: fx_potion_burst_03_11
+  - first:
+      213: 8255736163640046012
+    second: fx_potion_burst_03_12
+  - first:
+      213: -4239120429280171531
+    second: fx_potion_burst_03_13
+  - first:
+      213: 1220739779497636635
+    second: fx_potion_burst_03_14
+  - first:
+      213: 1489818539581567648
+    second: fx_potion_burst_03_15
+  - first:
+      213: 134419891772118609
+    second: fx_potion_burst_03_16
+  - first:
+      213: -3387053727389055121
+    second: fx_potion_burst_03_17
+  - first:
+      213: 6458435071049650870
+    second: fx_potion_burst_03_18
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 1
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 9
+  spritePivot: {x: 0.5, y: 0}
+  spritePixelsToUnits: 109.333336
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: fx_potion_burst_03_0
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 127
+        width: 16
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98eafcd589d3aa9b0800000000000000
+      internalID: -5068170706033856887
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_potion_burst_03_1
+      rect:
+        serializedVersion: 2
+        x: 106
+        y: 130
+        width: 14
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6bbac0e639fdeab30800000000000000
+      internalID: 4300620518484913078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_potion_burst_03_2
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 137
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6114ad37a29324060800000000000000
+      internalID: 6936169230599078166
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_potion_burst_03_3
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 125
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79b1cf8c91e626440800000000000000
+      internalID: 4927621999321947031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_potion_burst_03_4
+      rect:
+        serializedVersion: 2
+        x: 83
+        y: 111
+        width: 12
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87cb0c8703ad17570800000000000000
+      internalID: 8462785076525055096
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_potion_burst_03_5
+      rect:
+        serializedVersion: 2
+        x: 133
+        y: 114
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4dfb0f194b958f30800000000000000
+      internalID: 4577235334647774541
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_potion_burst_03_6
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 109
+        width: 13
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6dcd520133d8e3710800000000000000
+      internalID: 1674931361882168534
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_potion_burst_03_7
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 90
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee2fff4d8134bbcf0800000000000000
+      internalID: -235520781574999314
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_potion_burst_03_8
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 89
+        width: 9
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 263caff1e221cf250800000000000000
+      internalID: 5979674394555499362
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_potion_burst_03_9
+      rect:
+        serializedVersion: 2
+        x: 91
+        y: 88
+        width: 12
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 062358e00b3da5880800000000000000
+      internalID: -8621345783536078240
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_potion_burst_03_10
+      rect:
+        serializedVersion: 2
+        x: 137
+        y: 94
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79bf64daf58b501c0800000000000000
+      internalID: -4538018328437392489
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_potion_burst_03_11
+      rect:
+        serializedVersion: 2
+        x: 150
+        y: 66
+        width: 21
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c70be12db6b13e650800000000000000
+      internalID: 6260878056875798652
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_potion_burst_03_12
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 68
+        width: 12
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb17c11dc44429270800000000000000
+      internalID: 8255736163640046012
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_potion_burst_03_13
+      rect:
+        serializedVersion: 2
+        x: 21
+        y: 0
+        width: 65
+        height: 81
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f967aced6e9b25c0800000000000000
+      internalID: -4239120429280171531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_potion_burst_03_14
+      rect:
+        serializedVersion: 2
+        x: 82
+        y: 69
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1335289c50f0f010800000000000000
+      internalID: 1220739779497636635
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_potion_burst_03_15
+      rect:
+        serializedVersion: 2
+        x: 91
+        y: 64
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a2fc8f7116eca410800000000000000
+      internalID: 1489818539581567648
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_potion_burst_03_16
+      rect:
+        serializedVersion: 2
+        x: 139
+        y: 65
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 156d2dbed2e8dd100800000000000000
+      internalID: 134419891772118609
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_potion_burst_03_17
+      rect:
+        serializedVersion: 2
+        x: 83
+        y: 31
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6700df8494cef0d0800000000000000
+      internalID: -3387053727389055121
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_potion_burst_03_18
+      rect:
+        serializedVersion: 2
+        x: 85
+        y: 32
+        width: 55
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b2d6d69a78f0a950800000000000000
+      internalID: 6458435071049650870
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      fx_potion_burst_03_0: -5068170706033856887
+      fx_potion_burst_03_1: 4300620518484913078
+      fx_potion_burst_03_10: -4538018328437392489
+      fx_potion_burst_03_11: 6260878056875798652
+      fx_potion_burst_03_12: 8255736163640046012
+      fx_potion_burst_03_13: -4239120429280171531
+      fx_potion_burst_03_14: 1220739779497636635
+      fx_potion_burst_03_15: 1489818539581567648
+      fx_potion_burst_03_16: 134419891772118609
+      fx_potion_burst_03_17: -3387053727389055121
+      fx_potion_burst_03_18: 6458435071049650870
+      fx_potion_burst_03_2: 6936169230599078166
+      fx_potion_burst_03_3: 4927621999321947031
+      fx_potion_burst_03_4: 8462785076525055096
+      fx_potion_burst_03_5: 4577235334647774541
+      fx_potion_burst_03_6: 1674931361882168534
+      fx_potion_burst_03_7: -235520781574999314
+      fx_potion_burst_03_8: 5979674394555499362
+      fx_potion_burst_03_9: -8621345783536078240
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

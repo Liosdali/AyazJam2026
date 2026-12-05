@@ -137,6 +137,8 @@ namespace IstenmeyenMiras.EditorSetup
             var kiler = Load<FloorDefinition>(Floors + "/floor1_kiler.asset");
             if (kiler != null) { kiler.sliceEnd = false; EditorUtility.SetDirty(kiler); }
 
+            Effects();
+
             db.floors = FindAll<FloorDefinition>();
             db.enemies = FindAll<EnemyDefinition>(e => !(e is BossDefinition));
             db.bosses = FindAll<BossDefinition>();
@@ -225,6 +227,127 @@ namespace IstenmeyenMiras.EditorSetup
             var fxClip = fx != null ? SliceSetup.Clip($"Tower/{id}_fx", 8f, false, S(fx)) : null;
             foreach (var a in b.attacks) { if (a == null) continue; a.attackClip = null; a.vfxClip = fxClip; EditorUtility.SetDirty(a); }
             EditorUtility.SetDirty(b);
+        }
+
+        // ---- effects (Art/Sprites/Fx, cut from fx1.jpg / fx2.jpg) ----
+
+        static readonly Vector2 Centre = new Vector2(0.5f, 0.5f), LeftMid = new Vector2(0f, 0.5f);
+
+        /// <summary>
+        /// Imports fx_&lt;name&gt;_01.. so the tallest frame is <paramref name="heightPx"/> game px and builds
+        /// Art/Animations/Fx/&lt;name&gt;.anim (one-shot).
+        /// </summary>
+        static AnimationClip FxClip(string name, float heightPx, Vector2 pivot, float fps = 12f, bool loop = false, float widthPx = 0f)
+        {
+            var names = new List<string>();
+            for (int i = 1; LoadTex($"Fx/Cut/fx_{name}_{i:00}") != null; i++) names.Add($"Fx/Cut/fx_{name}_{i:00}");
+            if (names.Count == 0) { Debug.LogWarning("[TowerContent] no fx frames for " + name); return null; }
+            float ppu = widthPx > 0f
+                ? LoadTex(names[0]).width / (widthPx / 16f)                       // hazards: first frame spans the hazard's width
+                : names.Max(n => SliceSetup.Ppu(n, heightPx / 1.15f));          // Ppu adds BodyToBox; effects want the raw height
+            foreach (var n in names) SliceSetup.ImportOne(n, ppu, pivot);
+            return SliceSetup.Clip("Fx/" + name, fps, loop, names.Select(LoadSprite).ToArray());
+        }
+
+        /// <summary>Floor hazard drawn by its own looping animation, sized to the hazard's width.</summary>
+        static void HazardArt(string id, string fx, float fps)
+        {
+            var h = Load<HazardDefinition>($"{Floors}/{id}.asset");
+            if (h == null) return;
+            h.activeClip = FxClip(fx, 0f, SliceSetup.BottomCentre, fps, true, h.size.x > 0f ? h.size.x : 32f);
+            h.sprite = LoadSprite($"Fx/Cut/fx_{fx}_01");
+            EditorUtility.SetDirty(h);
+        }
+
+        static Texture2D LoadTex(string rel) => AssetDatabase.LoadAssetAtPath<Texture2D>($"Assets/_Project/Art/Sprites/{rel}.png");
+
+        static void Vfx(string attackId, AnimationClip clip, Sprite projectile = null)
+        {
+            var a = Load<AttackDefinition>($"{Enemies}/atk_{attackId}.asset");
+            if (a == null) { Debug.LogWarning("[TowerContent] no attack " + attackId); return; }
+            a.vfxClip = clip; if (projectile != null) a.projectileSprite = projectile;
+            EditorUtility.SetDirty(a);
+        }
+
+        static void EnemyFx(string id, AnimationClip attack = null, AnimationClip death = null, Sprite projectile = null)
+        {
+            var e = Load<EnemyDefinition>($"{Enemies}/{id}.asset");
+            if (e == null) return;
+            e.attackFxClip = attack; e.deathFxClip = death; e.projectileSprite = projectile;
+            EditorUtility.SetDirty(e);
+        }
+
+        static void HazardFx(string id, AnimationClip clip)
+        {
+            var h = Load<HazardDefinition>($"{Floors}/{id}.asset");
+            if (h == null) return;
+            h.activeClip = clip; EditorUtility.SetDirty(h);
+        }
+
+        static void BossBreakFx(string id, AnimationClip clip)
+        {
+            var b = Load<BossDefinition>($"{Enemies}/{id}.asset");
+            if (b == null) return;
+            b.armorBreakFxClip = clip; EditorUtility.SetDirty(b);
+        }
+
+        /// <summary>Gives every boss attack, the enemies that have a matching effect, and the falling hazards their own effect.</summary>
+        static void Effects()
+        {
+            var B = SliceSetup.BottomCentre;
+            var potion = FxClip("potion_burst", 24f, B); var garlicPuff = FxClip("garlic_puff", 36f, Centre); var poison = FxClip("poison_cloud", 40f, B);
+            var ink = FxClip("ink_splash", 14f, Centre); var stampHit = FxClip("stamp_hit", 24f, B); var wave = FxClip("water_wave", 24f, B);
+            var sweep = FxClip("sweep_wind", 22f, Centre); var fire = FxClip("fire_burst", 36f, B, 10f); var soup = FxClip("boiling_soup", 28f, B, 8f);
+            var vinegar = FxClip("vinegar_splash", 24f, B); var jarGarlic = FxClip("jar_garlic", 40f, B, 8f); var stampShock = FxClip("stamp_shock", 40f, B);
+            var shield = FxClip("shield_break", 56f, Centre); var tongue = FxClip("tongue_kiss", 24f, LeftMid); var waterShock = FxClip("water_shock", 32f, B);
+            var purple = FxClip("purple_soup", 28f, B, 8f); var fireRing = FxClip("fire_ring", 20f, B); var ingredient = FxClip("ingredient_burst", 40f, B);
+            var feather = FxClip("feather_slipper", 28f, Centre); var coffee = FxClip("coffee_bolt", 40f, Centre); var sleep = FxClip("sleep_wave", 56f, B, 10f);
+
+            // Büyük Fermente
+            Vfx("vinegar_throw", vinegar); Vfx("jar_slam", vinegar); Vfx("garlic_vapour", jarGarlic); Vfx("garlic_spray", garlicPuff);
+            // Mühürdar
+            Vfx("stamp_slam", stampShock); Vfx("ink_throw", ink, LoadSprite("Fx/Cut/fx_ink_splash_02")); Vfx("paper_gust", null);
+            BossBreakFx("stamp_master", shield);
+            // Prenses Bekleyen
+            Vfx("belly_flop", waterShock); Vfx("pond_throw", wave, LoadSprite("Bosses/Cut/prenses_splash_01")); Vfx("tongue_lash", tongue);
+            // Fokurdayan Baba
+            Vfx("soup_throw", purple, LoadSprite("Fx/Cut/fx_purple_soup_04")); Vfx("lid_slam", fireRing); Vfx("steam_walls", soup);
+            BossBreakFx("angry_cauldron", ingredient);
+            // Uykusuz Cadı
+            Vfx("pillow_throw", feather, LoadSprite("Bosses/Cut/pillow_fly_01")); Vfx("bed_slam", sleep); Vfx("yawn_cone", coffee); Vfx("sleep_fog", sleep);
+            BossBreakFx("sleepless_witch", coffee);
+
+            // enemies
+            EnemyFx("potion_rat", death: potion);
+            EnemyFx("ink_pen", attack: ink, projectile: LoadSprite("Fx/Cut/fx_ink_splash_02"));
+            EnemyFx("sulky_broom", attack: sweep);
+            EnemyFx("sad_frog", death: wave);
+            var pepper = Load<EnemyDefinition>($"{Enemies}/fire_pepper.asset");
+            if (pepper != null && fire != null) { pepper.deathClip = fire; EditorUtility.SetDirty(pepper); } // its burst plays on the body (PickleBomber)
+
+            // Torun: melee arc, sticky tongue, amulet bolt, heal; the stairs opening (fx4.jpg)
+            var tuning = Load<PlayerTuning>(Root + "/PlayerTuning.asset");
+            if (tuning != null)
+            {
+                tuning.meleeFxClip = FxClip("melee_arc", tuning.meleeRange * 1.4f, LeftMid, 20f);
+                tuning.tongueFxClip = FxClip("sticky_tongue", 10f, LeftMid, 16f);
+                var longest = Enumerable.Range(1, 4).Select(i => LoadSprite($"Fx/Cut/fx_sticky_tongue_{i:00}")).Where(t => t != null).ToList();
+                tuning.tongueFxLengthPx = longest.Count > 0 ? longest.Max(t => t.bounds.size.x) * 16f : 0f;
+                SliceSetup.ImportOne("Fx/Cut/fx_bolt_trail_01", 16f, new Vector2(0.85f, 0.5f)); // head at the bolt's position
+                tuning.boltSprite = LoadSprite("Fx/Cut/fx_bolt_trail_01");
+                tuning.boltHitFxClip = FxClip("bolt_hit", 20f, Centre, 8f);
+                tuning.healFxClip = FxClip("heal", 36f, SliceSetup.BottomCentre, 10f);
+                EditorUtility.SetDirty(tuning);
+            }
+            var rules = Load<RunRules>(Root + "/RunRules.asset");
+            if (rules != null) { rules.stairsFxClip = FxClip("stairs_unlock", 48f, SliceSetup.BottomCentre, 8f); EditorUtility.SetDirty(rules); }
+
+            // floor hazards with their own looping art (fx4.jpg)
+            HazardArt("queue_belt", "queue_belt", 8f); HazardArt("slippery_moss", "slippery_moss", 4f); HazardArt("carnivorous_vine", "carnivorous_vine", 5f);
+            HazardArt("pollen_flower", "pollen_flower", 5f); HazardArt("steam_vent", "steam_vent", 6f);
+
+            // falling and lingering hazards
+            HazardFx("mold_bottle_shelf", potion); HazardFx("stamp_drop", stampHit); HazardFx("poison_cloud", poison);
         }
 
         static AttackDefinition Atk(string id, AttackPattern pattern, Action<AttackDefinition> set)

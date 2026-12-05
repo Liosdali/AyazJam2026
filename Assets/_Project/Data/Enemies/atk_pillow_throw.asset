@@ -34,5 +34,5 @@ MonoBehaviour:
   deathCause: 4
   telegraphSprite: {fileID: 0}
   attackClip: {fileID: 0}
-  projectileSprite: {fileID: 0}
-  vfxClip: {fileID: 0}
+  projectileSprite: {fileID: 21300000, guid: 0322993aa02e818499baff3531044427, type: 3}
+  vfxClip: {fileID: 7400000, guid: ab4270034b7076143a7cfa8d4a1270a5, type: 2}

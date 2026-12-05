@@ -71,7 +71,7 @@ namespace IstenmeyenMiras.Gameplay
     {
         public SpriteRenderer Sr; public float Life, MaxLife; public Body Follow; public Vector2 Offset; public bool Fade = true;
         public Vector2 Velocity; public float Spin;
-        public AnimationClip Clip; public ClipPlayer Player;
+        public AnimationClip Clip; public ClipPlayer Anim; public float Speed = 1f;
         float _startAlpha = -1f;
         public bool Tick(float dt)
         {
@@ -81,7 +81,7 @@ namespace IstenmeyenMiras.Gameplay
             if (Follow != null) Sr.transform.position = Vis.ToWorld(Follow.Center + Offset);
             Sr.transform.position += Vis.ToWorld(Velocity * dt);
             Sr.transform.Rotate(0f, 0f, Spin * dt);
-            if (Clip != null) Player.Play(Clip, dt);
+            if (Clip != null) Anim.Play(Clip, dt * Speed);
             if (Fade) { var c = Sr.color; c.a = Mathf.Clamp01(Life / Mathf.Max(0.01f, MaxLife)) * _startAlpha; Sr.color = c; }
             if (Life <= 0f) { Object.Destroy(Sr.gameObject); return false; }
             return true;
@@ -98,6 +98,7 @@ namespace IstenmeyenMiras.Gameplay
     {
         public HazardDefinition Def; public ZoneKind Kind; public Rect Rect; public float Radius; public Vector2 CenterPx;
         public float Life; public bool Permanent; public SpriteRenderer Sr; public float TickTimer; public bool Dead;
+        public ClipPlayer Anim; // loops Def.activeClip (conveyor, moss, vine, pollen, steam)
 
         public bool ContainsFeet(Body b) =>
             b.Grounded && b.Pos.y <= Rect.yMax + 1f && b.Pos.y >= Rect.yMin - 1f && b.Pos.x >= Rect.xMin && b.Pos.x <= Rect.xMax;
@@ -122,6 +123,7 @@ namespace IstenmeyenMiras.Gameplay
     {
         public ProjKind Kind; public Vector2 Pos, Vel; public float Damage, Radius, Life, Height; public DeathCause Cause;
         public bool Gravity; public SpriteRenderer Sr; public bool Dead; public AttackDefinition Attack;
+        public AnimationClip HitFx; // played where it lands or hits Torun
         public void Destroy() { Dead = true; if (Sr != null) Object.Destroy(Sr.gameObject); Sr = null; }
     }
 
@@ -204,7 +206,8 @@ namespace IstenmeyenMiras.Gameplay
                     {
                         if (hitPlayer) p.Hurt(_def.damage, _def.deathCause, _bPos, new Vector2(60f, -60f), true);
                         if (_def.spawnsOnImpact != null) _l.SpawnCloud(_def.spawnsOnImpact, new Vector2(_bPos.x, Mathf.Max(_floorY, _bPos.y - 4f)));
-                        _l.Burst(PlaceholderArt.Ring(10), new Vector2(_bPos.x, _bPos.y), 0.25f, new Color(0.5f, 0.9f, 0.3f));
+                        if (_def.activeClip != null) _l.PlayFx(_def.activeClip, new Vector2(_bPos.x, Mathf.Max(_floorY, _bPos.y - 4f)));
+                        else _l.Burst(PlaceholderArt.Ring(10), new Vector2(_bPos.x, _bPos.y), 0.25f, new Color(0.5f, 0.9f, 0.3f));
                         Object.Destroy(_bottle.gameObject); _bottle = null;
                         if (_shadow != null) Object.Destroy(_shadow.gameObject); _shadow = null;
                         _s = S.Wait; _t = NextInterval();

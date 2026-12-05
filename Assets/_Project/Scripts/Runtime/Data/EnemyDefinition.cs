@@ -57,6 +57,9 @@ namespace IstenmeyenMiras
         public AnimationClip hurtClip;
         public AnimationClip deathClip;
         public Sprite telegraphSprite;
+        [Tooltip("Saldırı efekti: atıcının mermi çarpması, atılganın atılış anı.")] public AnimationClip attackFxClip;
+        [Tooltip("Ölüm efekti (ölümde bir kez oynar).")] public AnimationClip deathFxClip;
+        [Tooltip("Atıcının mermisi (yoksa yer tutucu top).")] public Sprite projectileSprite;
         [Tooltip("Çizim ölçeği (1 = sanat dosyasının boyu). Çarpışma kutusu size ile ayrı ayarlanır.")]
         [Range(0.2f, 2f)] public float visualScale = 1f;
         [Tooltip("Sprite renk çarpanı (aynı sanatı paylaşan düşmanları ayırır).")]

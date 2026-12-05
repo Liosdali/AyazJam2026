@@ -13,7 +13,7 @@ namespace IstenmeyenMiras.EditorSetup
     /// label text and neighbouring fragments by connected-component analysis, defringes the edge by 1 px and aligns
     /// animation sets on one shared bottom-centre canvas. No scaling or filtering is applied.
     /// Entry modes: "sprite" (default: flood + component filter + trim), "all" (flood, keep every non-text
-    /// component, trim), "layer" (flood only, trim), "opaque" (copy the crop untouched).
+    /// component, trim), "layer" (flood only, trim), "opaque" (copy the crop untouched), "glow" (alpha from brightness, for soft glows).
     /// </summary>
     public static class SpriteSheetCutter
     {
@@ -141,6 +141,39 @@ namespace IstenmeyenMiras.EditorSetup
         private static int _loose;
         private static bool _noPocket;
 
+        private struct CheckerGrid
+        {
+            public double sx, sy, ox, oy; public int even, odd;
+            /// <summary>Brightness of the checker square under sheet pixel (x, y).</summary>
+            public int Under(int x, int y) => ((int)Math.Floor((x - ox) / sx) + (int)Math.Floor((y - oy) / sy)) % 2 == 0 ? even : odd;
+        }
+
+        /// <summary>
+        /// The sheet's checkerboard (it is rescaled, so squares are a fractional number of px): square size and phase from
+        /// tone changes along the top row and left column (clear of art and labels), and the two tones' brightness.
+        /// </summary>
+        private static CheckerGrid Checker(Img src)
+        {
+            int V(int x, int y) { var c = src.px[y * src.w + x]; return Math.Max(c.r, Math.Max(c.g, c.b)); }
+            const int rowY = 3, colX = 3; // px row 0 is the sheet's top (LoadJpg flips it)
+            int lo = 255, hi = 0;
+            for (int x = 0; x < src.w; x++) { int v = V(x, rowY); lo = Math.Min(lo, v); hi = Math.Max(hi, v); }
+            int mid = (lo + hi) / 2;
+            var ex = new List<int>(); var ey = new List<int>();
+            for (int x = 1; x < src.w; x++) if ((V(x, rowY) > mid) != (V(x - 1, rowY) > mid)) ex.Add(x);
+            for (int y = 1; y < src.h; y++) if ((V(colX, y) > mid) != (V(colX, y - 1) > mid)) ey.Add(y);
+            double sx = ex.Count > 2 ? (ex[ex.Count - 1] - ex[0]) / (double)(ex.Count - 1) : 32;
+            double sy = ey.Count > 2 ? (ey[ey.Count - 1] - ey[0]) / (double)(ey.Count - 1) : sx;
+            var g = new CheckerGrid { sx = sx, sy = sy, ox = ex.Count > 0 ? ex[0] : 0, oy = ey.Count > 0 ? ey[0] : 0, even = hi, odd = lo };
+            // the square just right of the first x edge on the top row: which tone is it, and which parity?
+            int sampleX = (int)(g.ox + sx * 0.5);
+            bool light = V(sampleX, rowY) > mid;
+            bool evenParity = ((int)Math.Floor((sampleX - g.ox) / sx) + (int)Math.Floor((rowY - g.oy) / sy)) % 2 == 0;
+            if (light != evenParity) { g.even = lo; g.odd = hi; }
+            Debug.Log($"[SpriteSheetCutter] checker sx={sx:0.00} sy={sy:0.00} ox={g.ox} oy={g.oy} lo={lo} hi={hi} edges {ex.Count}/{ey.Count}");
+            return g;
+        }
+
         private static bool IsBg(Color32 c, int tol)
         {
             int mx = Math.Max(c.r, Math.Max(c.g, c.b)), mn = Math.Min(c.r, Math.Min(c.g, c.b));
@@ -184,6 +217,40 @@ namespace IstenmeyenMiras.EditorSetup
             {
                 for (int i = 0; i < px.Length; i++) px[i].a = 255;
                 res.w = w; res.h = h; res.px = px; res.cx = w / 2;
+                return res;
+            }
+
+            if (mode == "glow")
+            {
+                var ck = Checker(src);
+                // Soft glows over the checkerboard cannot be flood-filled: keep what is brighter than its lightest
+                // square (value ~60), fading in up to ~140, and trim. Loses the faint haze, keeps sparkles and beams.
+                int gX0 = w, gY0 = h, gX1 = -1, gY1 = -1;
+                for (int y = 0; y < h; y++)
+                    for (int x = 0; x < w; x++)
+                    {
+                        var c = px[y * w + x];
+                        int mx = Math.Max(c.r, Math.Max(c.g, c.b));
+                        int under = ck.Under(e.x + x, e.y + y);
+                        // glow drawn over the square: observed = under + k (255 - under); drop faint haze (k < 0.18)
+                        double k = (mx - under) / (double)Math.Max(1, 255 - under);
+                        double al = Math.Max(0.0, Math.Min(1.0, (k - 0.18) / 0.45));
+                        int a = (int)(al * 255);
+                        if (a > 0 && k > 0.01)
+                        {
+                            // un-mix the square's grey so edges are not dark
+                            byte U(byte v) => (byte)Math.Max(0, Math.Min(255, (v - (1 - k) * under) / k));
+                            c = new Color32(U(c.r), U(c.g), U(c.b), (byte)a);
+                            px[y * w + x] = c;
+                        }
+                        else px[y * w + x].a = 0;
+                        if (a > 0) { gX0 = Math.Min(gX0, x); gY0 = Math.Min(gY0, y); gX1 = Math.Max(gX1, x); gY1 = Math.Max(gY1, y); }
+                    }
+                if (gX1 < 0) { res.w = 1; res.h = 1; res.px = new Color32[1]; return res; }
+                int gTW = gX1 - gX0 + 1, gTH = gY1 - gY0 + 1;
+                var gt = new Color32[gTW * gTH];
+                for (int y = 0; y < gTH; y++) Array.Copy(px, (gY0 + y) * w + gX0, gt, y * gTW, gTW);
+                res.w = gTW; res.h = gTH; res.px = gt; res.cx = gTW / 2;
                 return res;
             }
 

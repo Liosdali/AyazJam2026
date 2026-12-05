@@ -75,7 +75,8 @@ namespace IstenmeyenMiras.Gameplay
                 if (Armor <= 0f)
                 {
                     Armor = 0f; Enter(S.Stagger);
-                    L.Shards(Center, Size, _def.id == "waiting_princess" ? new Color(1f, 0.75f, 0.4f) : new Color(0.7f, 0.9f, 1f), 14);
+                    if (_def.armorBreakFxClip != null) L.PlayFx(_def.armorBreakFxClip, Center);
+                    else L.Shards(Center, Size, _def.id == "waiting_princess" ? new Color(1f, 0.75f, 0.4f) : new Color(0.7f, 0.9f, 1f), 14);
                     if (h.FromPlayer && P != null && !P.Dead) P.AddMana(_d.Tuning.armorBreakMana); // A4 (design/gdd/dynamic-flow.md §3.5)
                 }
             }
@@ -167,8 +168,14 @@ namespace IstenmeyenMiras.Gameplay
                     {
                         var a = _sprayA;
                         L.Feedback(0f, 1f, 0.12f);
-                        if (a.id == "paper_gust") L.PaperGust(Mouth, _sprayDir, a.range, a.coneAngle);
-                        else L.Burst(PlaceholderArt.Cone("spray", Mathf.RoundToInt(a.range), a.coneAngle, new Color(0.85f, 1f, 0.5f, 0.85f)), Mouth, 0.35f, Color.white, Mathf.Atan2(_sprayDir.y, _sprayDir.x) * Mathf.Rad2Deg);
+                        float ang = Mathf.Atan2(_sprayDir.y, _sprayDir.x) * Mathf.Rad2Deg;
+                        if (a.vfxClip == null && a.id == "paper_gust") L.PaperGust(Mouth, _sprayDir, a.range, a.coneAngle);
+                        else
+                        {
+                            // With its own effect the cone stays as a faint outline of the hurt area (green was Fermente's garlic).
+                            L.Burst(PlaceholderArt.Cone("spray", Mathf.RoundToInt(a.range), a.coneAngle, new Color(0.85f, 1f, 0.5f, 0.85f)), Mouth, 0.35f, a.vfxClip != null ? new Color(1f, 1f, 1f, 0.3f) : Color.white, ang);
+                            if (a.vfxClip != null) L.PlayFx(a.vfxClip, Mouth, _sprayDir.x < 0f ? ang - 180f : ang, _sprayDir.x < 0f);
+                        }
                         if (Level.InCone(Mouth, _sprayDir, a.range, a.coneAngle, P.Box)) P.Hurt(a.damage, a.deathCause, Mouth, new Vector2(120f, -80f), false);
                         _cd[a] = a.cooldown * CdMult; Enter(S.Walk);
                     }
@@ -260,6 +267,8 @@ namespace IstenmeyenMiras.Gameplay
                 if (a.projectileSpeed > 0f) vx = Mathf.Clamp(vx, -a.projectileSpeed, a.projectileSpeed);
                 var pr = new Projectile { Kind = ProjKind.Vinegar, Pos = from, Vel = new Vector2(vx, vy), Damage = a.damage, Cause = a.deathCause, Radius = 3f, Life = 5f, Gravity = true, Attack = a };
                 pr.Sr = Vis.Sprite(L.Root, "Vinegar", Vis.Pick(a.projectileSprite, PlaceholderArt.VinegarBall), Order.Telegraph, pr.Pos);
+                if (a.projectileSprite != null) Vis.FitHeight(pr.Sr, 10f);
+                pr.HitFx = a.vfxClip;
                 L.Projectiles.Add(pr);
             }
         }
@@ -282,7 +291,8 @@ namespace IstenmeyenMiras.Gameplay
             Pos.x = _shadowX; _lift = 0f;
             var c = new Vector2(_shadowX, _groundY);
             DangerZone.Flash(L, SlamRect(_shadowX));
-            L.Burst(PlaceholderArt.Ring(Mathf.RoundToInt(a.radius)), c, 0.3f, new Color(1f, 0.85f, 0.5f));
+            if (a.vfxClip != null) L.PlayFx(a.vfxClip, c);
+            else L.Burst(PlaceholderArt.Ring(Mathf.RoundToInt(a.radius)), c, 0.3f, new Color(1f, 0.85f, 0.5f));
             L.Feedback(0f, _d.Tuning.shakeSlamPx, _d.Tuning.shakeSlamDur); // slam landing shake, no hit-stop (design/gdd/dynamic-flow.md §3.4)
             if (Level.CircleBox(c, a.radius, P.Box)) P.Hurt(a.damage, a.deathCause, c, new Vector2(220f, -160f), true);
             for (int i = -1; i <= 1; i += 2)
@@ -314,6 +324,14 @@ namespace IstenmeyenMiras.Gameplay
             }
             float w = VapourWidth, inner = TileWorld.Tile;
             var ar = L.ArenaPx;
+            if (_vapA.vfxClip != null && (_vapFxT -= dt) <= 0f)
+            {
+                // puffs along the closing edges so each boss's wall reads as its own (steam, sleep, garlic)
+                _vapFxT = 0.45f;
+                float y = ar.yMin + Mathf.Repeat(L.Time * 97f, ar.height * 0.6f);
+                L.PlayFx(_vapA.vfxClip, new Vector2(ar.xMin + inner + w, y));
+                L.PlayFx(_vapA.vfxClip, new Vector2(ar.xMax - inner - w, y), flipX: true);
+            }
             _vapL.Rect = new Rect(ar.xMin + inner, ar.yMin, w, ar.height);
             _vapR.Rect = new Rect(ar.xMax - inner - w, ar.yMin, w, ar.height);
             foreach (var z in new[] { _vapL, _vapR })
@@ -323,6 +341,8 @@ namespace IstenmeyenMiras.Gameplay
                 var col = z.Sr.color; col.a = 0.6f + 0.15f * Mathf.Sin(L.Time * 4f); z.Sr.color = col;
             }
         }
+
+        float _vapFxT;
 
         void RemoveVapour() { _vapourOn = false; _vapL?.Destroy(); _vapR?.Destroy(); _vapL = _vapR = null; }
 

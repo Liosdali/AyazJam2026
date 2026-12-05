@@ -58,8 +58,11 @@ MonoBehaviour:
   windupClip: {fileID: 7400000, guid: 3402a9103ac22b640a2a8c8ca6aa6e43, type: 2}
   attackClip: {fileID: 7400000, guid: 21aa071f65aa1724d8c07f704225490e, type: 2}
   hurtClip: {fileID: 0}
-  deathClip: {fileID: 7400000, guid: 46553d2e1cbfcf24c90017c4e47ecb5f, type: 2}
+  deathClip: {fileID: 7400000, guid: ff6a3386091e3d7449bf5e39eb0a2971, type: 2}
   telegraphSprite: {fileID: 0}
+  attackFxClip: {fileID: 0}
+  deathFxClip: {fileID: 0}
+  projectileSprite: {fileID: 0}
   visualScale: 1
   tint: {r: 1, g: 1, b: 1, a: 1}
   behaviour: 1

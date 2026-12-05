@@ -104,6 +104,14 @@ namespace IstenmeyenMiras
         [Header("Görsel")]
         [Tooltip("Roll klibi yoksa yer tutucu dikey basıklık")] [Range(0.4f, 1f)] public float rollPlaceholderSquash = 0.7f;
         public AnimationClip rollClip;
+
+        [Header("Efektler (Art/Sprites/Fx)")]
+        public AnimationClip meleeFxClip;
+        public AnimationClip tongueFxClip;
+        [Tooltip("Dil klibinin en uzun karesinin boyu (px); dil bu boya göre esnetilir")] public float tongueFxLengthPx;
+        public Sprite boltSprite;
+        public AnimationClip boltHitFxClip;
+        public AnimationClip healFxClip;
         public AnimationClip idleClip;
         public AnimationClip runClip;
         public AnimationClip jumpClip;

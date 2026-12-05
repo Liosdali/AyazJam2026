@@ -55,6 +55,9 @@ MonoBehaviour:
   hurtClip: {fileID: 0}
   deathClip: {fileID: 0}
   telegraphSprite: {fileID: 0}
+  attackFxClip: {fileID: 7400000, guid: 95b499d08b6f1f244920a393b57b00c9, type: 2}
+  deathFxClip: {fileID: 0}
+  projectileSprite: {fileID: 21300000, guid: c4bedb2448091984ebeb14e2bb67c1e0, type: 3}
   visualScale: 1
   tint: {r: 1, g: 1, b: 1, a: 1}
   behaviour: 7

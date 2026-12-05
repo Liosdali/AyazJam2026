@@ -40,6 +40,9 @@ MonoBehaviour:
   hurtClip: {fileID: 0}
   deathClip: {fileID: 7400000, guid: bf7d16ada485e9d42a7949bc5db4e14c, type: 2}
   telegraphSprite: {fileID: 0}
+  attackFxClip: {fileID: 0}
+  deathFxClip: {fileID: 0}
+  projectileSprite: {fileID: 0}
   visualScale: 1
   tint: {r: 1, g: 1, b: 1, a: 1}
   behaviour: 0
@@ -61,3 +64,4 @@ MonoBehaviour:
   brokenClip: {fileID: 7400000, guid: 8571570b68d1d1e4e8c28bf2f9fd00c4, type: 2}
   lidOpenClip: {fileID: 7400000, guid: 8de3f02dacf9e104fa46ff2f4507e005, type: 2}
   defeatClip: {fileID: 7400000, guid: bf7d16ada485e9d42a7949bc5db4e14c, type: 2}
+  armorBreakFxClip: {fileID: 7400000, guid: 18718d40232322f4598c3a4dd7b6bcbb, type: 2}

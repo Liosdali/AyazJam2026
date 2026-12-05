@@ -31,4 +31,4 @@ MonoBehaviour:
   deathCause: 0
   sprite: {fileID: 0}
   telegraphSprite: {fileID: 0}
-  activeClip: {fileID: 0}
+  activeClip: {fileID: 7400000, guid: 14d680891cea7db4fb61f660b7793562, type: 2}

@@ -463,6 +463,7 @@ namespace IstenmeyenMiras.Gameplay
                 Life = lifetime, Permanent = lifetime <= 0f,
             };
             z.Sr = Vis.Sprite(Root, z.Kind.ToString(), Vis.Pick(def.sprite, sticky ? PlaceholderArt.Sticky((int)width) : PlaceholderArt.Puddle((int)width)), Order.Hazard, bottom);
+            if (def.activeClip != null && def.activeClip.isLooping) z.Anim = new ClipPlayer(z.Sr.gameObject);
             Zones.Add(z);
             return z;
         }
@@ -473,6 +474,7 @@ namespace IstenmeyenMiras.Gameplay
             float r = def.radius > 0f ? def.radius : 32f;
             var z = new HazardZone { Def = def, Kind = ZoneKind.Cloud, Radius = r, CenterPx = bottom + new Vector2(0f, r * 0.5f), Life = def.lifetime > 0f ? def.lifetime : 3f };
             z.Sr = Vis.Sprite(Root, "PoisonCloud", Vis.Pick(def.sprite, PlaceholderArt.PoisonCloud((int)r)), Order.Telegraph, z.CenterPx);
+            if (def.activeClip != null) { var c = z.Sr.color; c.a = 0.25f; z.Sr.color = c; PlayFx(def.activeClip, bottom, speed: def.activeClip.length / z.Life); } // the clip shows it; the faint circle keeps the hurt area readable
             Zones.Add(z);
         }
 
@@ -557,7 +559,7 @@ namespace IstenmeyenMiras.Gameplay
         {
             var fx = Burst(sprite, pos, clip != null ? Mathf.Max(0.3f, clip.length) : 0.4f, tint, 0f, Order.Enemy);
             fx.Sr.transform.localScale = new Vector3(facing * scale, scale, 1f);
-            if (clip != null) { fx.Clip = clip; fx.Player = new ClipPlayer(fx.Sr.gameObject); fx.Player.Play(clip, 0f); fx.Fade = false; }
+            if (clip != null) { fx.Clip = clip; fx.Anim = new ClipPlayer(fx.Sr.gameObject); fx.Anim.Play(clip, 0f); fx.Fade = false; }
             Shards(pos + Vector2.up * size.y * 0.5f, size, tint, 8);
         }
 
@@ -574,10 +576,28 @@ namespace IstenmeyenMiras.Gameplay
             }
         }
 
+        /// <summary>
+        /// One-shot sprite animation (Art/Sprites/Fx) at <paramref name="px"/> (the clip's sprites carry their own pivot).
+        /// <paramref name="speed"/> &lt; 1 stretches it (a cloud lasting its hazard's lifetime). Null clip: nothing.
+        /// </summary>
+        public Fx PlayFx(AnimationClip clip, Vector2 px, float rotDeg = 0f, bool flipX = false, float speed = 1f, int order = Order.Telegraph)
+        {
+            if (clip == null) return null;
+            var sr = Vis.Sprite(Root, "Fx", null, order, px);
+            sr.transform.rotation = Quaternion.Euler(0f, 0f, rotDeg);
+            if (flipX) sr.transform.localScale = new Vector3(-1f, 1f, 1f);
+            float s = Mathf.Max(0.05f, speed);
+            var fx = new Fx { Sr = sr, Clip = clip, Anim = new ClipPlayer(sr.gameObject), Speed = s, Life = clip.length / s, MaxLife = clip.length / s, Fade = false };
+            fx.Anim.Play(clip, 0f);
+            _fx.Add(fx);
+            return fx;
+        }
+
         /// <summary>Called by the boss on death: steps become solid, stairs appear (design §7.4 "1.5 s sonra merdiven açılır").</summary>
         public void OpenStairs()
         {
             StairsOpen = true; Map.HiddenStepsSolid = true;
+            if (_hasExit) PlayFx(Data.Rules.stairsFxClip, new Vector2(_exitPx.center.x, _exitPx.yMin));
             for (int row = 0; row < Map.Height; row++)
                 for (int x = 0; x < Map.Width; x++)
                     if (Map.At(x, row) == 'x') _front.SetTile(new Vector3Int(x, Map.Height - 1 - row, 0), _stepTile);
@@ -666,6 +686,7 @@ namespace IstenmeyenMiras.Gameplay
             {
                 var z = Zones[i];
                 if (z.Dead) { Zones.RemoveAt(i); continue; }
+                z.Anim?.Play(z.Def.activeClip, dt);
                 if (!z.Permanent)
                 {
                     z.Life -= dt;
@@ -716,9 +737,10 @@ namespace IstenmeyenMiras.Gameplay
                         pr.Vel = new Vector2(Mathf.Cos(ang), Mathf.Sin(ang)) * pr.Vel.magnitude;
                     }
                     var next = pr.Pos + pr.Vel * dt;
-                    if (pr.Kind == ProjKind.Bolt && HitEnemyAt(pr, next)) { HitSpark(next, pr.Vel, true); pr.Destroy(); continue; }
+                    if (pr.Kind == ProjKind.Bolt && HitEnemyAt(pr, next)) { if (pr.HitFx != null) PlayFx(pr.HitFx, next); else HitSpark(next, pr.Vel, true); pr.Destroy(); continue; }
                     if (pr.Kind == ProjKind.Vinegar && p != null && !p.Dead && CircleBox(next, pr.Radius, p.Box))
                     {
+                        PlayFx(pr.HitFx, pr.Pos);
                         p.Hurt(pr.Damage, pr.Cause, pr.Pos, new Vector2(80f, -60f), pr.Vel.y < 0f);
                         pr.Destroy(); continue;
                     }
@@ -735,8 +757,9 @@ namespace IstenmeyenMiras.Gameplay
                                     var mid = (outside + inside) * 0.5f;
                                     if (Map.IsSolidPoint(mid)) inside = mid; else outside = mid;
                                 }
-                            HitSpark(outside, pr.Vel, true);
+                            if (pr.HitFx != null) PlayFx(pr.HitFx, outside); else HitSpark(outside, pr.Vel, true);
                         }
+                        else if (pr.HitFx != null) PlayFx(pr.HitFx, new Vector2(next.x, pr.Vel.y < 0f ? Mathf.Floor(next.y / 16f) * 16f + 16f : pr.Pos.y));
                         else Burst(PlaceholderArt.Ring(4), pr.Pos, 0.15f, Color.white);
                         pr.Destroy(); continue;
                     }
@@ -777,6 +800,7 @@ namespace IstenmeyenMiras.Gameplay
                 {
                     if (o.Heal && !canHeal) continue; // Dedenin İnadı: heal orbs pass by
                     if (o.Heal) p.Heal(Data.Rules.healOrbAmount); else p.AddMana(Data.Rules.manaOrbAmount);
+                    if (o.Heal) { var hf = PlayFx(Data.Tuning.healFxClip, p.Pos); if (hf != null) { hf.Follow = p; hf.Offset = new Vector2(0f, -p.Size.y * 0.5f); } }
                     Burst(PlaceholderArt.Ring(6), o.Center, 0.2f, o.Heal ? new Color(1f, 0.4f, 0.4f) : new Color(0.4f, 0.6f, 1f));
                     o.Destroy(); Orbs.RemoveAt(i);
                 }

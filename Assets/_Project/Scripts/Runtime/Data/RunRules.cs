@@ -39,6 +39,7 @@ namespace IstenmeyenMiras
         public Sprite stoneCrackedSprite;
         public AnimationClip stoneCrackClip;
         public Sprite deathMarkerSprite;
+        [Tooltip("Boss ölünce merdivende oynar.")] public AnimationClip stairsFxClip;
         public Sprite healOrbSprite;
         public Sprite manaOrbSprite;
     }

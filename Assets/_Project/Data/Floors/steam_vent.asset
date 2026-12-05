@@ -29,6 +29,6 @@ MonoBehaviour:
   telegraph: 0
   spawnsOnImpact: {fileID: 0}
   deathCause: 5
-  sprite: {fileID: 0}
+  sprite: {fileID: 21300000, guid: 4ab301d78fcf04c48ad71cdcd1b9fdc1, type: 3}
   telegraphSprite: {fileID: 0}
-  activeClip: {fileID: 0}
+  activeClip: {fileID: 7400000, guid: 3751e09ca39f01b47a6a04434e64ed8d, type: 2}

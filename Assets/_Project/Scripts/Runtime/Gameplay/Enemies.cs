@@ -117,6 +117,7 @@ namespace IstenmeyenMiras.Gameplay
                 if (od.dropsOrbs) L.DropOrbs(Center);
             }
             L.EnemyDeath(Sr != null ? Sr.sprite : null, Def.deathClip, Pos, Size, Facing, Def.visualScale, Def.tint);
+            if (Def.deathFxClip != null) L.PlayFx(Def.deathFxClip, Pos, flipX: Facing < 0f);
         }
 
         public void Tick(float dt)
@@ -322,7 +323,7 @@ namespace IstenmeyenMiras.Gameplay
                     break;
                 case S.Windup:
                     Vel.x = 0f; Fall(dt, Gravity, 1f, maxFall); Warn?.Tick(dt);
-                    if (_t <= 0f) { if (Warn != null) DangerZone.Flash(L, Warn.Rect); Enter(S.Dash); }
+                    if (_t <= 0f) { if (Warn != null) DangerZone.Flash(L, Warn.Rect); Enter(S.Dash); L.PlayFx(Def.attackFxClip, Pos, flipX: Facing < 0f); }
                     break;
                 case S.Dash:
                     Vel.x = Facing * GameplayData.Spd(Def, "Dash", 260f);
@@ -541,8 +542,9 @@ namespace IstenmeyenMiras.Gameplay
                     if (_t > 0f) break;
                     ClearWarn();
                     var pr = new Projectile { Kind = ProjKind.Vinegar, Pos = Muzzle, Vel = new Vector2(Facing * GameplayData.Spd(Def, "Shot", 140f), 0f), Damage = Def.damage, Cause = Def.deathCause, Radius = 3f, Life = GameplayData.Rng(Def, "Shot", 160f) / GameplayData.Spd(Def, "Shot", 140f) };
-                    pr.Sr = Vis.Sprite(L.Root, "Shot", PlaceholderArt.VinegarBall, Order.Projectile, pr.Pos);
-                    pr.Sr.color = Def.tint;
+                    pr.Sr = Vis.Sprite(L.Root, "Shot", Vis.Pick(Def.projectileSprite, PlaceholderArt.VinegarBall), Order.Projectile, pr.Pos);
+                    pr.Sr.color = Def.tint; pr.HitFx = Def.attackFxClip;
+                    if (Def.projectileSprite != null) Vis.FitHeight(pr.Sr, 6f);
                     L.Projectiles.Add(pr);
                     _s = S.Cooldown; _t = GameplayData.Dur(Def, "Cooldown", 1.8f);
                     break;
