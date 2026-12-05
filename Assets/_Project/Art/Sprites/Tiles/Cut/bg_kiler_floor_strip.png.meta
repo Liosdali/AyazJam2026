@@ -1,0 +1,3575 @@
+fileFormatVersion: 2
+guid: 2b41f319450f385478fc67fe48e1b82d
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7740194730945409830
+    second: bg_kiler_floor_strip_0
+  - first:
+      213: -2303576408613758589
+    second: bg_kiler_floor_strip_1
+  - first:
+      213: 505707538624387158
+    second: bg_kiler_floor_strip_2
+  - first:
+      213: 3032807661502538151
+    second: bg_kiler_floor_strip_3
+  - first:
+      213: -2642217342954592079
+    second: bg_kiler_floor_strip_4
+  - first:
+      213: 5469421610255668237
+    second: bg_kiler_floor_strip_5
+  - first:
+      213: 937419293238464636
+    second: bg_kiler_floor_strip_6
+  - first:
+      213: -4874904004853988734
+    second: bg_kiler_floor_strip_7
+  - first:
+      213: 274053970488359597
+    second: bg_kiler_floor_strip_8
+  - first:
+      213: -7822666079294148408
+    second: bg_kiler_floor_strip_9
+  - first:
+      213: -1491307662946246052
+    second: bg_kiler_floor_strip_10
+  - first:
+      213: -6000292068544991285
+    second: bg_kiler_floor_strip_11
+  - first:
+      213: -1596948975653434254
+    second: bg_kiler_floor_strip_12
+  - first:
+      213: -8247401459847380373
+    second: bg_kiler_floor_strip_13
+  - first:
+      213: 1713702401290577692
+    second: bg_kiler_floor_strip_14
+  - first:
+      213: -5556402867966807031
+    second: bg_kiler_floor_strip_15
+  - first:
+      213: 5236049037192646534
+    second: bg_kiler_floor_strip_16
+  - first:
+      213: 4804375971126118808
+    second: bg_kiler_floor_strip_17
+  - first:
+      213: 4021006373876330980
+    second: bg_kiler_floor_strip_18
+  - first:
+      213: -4500409326955687340
+    second: bg_kiler_floor_strip_19
+  - first:
+      213: -8153227424084155171
+    second: bg_kiler_floor_strip_20
+  - first:
+      213: 3458682231368198002
+    second: bg_kiler_floor_strip_21
+  - first:
+      213: -1313176368883681264
+    second: bg_kiler_floor_strip_22
+  - first:
+      213: -8489771564068944701
+    second: bg_kiler_floor_strip_23
+  - first:
+      213: -6536314795503041617
+    second: bg_kiler_floor_strip_24
+  - first:
+      213: 3738108570803304205
+    second: bg_kiler_floor_strip_25
+  - first:
+      213: -6475526279806353691
+    second: bg_kiler_floor_strip_26
+  - first:
+      213: 5424465339505048323
+    second: bg_kiler_floor_strip_27
+  - first:
+      213: 1161084722679366181
+    second: bg_kiler_floor_strip_28
+  - first:
+      213: -3423061863981193059
+    second: bg_kiler_floor_strip_29
+  - first:
+      213: 8713951327968827193
+    second: bg_kiler_floor_strip_30
+  - first:
+      213: -4051875569604247861
+    second: bg_kiler_floor_strip_31
+  - first:
+      213: -4827848474811779818
+    second: bg_kiler_floor_strip_32
+  - first:
+      213: 8764133660754270482
+    second: bg_kiler_floor_strip_33
+  - first:
+      213: 2204680664316318145
+    second: bg_kiler_floor_strip_34
+  - first:
+      213: -539693306498810895
+    second: bg_kiler_floor_strip_35
+  - first:
+      213: 3360083549612866909
+    second: bg_kiler_floor_strip_36
+  - first:
+      213: -6491267185124837366
+    second: bg_kiler_floor_strip_37
+  - first:
+      213: 6804684222265881317
+    second: bg_kiler_floor_strip_38
+  - first:
+      213: 5571664437707847414
+    second: bg_kiler_floor_strip_39
+  - first:
+      213: 2472886243316195139
+    second: bg_kiler_floor_strip_40
+  - first:
+      213: -7656122974642492483
+    second: bg_kiler_floor_strip_41
+  - first:
+      213: 8529696319766352204
+    second: bg_kiler_floor_strip_42
+  - first:
+      213: 748056652508422539
+    second: bg_kiler_floor_strip_43
+  - first:
+      213: 7945528073211634215
+    second: bg_kiler_floor_strip_44
+  - first:
+      213: 2870119722018329408
+    second: bg_kiler_floor_strip_45
+  - first:
+      213: 9024993156892292627
+    second: bg_kiler_floor_strip_46
+  - first:
+      213: 3653607615985924452
+    second: bg_kiler_floor_strip_47
+  - first:
+      213: 821531627598633335
+    second: bg_kiler_floor_strip_48
+  - first:
+      213: 3182684048275486168
+    second: bg_kiler_floor_strip_49
+  - first:
+      213: 6657689097446220578
+    second: bg_kiler_floor_strip_50
+  - first:
+      213: -3317970800799542204
+    second: bg_kiler_floor_strip_51
+  - first:
+      213: -4671374205039895000
+    second: bg_kiler_floor_strip_52
+  - first:
+      213: -4639174456437525622
+    second: bg_kiler_floor_strip_53
+  - first:
+      213: -4624733277735134089
+    second: bg_kiler_floor_strip_54
+  - first:
+      213: 2696822326410541091
+    second: bg_kiler_floor_strip_55
+  - first:
+      213: -950077414086480746
+    second: bg_kiler_floor_strip_56
+  - first:
+      213: 7364669841439943782
+    second: bg_kiler_floor_strip_57
+  - first:
+      213: 5031986566382241474
+    second: bg_kiler_floor_strip_58
+  - first:
+      213: -8216915222478009721
+    second: bg_kiler_floor_strip_59
+  - first:
+      213: 2466602905801752935
+    second: bg_kiler_floor_strip_60
+  - first:
+      213: -7093504157147344352
+    second: bg_kiler_floor_strip_61
+  - first:
+      213: -8556989608445380884
+    second: bg_kiler_floor_strip_62
+  - first:
+      213: 583662576889430533
+    second: bg_kiler_floor_strip_63
+  - first:
+      213: -4029884521394191454
+    second: bg_kiler_floor_strip_64
+  - first:
+      213: -1641737865024517184
+    second: bg_kiler_floor_strip_65
+  - first:
+      213: -5332359784899986157
+    second: bg_kiler_floor_strip_66
+  - first:
+      213: -1695646169462599369
+    second: bg_kiler_floor_strip_67
+  - first:
+      213: -3116819738346166757
+    second: bg_kiler_floor_strip_68
+  - first:
+      213: -372045670638112487
+    second: bg_kiler_floor_strip_69
+  - first:
+      213: -7213403474593860268
+    second: bg_kiler_floor_strip_70
+  - first:
+      213: 7446489271593540303
+    second: bg_kiler_floor_strip_71
+  - first:
+      213: -7688671591278473238
+    second: bg_kiler_floor_strip_72
+  - first:
+      213: 2539762959285409616
+    second: bg_kiler_floor_strip_73
+  - first:
+      213: -2227052160337083235
+    second: bg_kiler_floor_strip_74
+  - first:
+      213: -5999883049406113227
+    second: bg_kiler_floor_strip_75
+  - first:
+      213: 6998869346293123523
+    second: bg_kiler_floor_strip_76
+  - first:
+      213: -5980585487056590169
+    second: bg_kiler_floor_strip_77
+  - first:
+      213: 2465061501481980287
+    second: bg_kiler_floor_strip_78
+  - first:
+      213: 1434581624630114816
+    second: bg_kiler_floor_strip_79
+  - first:
+      213: -707250820804403603
+    second: bg_kiler_floor_strip_80
+  - first:
+      213: 4192945712570598890
+    second: bg_kiler_floor_strip_81
+  - first:
+      213: 4256416980692999810
+    second: bg_kiler_floor_strip_82
+  - first:
+      213: -6749753185390127571
+    second: bg_kiler_floor_strip_83
+  - first:
+      213: -6272490926926163913
+    second: bg_kiler_floor_strip_84
+  - first:
+      213: 6090627314961255712
+    second: bg_kiler_floor_strip_85
+  - first:
+      213: 5675661991841988364
+    second: bg_kiler_floor_strip_86
+  - first:
+      213: 6633023746751445712
+    second: bg_kiler_floor_strip_87
+  - first:
+      213: 5940984097806386621
+    second: bg_kiler_floor_strip_88
+  - first:
+      213: 1763120249211272609
+    second: bg_kiler_floor_strip_89
+  - first:
+      213: 4001178043575180329
+    second: bg_kiler_floor_strip_90
+  - first:
+      213: -1906105047555387594
+    second: bg_kiler_floor_strip_91
+  - first:
+      213: -623515192165516652
+    second: bg_kiler_floor_strip_92
+  - first:
+      213: -4708452611197275762
+    second: bg_kiler_floor_strip_93
+  - first:
+      213: 1862310204234486852
+    second: bg_kiler_floor_strip_94
+  - first:
+      213: 8403385395584622467
+    second: bg_kiler_floor_strip_95
+  - first:
+      213: -2817808172844647111
+    second: bg_kiler_floor_strip_96
+  - first:
+      213: 7443470695869003161
+    second: bg_kiler_floor_strip_97
+  - first:
+      213: -8405860726386964342
+    second: bg_kiler_floor_strip_98
+  - first:
+      213: 6255088903444380528
+    second: bg_kiler_floor_strip_99
+  - first:
+      213: 7783313983631301406
+    second: bg_kiler_floor_strip_100
+  - first:
+      213: -2580497228740234642
+    second: bg_kiler_floor_strip_101
+  - first:
+      213: -2136035780378104504
+    second: bg_kiler_floor_strip_102
+  - first:
+      213: -5883433843653733197
+    second: bg_kiler_floor_strip_103
+  - first:
+      213: -2578061548544370696
+    second: bg_kiler_floor_strip_104
+  - first:
+      213: 8971728944782953401
+    second: bg_kiler_floor_strip_105
+  - first:
+      213: -1672913907885935074
+    second: bg_kiler_floor_strip_106
+  - first:
+      213: -5826455710324166255
+    second: bg_kiler_floor_strip_107
+  - first:
+      213: 7363005153011532471
+    second: bg_kiler_floor_strip_108
+  - first:
+      213: -3991546967238813992
+    second: bg_kiler_floor_strip_109
+  - first:
+      213: -7965230914243252764
+    second: bg_kiler_floor_strip_110
+  - first:
+      213: -1593120150932920932
+    second: bg_kiler_floor_strip_111
+  - first:
+      213: 5505549482592760352
+    second: bg_kiler_floor_strip_112
+  - first:
+      213: 7377699412477609033
+    second: bg_kiler_floor_strip_113
+  - first:
+      213: 2393208115271012365
+    second: bg_kiler_floor_strip_114
+  - first:
+      213: 6586606801202442825
+    second: bg_kiler_floor_strip_115
+  - first:
+      213: -2545929922472752383
+    second: bg_kiler_floor_strip_116
+  - first:
+      213: 7084827740103790558
+    second: bg_kiler_floor_strip_117
+  - first:
+      213: -8321765012156660449
+    second: bg_kiler_floor_strip_118
+  - first:
+      213: -3925373999549142743
+    second: bg_kiler_floor_strip_119
+  - first:
+      213: 1010465855185002926
+    second: bg_kiler_floor_strip_120
+  - first:
+      213: 7763338680896926048
+    second: bg_kiler_floor_strip_121
+  - first:
+      213: -5213523008077004726
+    second: bg_kiler_floor_strip_122
+  - first:
+      213: 4345853874395250393
+    second: bg_kiler_floor_strip_123
+  - first:
+      213: 92202350621440410
+    second: bg_kiler_floor_strip_124
+  - first:
+      213: 8465438820264307931
+    second: bg_kiler_floor_strip_125
+  - first:
+      213: -897594098972358083
+    second: bg_kiler_floor_strip_126
+  - first:
+      213: 8188581572205936297
+    second: bg_kiler_floor_strip_127
+  - first:
+      213: -3636895541163617184
+    second: bg_kiler_floor_strip_128
+  - first:
+      213: -4639245192981371144
+    second: bg_kiler_floor_strip_129
+  - first:
+      213: 5656879220337995285
+    second: bg_kiler_floor_strip_130
+  - first:
+      213: 5274346870830060213
+    second: bg_kiler_floor_strip_131
+  - first:
+      213: -1698553797568147296
+    second: bg_kiler_floor_strip_132
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 1
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 9
+  spritePivot: {x: 0.5, y: 0}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 68
+        width: 152
+        height: 258
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 623f9563912ba6b60800000000000000
+      internalID: 7740194730945409830
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_1
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 318
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3895b93167d0800e0800000000000000
+      internalID: -2303576408613758589
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_2
+      rect:
+        serializedVersion: 2
+        x: 2523
+        y: 96
+        width: 163
+        height: 230
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65891f7b352a40700800000000000000
+      internalID: 505707538624387158
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_3
+      rect:
+        serializedVersion: 2
+        x: 374
+        y: 303
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a121f7ef72b61a20800000000000000
+      internalID: 3032807661502538151
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_4
+      rect:
+        serializedVersion: 2
+        x: 1835
+        y: 113
+        width: 242
+        height: 182
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b8a0dd5355f45bd0800000000000000
+      internalID: -2642217342954592079
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_5
+      rect:
+        serializedVersion: 2
+        x: 2535
+        y: 291
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d04522ee9f947eb40800000000000000
+      internalID: 5469421610255668237
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_6
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 241
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c70931b61e1620d00800000000000000
+      internalID: 937419293238464636
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_7
+      rect:
+        serializedVersion: 2
+        x: 170
+        y: 227
+        width: 87
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2828c8cc2acd85cb0800000000000000
+      internalID: -4874904004853988734
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_8
+      rect:
+        serializedVersion: 2
+        x: 2253
+        y: 113
+        width: 248
+        height: 131
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: daa7e3852a2adc300800000000000000
+      internalID: 274053970488359597
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_9
+      rect:
+        serializedVersion: 2
+        x: 2300
+        y: 183
+        width: 94
+        height: 107
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c0bc2ba5ae407390800000000000000
+      internalID: -7822666079294148408
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_10
+      rect:
+        serializedVersion: 2
+        x: 158
+        y: 123
+        width: 208
+        height: 107
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c526543f49fcd4be0800000000000000
+      internalID: -1491307662946246052
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_11
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 225
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bcf28c1972eaabca0800000000000000
+      internalID: -6000292068544991285
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_12
+      rect:
+        serializedVersion: 2
+        x: 421
+        y: 156
+        width: 96
+        height: 73
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27cc0cd1e5f76d9e0800000000000000
+      internalID: -1596948975653434254
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_13
+      rect:
+        serializedVersion: 2
+        x: 2499
+        y: 196
+        width: 12
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6242c1a1185b8d80800000000000000
+      internalID: -8247401459847380373
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_14
+      rect:
+        serializedVersion: 2
+        x: 2511
+        y: 184
+        width: 18
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c17a8af114b48c710800000000000000
+      internalID: 1713702401290577692
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_15
+      rect:
+        serializedVersion: 2
+        x: 730
+        y: 179
+        width: 24
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90470e9d701b3e2b0800000000000000
+      internalID: -5556402867966807031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_16
+      rect:
+        serializedVersion: 2
+        x: 841
+        y: 127
+        width: 210
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68fc4688bde2aa840800000000000000
+      internalID: 5236049037192646534
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_17
+      rect:
+        serializedVersion: 2
+        x: 1390
+        y: 155
+        width: 61
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8990566bd729ca240800000000000000
+      internalID: 4804375971126118808
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_18
+      rect:
+        serializedVersion: 2
+        x: 1531
+        y: 168
+        width: 49
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e1fa7a2efb7dc730800000000000000
+      internalID: 4021006373876330980
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_19
+      rect:
+        serializedVersion: 2
+        x: 1557
+        y: 189
+        width: 62
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45293f2bf855b81c0800000000000000
+      internalID: -4500409326955687340
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_20
+      rect:
+        serializedVersion: 2
+        x: 1641
+        y: 170
+        width: 29
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd4ad7efadae9de80800000000000000
+      internalID: -8153227424084155171
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_21
+      rect:
+        serializedVersion: 2
+        x: 1761
+        y: 175
+        width: 50
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27728af1a25bfff20800000000000000
+      internalID: 3458682231368198002
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_22
+      rect:
+        serializedVersion: 2
+        x: 1814
+        y: 162
+        width: 95
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 018304dcc09a6cde0800000000000000
+      internalID: -1313176368883681264
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_23
+      rect:
+        serializedVersion: 2
+        x: 2154
+        y: 178
+        width: 24
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c445734eb54e2a80800000000000000
+      internalID: -8489771564068944701
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_24
+      rect:
+        serializedVersion: 2
+        x: 2184
+        y: 163
+        width: 55
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa349e903585a45a0800000000000000
+      internalID: -6536314795503041617
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_25
+      rect:
+        serializedVersion: 2
+        x: 2520
+        y: 188
+        width: 6
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d07f29690fd60e330800000000000000
+      internalID: 3738108570803304205
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_26
+      rect:
+        serializedVersion: 2
+        x: 379
+        y: 173
+        width: 24
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ee7f66482f4226a0800000000000000
+      internalID: -6475526279806353691
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_27
+      rect:
+        serializedVersion: 2
+        x: 523
+        y: 165
+        width: 36
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30bfd997c72974b40800000000000000
+      internalID: 5424465339505048323
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_28
+      rect:
+        serializedVersion: 2
+        x: 567
+        y: 164
+        width: 10
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 522cf6157600d1010800000000000000
+      internalID: 1161084722679366181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_29
+      rect:
+        serializedVersion: 2
+        x: 577
+        y: 173
+        width: 11
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d98e631fe57de70d0800000000000000
+      internalID: -3423061863981193059
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_30
+      rect:
+        serializedVersion: 2
+        x: 627
+        y: 159
+        width: 50
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93710a5709c2ee870800000000000000
+      internalID: 8713951327968827193
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_31
+      rect:
+        serializedVersion: 2
+        x: 1041
+        y: 169
+        width: 17
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bceb7af13a8d4c7c0800000000000000
+      internalID: -4051875569604247861
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_32
+      rect:
+        serializedVersion: 2
+        x: 1124
+        y: 163
+        width: 21
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 615be652469000db0800000000000000
+      internalID: -4827848474811779818
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_33
+      rect:
+        serializedVersion: 2
+        x: 1166
+        y: 154
+        width: 28
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2195d4d412570a970800000000000000
+      internalID: 8764133660754270482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_34
+      rect:
+        serializedVersion: 2
+        x: 1186
+        y: 171
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c11fbf1269989e10800000000000000
+      internalID: 2204680664316318145
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_35
+      rect:
+        serializedVersion: 2
+        x: 1201
+        y: 168
+        width: 23
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1fb7b721ccf9288f0800000000000000
+      internalID: -539693306498810895
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_36
+      rect:
+        serializedVersion: 2
+        x: 1233
+        y: 163
+        width: 34
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5dfe469f2a61ae20800000000000000
+      internalID: 3360083549612866909
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_37
+      rect:
+        serializedVersion: 2
+        x: 1312
+        y: 149
+        width: 68
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a08fb7823e26ae5a0800000000000000
+      internalID: -6491267185124837366
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_38
+      rect:
+        serializedVersion: 2
+        x: 2243
+        y: 145
+        width: 45
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e2fcd45f381f6e50800000000000000
+      internalID: 6804684222265881317
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_39
+      rect:
+        serializedVersion: 2
+        x: 2501
+        y: 168
+        width: 12
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f6b0414947825d40800000000000000
+      internalID: 5571664437707847414
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_40
+      rect:
+        serializedVersion: 2
+        x: 2522
+        y: 178
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34fdfc6bfe4715220800000000000000
+      internalID: 2472886243316195139
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_41
+      rect:
+        serializedVersion: 2
+        x: 155
+        y: 151
+        width: 9
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dbb2abbe7bcffb590800000000000000
+      internalID: -7656122974642492483
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_42
+      rect:
+        serializedVersion: 2
+        x: 362
+        y: 162
+        width: 48
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4151ad4c919f5670800000000000000
+      internalID: 8529696319766352204
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_43
+      rect:
+        serializedVersion: 2
+        x: 545
+        y: 162
+        width: 22
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b81e1a4ef81a16a00800000000000000
+      internalID: 748056652508422539
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_44
+      rect:
+        serializedVersion: 2
+        x: 582
+        y: 147
+        width: 32
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7226ca47faf244e60800000000000000
+      internalID: 7945528073211634215
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_45
+      rect:
+        serializedVersion: 2
+        x: 794
+        y: 160
+        width: 40
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 043debd3ea6b4d720800000000000000
+      internalID: 2870119722018329408
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_46
+      rect:
+        serializedVersion: 2
+        x: 840
+        y: 163
+        width: 15
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31675e0b5773f3d70800000000000000
+      internalID: 9024993156892292627
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_47
+      rect:
+        serializedVersion: 2
+        x: 1144
+        y: 168
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 469b083e4c834b230800000000000000
+      internalID: 3653607615985924452
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_48
+      rect:
+        serializedVersion: 2
+        x: 1196
+        y: 114
+        width: 223
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 779d3c2a9aaa66b00800000000000000
+      internalID: 821531627598633335
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_49
+      rect:
+        serializedVersion: 2
+        x: 1463
+        y: 163
+        width: 14
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d533c1874a2b2c20800000000000000
+      internalID: 3182684048275486168
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_50
+      rect:
+        serializedVersion: 2
+        x: 1484
+        y: 162
+        width: 15
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 223e54ec5fcd46c50800000000000000
+      internalID: 6657689097446220578
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_51
+      rect:
+        serializedVersion: 2
+        x: 1591
+        y: 162
+        width: 22
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4449933d22334f1d0800000000000000
+      internalID: -3317970800799542204
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_52
+      rect:
+        serializedVersion: 2
+        x: 1751
+        y: 167
+        width: 14
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82e9ca719e1fb2fb0800000000000000
+      internalID: -4671374205039895000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_53
+      rect:
+        serializedVersion: 2
+        x: 1764
+        y: 164
+        width: 17
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a83b9f849675e9fb0800000000000000
+      internalID: -4639174456437525622
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_54
+      rect:
+        serializedVersion: 2
+        x: 2071
+        y: 98
+        width: 121
+        height: 72
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77c5ba73695a1dfb0800000000000000
+      internalID: -4624733277735134089
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_55
+      rect:
+        serializedVersion: 2
+        x: 2225
+        y: 166
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 328fa041e990d6520800000000000000
+      internalID: 2696822326410541091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_56
+      rect:
+        serializedVersion: 2
+        x: 2496
+        y: 154
+        width: 13
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69ce04820a5a0d2f0800000000000000
+      internalID: -950077414086480746
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_57
+      rect:
+        serializedVersion: 2
+        x: 2517
+        y: 163
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66c6f0b7330943660800000000000000
+      internalID: 7364669841439943782
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_58
+      rect:
+        serializedVersion: 2
+        x: 116
+        y: 1
+        width: 637
+        height: 159
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c640cb1f1535d540800000000000000
+      internalID: 5031986566382241474
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_59
+      rect:
+        serializedVersion: 2
+        x: 431
+        y: 146
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78ac2b6e327a7fd80800000000000000
+      internalID: -8216915222478009721
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_60
+      rect:
+        serializedVersion: 2
+        x: 496
+        y: 149
+        width: 18
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 761824236422b3220800000000000000
+      internalID: 2466602905801752935
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_61
+      rect:
+        serializedVersion: 2
+        x: 526
+        y: 148
+        width: 13
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 022d9745d8fce8d90800000000000000
+      internalID: -7093504157147344352
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_62
+      rect:
+        serializedVersion: 2
+        x: 631
+        y: 142
+        width: 21
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce677e9b9477f3980800000000000000
+      internalID: -8556989608445380884
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_63
+      rect:
+        serializedVersion: 2
+        x: 767
+        y: 138
+        width: 11
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5020f247506991800800000000000000
+      internalID: 583662576889430533
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_64
+      rect:
+        serializedVersion: 2
+        x: 785
+        y: 145
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a344780169f218c0800000000000000
+      internalID: -4029884521394191454
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_65
+      rect:
+        serializedVersion: 2
+        x: 797
+        y: 141
+        width: 50
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0cbc7ec2c106739e0800000000000000
+      internalID: -1641737865024517184
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_66
+      rect:
+        serializedVersion: 2
+        x: 1070
+        y: 139
+        width: 31
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31d35761707aff5b0800000000000000
+      internalID: -5332359784899986157
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_67
+      rect:
+        serializedVersion: 2
+        x: 1098
+        y: 143
+        width: 16
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7311e64facad778e0800000000000000
+      internalID: -1695646169462599369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_68
+      rect:
+        serializedVersion: 2
+        x: 1121
+        y: 150
+        width: 13
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1663fa26f4deb4d0800000000000000
+      internalID: -3116819738346166757
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_69
+      rect:
+        serializedVersion: 2
+        x: 1146
+        y: 151
+        width: 18
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 911b4690f6a36daf0800000000000000
+      internalID: -372045670638112487
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_70
+      rect:
+        serializedVersion: 2
+        x: 1185
+        y: 148
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 455b34312c7d4eb90800000000000000
+      internalID: -7213403474593860268
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_71
+      rect:
+        serializedVersion: 2
+        x: 1423
+        y: 134
+        width: 46
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fca17111a8e375760800000000000000
+      internalID: 7446489271593540303
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_72
+      rect:
+        serializedVersion: 2
+        x: 1465
+        y: 114
+        width: 89
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aef853f8ce95c4590800000000000000
+      internalID: -7688671591278473238
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_73
+      rect:
+        serializedVersion: 2
+        x: 1477
+        y: 45
+        width: 168
+        height: 107
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 057d6e984fc0f3320800000000000000
+      internalID: 2539762959285409616
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_74
+      rect:
+        serializedVersion: 2
+        x: 1637
+        y: 143
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9487de0cdbe711e0800000000000000
+      internalID: -2227052160337083235
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_75
+      rect:
+        serializedVersion: 2
+        x: 1642
+        y: 104
+        width: 79
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53ad242c7222cbca0800000000000000
+      internalID: -5999883049406113227
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_76
+      rect:
+        serializedVersion: 2
+        x: 1721
+        y: 150
+        width: 22
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c90c2fb69af02160800000000000000
+      internalID: 6998869346293123523
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_77
+      rect:
+        serializedVersion: 2
+        x: 1745
+        y: 137
+        width: 56
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7aaa22f9f21b00da0800000000000000
+      internalID: -5980585487056590169
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_78
+      rect:
+        serializedVersion: 2
+        x: 2156
+        y: 141
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7113590068a53220800000000000000
+      internalID: 2465061501481980287
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_79
+      rect:
+        serializedVersion: 2
+        x: 2210
+        y: 139
+        width: 41
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00a71690368a8e310800000000000000
+      internalID: 1434581624630114816
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_80
+      rect:
+        serializedVersion: 2
+        x: 2490
+        y: 140
+        width: 34
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6e99da20275f26f0800000000000000
+      internalID: -707250820804403603
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_81
+      rect:
+        serializedVersion: 2
+        x: 2506
+        y: 129
+        width: 14
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae5844019e5503a30800000000000000
+      internalID: 4192945712570598890
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_82
+      rect:
+        serializedVersion: 2
+        x: 2526
+        y: 107
+        width: 29
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28e952641b4d11b30800000000000000
+      internalID: 4256416980692999810
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_83
+      rect:
+        serializedVersion: 2
+        x: 746
+        y: 114
+        width: 89
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2692475d3f0452a0800000000000000
+      internalID: -6749753185390127571
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_84
+      rect:
+        serializedVersion: 2
+        x: 752
+        y: 137
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73094bb2cb2a3f8a0800000000000000
+      internalID: -6272490926926163913
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_85
+      rect:
+        serializedVersion: 2
+        x: 779
+        y: 135
+        width: 17
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02d8e8ff541468450800000000000000
+      internalID: 6090627314961255712
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_86
+      rect:
+        serializedVersion: 2
+        x: 1039
+        y: 119
+        width: 22
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0f7de8b28004ce40800000000000000
+      internalID: 5675661991841988364
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_87
+      rect:
+        serializedVersion: 2
+        x: 1110
+        y: 114
+        width: 82
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0dab9d354fb3d0c50800000000000000
+      internalID: 6633023746751445712
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_88
+      rect:
+        serializedVersion: 2
+        x: 1113
+        y: 129
+        width: 51
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db58efd6f8d927250800000000000000
+      internalID: 5940984097806386621
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_89
+      rect:
+        serializedVersion: 2
+        x: 1697
+        y: 132
+        width: 26
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ad3986768cd77810800000000000000
+      internalID: 1763120249211272609
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_90
+      rect:
+        serializedVersion: 2
+        x: 1723
+        y: 42
+        width: 136
+        height: 103
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92c14624b3a078730800000000000000
+      internalID: 4001178043575180329
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_91
+      rect:
+        serializedVersion: 2
+        x: 1811
+        y: 113
+        width: 55
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63fc1e7ee872c85e0800000000000000
+      internalID: -1906105047555387594
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_92
+      rect:
+        serializedVersion: 2
+        x: 2184
+        y: 138
+        width: 18
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49a3aea7c34d857f0800000000000000
+      internalID: -623515192165516652
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_93
+      rect:
+        serializedVersion: 2
+        x: 2199
+        y: 114
+        width: 61
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8173dbeb4738aeb0800000000000000
+      internalID: -4708452611197275762
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_94
+      rect:
+        serializedVersion: 2
+        x: 836
+        y: 114
+        width: 20
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4445bf8834148d910800000000000000
+      internalID: 1862310204234486852
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_95
+      rect:
+        serializedVersion: 2
+        x: 862
+        y: 113
+        width: 61
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38fd6868e72de9470800000000000000
+      internalID: 8403385395584622467
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_96
+      rect:
+        serializedVersion: 2
+        x: 932
+        y: 114
+        width: 81
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93df66c656225e8d0800000000000000
+      internalID: -2817808172844647111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_97
+      rect:
+        serializedVersion: 2
+        x: 1054
+        y: 114
+        width: 51
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9953d4329258c4760800000000000000
+      internalID: 7443470695869003161
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_98
+      rect:
+        serializedVersion: 2
+        x: 1409
+        y: 112
+        width: 54
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a884c4c9432685b80800000000000000
+      internalID: -8405860726386964342
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_99
+      rect:
+        serializedVersion: 2
+        x: 2171
+        y: 125
+        width: 25
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07b3a40873a8ec650800000000000000
+      internalID: 6255088903444380528
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_100
+      rect:
+        serializedVersion: 2
+        x: 2490
+        y: 130
+        width: 21
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1b9ca194d2e30c60800000000000000
+      internalID: 7783313983631301406
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_101
+      rect:
+        serializedVersion: 2
+        x: 1023
+        y: 114
+        width: 30
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e62fe09417b303cd0800000000000000
+      internalID: -2580497228740234642
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_102
+      rect:
+        serializedVersion: 2
+        x: 1717
+        y: 116
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84de90366c64b52e0800000000000000
+      internalID: -2136035780378104504
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_103
+      rect:
+        serializedVersion: 2
+        x: 2451
+        y: 115
+        width: 68
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b412894718d95ea0800000000000000
+      internalID: -5883433843653733197
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_104
+      rect:
+        serializedVersion: 2
+        x: 2590
+        y: 62
+        width: 53
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f75be54ea2e83cd0800000000000000
+      internalID: -2578061548544370696
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_105
+      rect:
+        serializedVersion: 2
+        x: 705
+        y: 44
+        width: 113
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9bbc0e6e0fbf18c70800000000000000
+      internalID: 8971728944782953401
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_106
+      rect:
+        serializedVersion: 2
+        x: 813
+        y: 80
+        width: 96
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e16f5ac0aad98c8e0800000000000000
+      internalID: -1672913907885935074
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_107
+      rect:
+        serializedVersion: 2
+        x: 935
+        y: 93
+        width: 25
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 191f49eb665442fa0800000000000000
+      internalID: -5826455710324166255
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_108
+      rect:
+        serializedVersion: 2
+        x: 995
+        y: 44
+        width: 104
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b28f900d26ae2660800000000000000
+      internalID: 7363005153011532471
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_109
+      rect:
+        serializedVersion: 2
+        x: 1092
+        y: 40
+        width: 93
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d651717e2d2b98c0800000000000000
+      internalID: -3991546967238813992
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_110
+      rect:
+        serializedVersion: 2
+        x: 1182
+        y: 46
+        width: 103
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ed22926fa0d57190800000000000000
+      internalID: -7965230914243252764
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_111
+      rect:
+        serializedVersion: 2
+        x: 1193
+        y: 97
+        width: 29
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c956027d9a914e9e0800000000000000
+      internalID: -1593120150932920932
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_112
+      rect:
+        serializedVersion: 2
+        x: 1290
+        y: 41
+        width: 90
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 022f643b514a76c40800000000000000
+      internalID: 5505549482592760352
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_113
+      rect:
+        serializedVersion: 2
+        x: 1380
+        y: 42
+        width: 101
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9440654e68ad26660800000000000000
+      internalID: 7377699412477609033
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_114
+      rect:
+        serializedVersion: 2
+        x: 1667
+        y: 44
+        width: 98
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d009f40e912663120800000000000000
+      internalID: 2393208115271012365
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_115
+      rect:
+        serializedVersion: 2
+        x: 1722
+        y: 95
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 942f7d40df3586b50800000000000000
+      internalID: 6586606801202442825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_116
+      rect:
+        serializedVersion: 2
+        x: 1850
+        y: 35
+        width: 99
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10b49f3793a0bacd0800000000000000
+      internalID: -2545929922472752383
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_117
+      rect:
+        serializedVersion: 2
+        x: 1923
+        y: 1
+        width: 596
+        height: 110
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: edf48b7ea4d525260800000000000000
+      internalID: 7084827740103790558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_118
+      rect:
+        serializedVersion: 2
+        x: 2521
+        y: 84
+        width: 25
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f15c022efc6238c80800000000000000
+      internalID: -8321765012156660449
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_119
+      rect:
+        serializedVersion: 2
+        x: 2636
+        y: 73
+        width: 23
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 929a15a15254689c0800000000000000
+      internalID: -3925373999549142743
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_120
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 1
+        width: 53
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea1a6f37755e50e00800000000000000
+      internalID: 1010465855185002926
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_121
+      rect:
+        serializedVersion: 2
+        x: 59
+        y: 63
+        width: 30
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06139e9f56becbb60800000000000000
+      internalID: 7763338680896926048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_122
+      rect:
+        serializedVersion: 2
+        x: 102
+        y: 66
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a408e335278d5a7b0800000000000000
+      internalID: -5213523008077004726
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_123
+      rect:
+        serializedVersion: 2
+        x: 793
+        y: 47
+        width: 102
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9de751dc2139f4c30800000000000000
+      internalID: 4345853874395250393
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_124
+      rect:
+        serializedVersion: 2
+        x: 890
+        y: 44
+        width: 115
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a993f34ac81974100800000000000000
+      internalID: 92202350621440410
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_125
+      rect:
+        serializedVersion: 2
+        x: 1578
+        y: 37
+        width: 97
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bdce7a551c74b7570800000000000000
+      internalID: 8465438820264307931
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_126
+      rect:
+        serializedVersion: 2
+        x: 2491
+        y: 2
+        width: 115
+        height: 94
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3a04423cea1b83f0800000000000000
+      internalID: -897594098972358083
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_127
+      rect:
+        serializedVersion: 2
+        x: 104
+        y: 22
+        width: 55
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9aef4a11e8fa3a170800000000000000
+      internalID: 8188581572205936297
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_128
+      rect:
+        serializedVersion: 2
+        x: 2604
+        y: 45
+        width: 16
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0649dbf36c6278dc0800000000000000
+      internalID: -3636895541163617184
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_129
+      rect:
+        serializedVersion: 2
+        x: 2612
+        y: 2
+        width: 16
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f62866a3171e9fb0800000000000000
+      internalID: -4639245192981371144
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_130
+      rect:
+        serializedVersion: 2
+        x: 2631
+        y: 52
+        width: 14
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51ee881fda5418e40800000000000000
+      internalID: 5656879220337995285
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_131
+      rect:
+        serializedVersion: 2
+        x: 101
+        y: 0
+        width: 25
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b2d40ac88e323940800000000000000
+      internalID: 5274346870830060213
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_floor_strip_132
+      rect:
+        serializedVersion: 2
+        x: 1255
+        y: 38
+        width: 26
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a05f0802568d68e0800000000000000
+      internalID: -1698553797568147296
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      bg_kiler_floor_strip_0: 7740194730945409830
+      bg_kiler_floor_strip_1: -2303576408613758589
+      bg_kiler_floor_strip_10: -1491307662946246052
+      bg_kiler_floor_strip_100: 7783313983631301406
+      bg_kiler_floor_strip_101: -2580497228740234642
+      bg_kiler_floor_strip_102: -2136035780378104504
+      bg_kiler_floor_strip_103: -5883433843653733197
+      bg_kiler_floor_strip_104: -2578061548544370696
+      bg_kiler_floor_strip_105: 8971728944782953401
+      bg_kiler_floor_strip_106: -1672913907885935074
+      bg_kiler_floor_strip_107: -5826455710324166255
+      bg_kiler_floor_strip_108: 7363005153011532471
+      bg_kiler_floor_strip_109: -3991546967238813992
+      bg_kiler_floor_strip_11: -6000292068544991285
+      bg_kiler_floor_strip_110: -7965230914243252764
+      bg_kiler_floor_strip_111: -1593120150932920932
+      bg_kiler_floor_strip_112: 5505549482592760352
+      bg_kiler_floor_strip_113: 7377699412477609033
+      bg_kiler_floor_strip_114: 2393208115271012365
+      bg_kiler_floor_strip_115: 6586606801202442825
+      bg_kiler_floor_strip_116: -2545929922472752383
+      bg_kiler_floor_strip_117: 7084827740103790558
+      bg_kiler_floor_strip_118: -8321765012156660449
+      bg_kiler_floor_strip_119: -3925373999549142743
+      bg_kiler_floor_strip_12: -1596948975653434254
+      bg_kiler_floor_strip_120: 1010465855185002926
+      bg_kiler_floor_strip_121: 7763338680896926048
+      bg_kiler_floor_strip_122: -5213523008077004726
+      bg_kiler_floor_strip_123: 4345853874395250393
+      bg_kiler_floor_strip_124: 92202350621440410
+      bg_kiler_floor_strip_125: 8465438820264307931
+      bg_kiler_floor_strip_126: -897594098972358083
+      bg_kiler_floor_strip_127: 8188581572205936297
+      bg_kiler_floor_strip_128: -3636895541163617184
+      bg_kiler_floor_strip_129: -4639245192981371144
+      bg_kiler_floor_strip_13: -8247401459847380373
+      bg_kiler_floor_strip_130: 5656879220337995285
+      bg_kiler_floor_strip_131: 5274346870830060213
+      bg_kiler_floor_strip_132: -1698553797568147296
+      bg_kiler_floor_strip_14: 1713702401290577692
+      bg_kiler_floor_strip_15: -5556402867966807031
+      bg_kiler_floor_strip_16: 5236049037192646534
+      bg_kiler_floor_strip_17: 4804375971126118808
+      bg_kiler_floor_strip_18: 4021006373876330980
+      bg_kiler_floor_strip_19: -4500409326955687340
+      bg_kiler_floor_strip_2: 505707538624387158
+      bg_kiler_floor_strip_20: -8153227424084155171
+      bg_kiler_floor_strip_21: 3458682231368198002
+      bg_kiler_floor_strip_22: -1313176368883681264
+      bg_kiler_floor_strip_23: -8489771564068944701
+      bg_kiler_floor_strip_24: -6536314795503041617
+      bg_kiler_floor_strip_25: 3738108570803304205
+      bg_kiler_floor_strip_26: -6475526279806353691
+      bg_kiler_floor_strip_27: 5424465339505048323
+      bg_kiler_floor_strip_28: 1161084722679366181
+      bg_kiler_floor_strip_29: -3423061863981193059
+      bg_kiler_floor_strip_3: 3032807661502538151
+      bg_kiler_floor_strip_30: 8713951327968827193
+      bg_kiler_floor_strip_31: -4051875569604247861
+      bg_kiler_floor_strip_32: -4827848474811779818
+      bg_kiler_floor_strip_33: 8764133660754270482
+      bg_kiler_floor_strip_34: 2204680664316318145
+      bg_kiler_floor_strip_35: -539693306498810895
+      bg_kiler_floor_strip_36: 3360083549612866909
+      bg_kiler_floor_strip_37: -6491267185124837366
+      bg_kiler_floor_strip_38: 6804684222265881317
+      bg_kiler_floor_strip_39: 5571664437707847414
+      bg_kiler_floor_strip_4: -2642217342954592079
+      bg_kiler_floor_strip_40: 2472886243316195139
+      bg_kiler_floor_strip_41: -7656122974642492483
+      bg_kiler_floor_strip_42: 8529696319766352204
+      bg_kiler_floor_strip_43: 748056652508422539
+      bg_kiler_floor_strip_44: 7945528073211634215
+      bg_kiler_floor_strip_45: 2870119722018329408
+      bg_kiler_floor_strip_46: 9024993156892292627
+      bg_kiler_floor_strip_47: 3653607615985924452
+      bg_kiler_floor_strip_48: 821531627598633335
+      bg_kiler_floor_strip_49: 3182684048275486168
+      bg_kiler_floor_strip_5: 5469421610255668237
+      bg_kiler_floor_strip_50: 6657689097446220578
+      bg_kiler_floor_strip_51: -3317970800799542204
+      bg_kiler_floor_strip_52: -4671374205039895000
+      bg_kiler_floor_strip_53: -4639174456437525622
+      bg_kiler_floor_strip_54: -4624733277735134089
+      bg_kiler_floor_strip_55: 2696822326410541091
+      bg_kiler_floor_strip_56: -950077414086480746
+      bg_kiler_floor_strip_57: 7364669841439943782
+      bg_kiler_floor_strip_58: 5031986566382241474
+      bg_kiler_floor_strip_59: -8216915222478009721
+      bg_kiler_floor_strip_6: 937419293238464636
+      bg_kiler_floor_strip_60: 2466602905801752935
+      bg_kiler_floor_strip_61: -7093504157147344352
+      bg_kiler_floor_strip_62: -8556989608445380884
+      bg_kiler_floor_strip_63: 583662576889430533
+      bg_kiler_floor_strip_64: -4029884521394191454
+      bg_kiler_floor_strip_65: -1641737865024517184
+      bg_kiler_floor_strip_66: -5332359784899986157
+      bg_kiler_floor_strip_67: -1695646169462599369
+      bg_kiler_floor_strip_68: -3116819738346166757
+      bg_kiler_floor_strip_69: -372045670638112487
+      bg_kiler_floor_strip_7: -4874904004853988734
+      bg_kiler_floor_strip_70: -7213403474593860268
+      bg_kiler_floor_strip_71: 7446489271593540303
+      bg_kiler_floor_strip_72: -7688671591278473238
+      bg_kiler_floor_strip_73: 2539762959285409616
+      bg_kiler_floor_strip_74: -2227052160337083235
+      bg_kiler_floor_strip_75: -5999883049406113227
+      bg_kiler_floor_strip_76: 6998869346293123523
+      bg_kiler_floor_strip_77: -5980585487056590169
+      bg_kiler_floor_strip_78: 2465061501481980287
+      bg_kiler_floor_strip_79: 1434581624630114816
+      bg_kiler_floor_strip_8: 274053970488359597
+      bg_kiler_floor_strip_80: -707250820804403603
+      bg_kiler_floor_strip_81: 4192945712570598890
+      bg_kiler_floor_strip_82: 4256416980692999810
+      bg_kiler_floor_strip_83: -6749753185390127571
+      bg_kiler_floor_strip_84: -6272490926926163913
+      bg_kiler_floor_strip_85: 6090627314961255712
+      bg_kiler_floor_strip_86: 5675661991841988364
+      bg_kiler_floor_strip_87: 6633023746751445712
+      bg_kiler_floor_strip_88: 5940984097806386621
+      bg_kiler_floor_strip_89: 1763120249211272609
+      bg_kiler_floor_strip_9: -7822666079294148408
+      bg_kiler_floor_strip_90: 4001178043575180329
+      bg_kiler_floor_strip_91: -1906105047555387594
+      bg_kiler_floor_strip_92: -623515192165516652
+      bg_kiler_floor_strip_93: -4708452611197275762
+      bg_kiler_floor_strip_94: 1862310204234486852
+      bg_kiler_floor_strip_95: 8403385395584622467
+      bg_kiler_floor_strip_96: -2817808172844647111
+      bg_kiler_floor_strip_97: 7443470695869003161
+      bg_kiler_floor_strip_98: -8405860726386964342
+      bg_kiler_floor_strip_99: 6255088903444380528
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -72,10 +72,11 @@ MonoBehaviour:
     text: "Ma\u015Fallah trakt\xF6r far\u0131 gibi parl\u0131yorsun; ak\u015Fam k\xF6yde
       elektrikler kesilirse seni bah\xE7eye dikeriz."
     stageDirection: 
+    skippableUnseen: 0
     portraitSprite: {fileID: 0}
     panelArt: {fileID: 0}
   unique: 1
-  iconSprite: {fileID: 0}
+  iconSprite: {fileID: 21300000, guid: b3c401c047707044895ba3f6699aed2d, type: 3}
   markOverlaySprite: {fileID: 0}
   markOverlayClip: {fileID: 0}
-  cardArt: {fileID: 0}
+  cardArt: {fileID: 21300000, guid: b3c401c047707044895ba3f6699aed2d, type: 3}

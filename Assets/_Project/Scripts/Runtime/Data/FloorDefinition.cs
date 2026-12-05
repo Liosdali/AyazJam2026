@@ -36,12 +36,16 @@ namespace IstenmeyenMiras
         public GameObject tilemapPrefab;
         public FloorSection[] sections = Array.Empty<FloorSection>();
         public RectInt bossArena;
+        [Tooltip("Boss odası kapı aralığı (tile, y aşağı; bossArena ile aynı koordinat). (0,0,0,0) = mühür yok. Oyuncu tamamen içeri girince ve boss yaşıyorsa kapanır.")]
+        public RectInt bossDoor;
+        [Tooltip("Boss arenası görüş yüksekliği (tile). 0 = FlowTuning.bossViewHeightTiles.")]
+        [Range(0f, 24f)] public float bossViewHeightTiles = 0f;
         public BossDefinition bossDefinition;
 
         [Header("Işık")]
         [Tooltip("Torun ışık yarıçapı (px)")] public float lightRadius = 96f;
         [Tooltip("Işık dışı parlaklık")] [Range(0f, 1f)] public float ambientBrightness = 0.15f;
-        public float lanternRadius = 64f;
+        [Tooltip("Fener ışık yarıçapı (px). Yakın kamerada 40 civarı okunur kalır.")] public float lanternRadius = 40f;
 
         [Header("Anlatı")]
         [Tooltip("Boşsa WitchNotes.floorNotes kullanılır")] public DialogueLine witchNote = new DialogueLine(Speaker.Cadi, "");
@@ -52,5 +56,38 @@ namespace IstenmeyenMiras
         public Sprite backgroundSprite;
         public Sprite windowBackdropSprite;
         public Sprite bannerSprite;
+        [Tooltip("Kapalı boss kapısı (pivot: alt orta, kapı aralığının alt ortasına konur). Boşsa yer tutucu çizilir.")]
+        public Sprite bossDoorSprite;
+        [Tooltip("Arka plan katmanları (arkadan öne). Boşsa arka tuğla tile'ları çizilir; doluysa onların yerine bunlar çizilir.")]
+        public ParallaxLayer[] parallaxLayers = Array.Empty<ParallaxLayer>();
+        [Tooltip("Ön (katı) tile rengi çarpanı; sanatla uyum için.")]
+        public Color tileTint = Color.white;
+
+        [Header("Görsel: hub (kat 0)")]
+        [Tooltip("Dede'nin bekleme klibi (semaver karede). Boşsa yer tutucu Dede + semaver çizilir.")]
+        public AnimationClip npcIdleClip;
+        [Tooltip("Ocak sprite'ı (pivot alt orta). Boşsa yer tutucu.")]
+        public Sprite hearthSprite;
+        [Tooltip("Semaver sprite'ı; npcIdleClip doluysa çizilmez (Dede karesinde var).")]
+        public Sprite samovarSprite;
+    }
+
+    /// <summary>
+    /// One horizontally tiled background layer (design §7.3 look). Drawn behind tiles, scrolled by <see cref="scroll"/>
+    /// relative to the camera, repeated vertically every <see cref="repeatYPx"/> so each zig-zag band gets its own copy.
+    /// </summary>
+    [Serializable]
+    public class ParallaxLayer
+    {
+        public Sprite sprite;
+        [Tooltip("0 = dünyayla kayar (tile gibi), 1 = kameraya yapışık. Uzak katman büyük değer.")]
+        [Range(0f, 1f)] public float scroll = 0.5f;
+        [Tooltip("Çizim yüksekliği (px); genişlik orana göre.")]
+        public float heightPx = 112f;
+        [Tooltip("İlk kopyanın alt kenarı (dünya px, y yukarı).")]
+        public float yOffsetPx = 0f;
+        [Tooltip("Dikey tekrar aralığı (px). 0 = tek kopya.")]
+        public float repeatYPx = 0f;
+        public Color tint = Color.white;
     }
 }

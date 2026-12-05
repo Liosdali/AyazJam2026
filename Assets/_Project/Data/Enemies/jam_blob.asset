@@ -38,8 +38,8 @@ MonoBehaviour:
     hazardLifetime: 0
     dropsOrbs: 1
   microEffects: []
-  idleClip: {fileID: 0}
-  moveClip: {fileID: 0}
+  idleClip: {fileID: 7400000, guid: bcb3a6fabae3a3e429d8e0c65071b3de, type: 2}
+  moveClip: {fileID: 7400000, guid: bcb3a6fabae3a3e429d8e0c65071b3de, type: 2}
   windupClip: {fileID: 0}
   attackClip: {fileID: 0}
   hurtClip: {fileID: 0}

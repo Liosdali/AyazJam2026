@@ -42,7 +42,7 @@ namespace IstenmeyenMiras.DebugTools
             yield return Shot("01-title");
 
             s.RequestStart();
-            yield return Wait(0.5f);
+            yield return Wait(2.5f); // intro video needs time to prepare its first frame
             yield return Shot("02-opening");
 
             s.RequestOpeningDone();

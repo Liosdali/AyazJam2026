@@ -1,0 +1,65 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5e238c83aba5d574a8aaf6771fa67074, type: 3}
+  m_Name: floor0_hub
+  m_EditorClassIdentifier: IstenmeyenMiras.Runtime::IstenmeyenMiras.FloorDefinition
+  floorIndex: 0
+  displayName: "Dirili\u015F Oca\u011F\u0131"
+  sizeTiles: {x: 40, y: 12}
+  sceneName: 
+  tilemapPrefab: {fileID: 0}
+  sections: []
+  bossArena:
+    x: 0
+    y: 0
+    width: 0
+    height: 0
+  bossDoor:
+    x: 0
+    y: 0
+    width: 0
+    height: 0
+  bossViewHeightTiles: 0
+  bossDefinition: {fileID: 0}
+  lightRadius: 96
+  ambientBrightness: 0.15
+  lanternRadius: 40
+  witchNote:
+    speaker: 2
+    text: 
+    stageDirection: 
+    skippableUnseen: 0
+    portraitSprite: {fileID: 0}
+    panelArt: {fileID: 0}
+  dedeDialogue: {fileID: 0}
+  sliceEnd: 0
+  backgroundSprite: {fileID: 21300000, guid: 1ea1fba0478f75340be682c478fc7902, type: 3}
+  windowBackdropSprite: {fileID: 0}
+  bannerSprite: {fileID: 0}
+  bossDoorSprite: {fileID: 0}
+  parallaxLayers:
+  - sprite: {fileID: 21300000, guid: 1ea1fba0478f75340be682c478fc7902, type: 3}
+    scroll: 0.3
+    heightPx: 144
+    yOffsetPx: 32
+    repeatYPx: 0
+    tint: {r: 0.85, g: 0.8, b: 0.8, a: 1}
+  - sprite: {fileID: 21300000, guid: 22b99fbb91281f344aab1a954aaf3863, type: 3}
+    scroll: 0.15
+    heightPx: 56
+    yOffsetPx: 32
+    repeatYPx: 0
+    tint: {r: 0.75, g: 0.72, b: 0.72, a: 1}
+  tileTint: {r: 0.62, g: 0.56, b: 0.56, a: 1}
+  npcIdleClip: {fileID: 7400000, guid: 176b2ea0cd02a4147ab868654d843c89, type: 2}
+  hearthSprite: {fileID: 21300000, guid: 048ab5c6d5b66274ebc46d8427b28133, type: 3}
+  samovarSprite: {fileID: 21300000, guid: 1c887ea75d081f24ababa9062016952b, type: 3}

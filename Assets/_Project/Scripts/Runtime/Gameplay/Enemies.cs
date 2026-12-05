@@ -15,6 +15,8 @@ namespace IstenmeyenMiras.Gameplay
         readonly ClipPlayer _clip;
         SpriteRenderer _barBack, _bar;
         protected float Flash;
+        /// <summary>True when a data clip drove the sprite this frame (placeholder sprite swaps must then stay off).</summary>
+        protected bool ClipActive;
 
         protected Enemy(Level l, EnemyDefinition def, Vector2 pos, Sprite placeholder, int order = Order.Enemy)
         {
@@ -126,7 +128,7 @@ namespace IstenmeyenMiras.Gameplay
             base.Sync();
             var s = Go.transform.localScale; Go.transform.localScale = new Vector3(Facing * Mathf.Abs(s.x), s.y, 1f);
             if (Sr != null) Sr.color = Flash > 0f ? new Color(1f, 0.6f, 0.6f) : Color.white;
-            _clip.Play(Flash > 0f && Def.hurtClip != null ? Def.hurtClip : CurrentClip, L.GameDt); // frozen during hit-stop (engine notes REQUIRED 3)
+            ClipActive = _clip.Play(Flash > 0f && Def.hurtClip != null ? Def.hurtClip : CurrentClip, L.GameDt); // frozen during hit-stop (engine notes REQUIRED 3)
             if (_bar != null)
             {
                 var top = Pos + new Vector2(0f, Size.y + 3f);
@@ -237,7 +239,7 @@ namespace IstenmeyenMiras.Gameplay
             if (_s == S.Exploded) return;
             _s = S.Exploded; _t = GameplayData.Dur(Def, "Explode", 1.0f);
             L.Explosion(Center, GameplayData.Rng(Def, "Explode", 40f), Def.damage, Def.deathCause, Def.knockback, this);
-            if (Sr != null) Sr.enabled = false;
+            if (Sr != null) Sr.enabled = Def.deathClip != null; // the explode clip plays in place; placeholder just vanishes
         }
 
         public override void Sync()
@@ -332,7 +334,7 @@ namespace IstenmeyenMiras.Gameplay
             base.Sync();
             if (Go == null) return;
             bool wind = _s == S.Windup && !Dead;
-            if (Sr != null) Sr.sprite = wind ? PlaceholderArt.RatTail : PlaceholderArt.Rat;
+            if (Sr != null && !ClipActive) Sr.sprite = wind ? PlaceholderArt.RatTail : PlaceholderArt.Rat;
             if (wind && _bang == null) _bang = Vis.Sprite(L.Root, "Bang", Vis.Pick(Def.telegraphSprite, PlaceholderArt.Bang), Order.Telegraph, Pos);
             if (!wind && _bang != null) { Object.Destroy(_bang.gameObject); _bang = null; }
             if (_bang != null) _bang.transform.position = Vis.ToWorld(Pos + new Vector2(0f, Size.y + 4f));

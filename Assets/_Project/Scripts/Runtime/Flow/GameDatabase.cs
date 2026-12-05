@@ -20,6 +20,12 @@ namespace IstenmeyenMiras
         public BossDefinition[] bosses = new BossDefinition[0];
         public HazardDefinition[] hazards = new HazardDefinition[0];
         public MicroEffectDefinition[] microEffects = new MicroEffectDefinition[0];
+        /// <summary>Intro video played after the title menu (replaces the opening text panels); null = text panels.</summary>
+        public UnityEngine.Video.VideoClip introVideo;
+        /// <summary>Text-free wood button for menus (generated from the user's UI sheet); null = parchment buttons.</summary>
+        public Sprite uiWoodButton;
+        /// <summary>Wood frame panel for menus; null = parchment panel.</summary>
+        public Sprite uiWoodPanel;
         /// <summary>Optional UI font; null uses the built-in one.</summary>
         public Font uiFont;
     }

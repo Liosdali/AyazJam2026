@@ -64,6 +64,20 @@ namespace IstenmeyenMiras.UI
             return g != null && g.startButton.wasPressedThisFrame;
         }
 
+        /// <summary>Any keyboard key, mouse button or gamepad button this frame (used to skip the intro video).</summary>
+        public static bool AnyPressed()
+        {
+            var k = Keyboard.current;
+            if (k != null && k.anyKey.wasPressedThisFrame) return true;
+            var m = Mouse.current;
+            if (m != null && (m.leftButton.wasPressedThisFrame || m.rightButton.wasPressedThisFrame)) return true;
+            var g = Gamepad.current;
+            if (g == null) return false;
+            foreach (var c in g.allControls)
+                if (c is UnityEngine.InputSystem.Controls.ButtonControl b && b.wasPressedThisFrame) return true;
+            return false;
+        }
+
         /// <summary>Tab or gamepad Select held.</summary>
         public static bool InventoryHeld()
         {

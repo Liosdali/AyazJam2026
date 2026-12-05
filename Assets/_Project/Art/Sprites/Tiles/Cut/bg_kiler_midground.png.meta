@@ -1,0 +1,689 @@
+fileFormatVersion: 2
+guid: 22b99fbb91281f344aab1a954aaf3863
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6733610175417612564
+    second: bg_kiler_midground_0
+  - first:
+      213: 4649986719805968696
+    second: bg_kiler_midground_1
+  - first:
+      213: 3341133782159090845
+    second: bg_kiler_midground_2
+  - first:
+      213: 2436285778371987505
+    second: bg_kiler_midground_3
+  - first:
+      213: -5500551281360688891
+    second: bg_kiler_midground_4
+  - first:
+      213: -1818174618782057015
+    second: bg_kiler_midground_5
+  - first:
+      213: 2201690433853041246
+    second: bg_kiler_midground_6
+  - first:
+      213: 1646872106705636248
+    second: bg_kiler_midground_7
+  - first:
+      213: -4737110375743671913
+    second: bg_kiler_midground_8
+  - first:
+      213: -4419099930945935500
+    second: bg_kiler_midground_9
+  - first:
+      213: -8598397640259932863
+    second: bg_kiler_midground_10
+  - first:
+      213: -6262296924974549977
+    second: bg_kiler_midground_11
+  - first:
+      213: -7788084056184603695
+    second: bg_kiler_midground_12
+  - first:
+      213: 2157575825777650513
+    second: bg_kiler_midground_13
+  - first:
+      213: 544944299101539943
+    second: bg_kiler_midground_14
+  - first:
+      213: -107181287547521931
+    second: bg_kiler_midground_15
+  - first:
+      213: 5593594943791850682
+    second: bg_kiler_midground_16
+  - first:
+      213: -5374284013734233396
+    second: bg_kiler_midground_17
+  - first:
+      213: 1029661599832457308
+    second: bg_kiler_midground_18
+  - first:
+      213: -2195042024079522262
+    second: bg_kiler_midground_19
+  - first:
+      213: 7441234005626673191
+    second: bg_kiler_midground_20
+  - first:
+      213: 3257792150127777572
+    second: bg_kiler_midground_21
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 1
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 9
+  spritePivot: {x: 0.5, y: 0}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: bg_kiler_midground_0
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 408
+        width: 88
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 419f8b147c6927d50800000000000000
+      internalID: 6733610175417612564
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_midground_1
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 0
+        width: 436
+        height: 426
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8319154f842188040800000000000000
+      internalID: 4649986719805968696
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_midground_2
+      rect:
+        serializedVersion: 2
+        x: 433
+        y: 407
+        width: 91
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9466a809771e5e20800000000000000
+      internalID: 3341133782159090845
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_midground_3
+      rect:
+        serializedVersion: 2
+        x: 478
+        y: 0
+        width: 398
+        height: 433
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 138c237e10d6fc120800000000000000
+      internalID: 2436285778371987505
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_midground_4
+      rect:
+        serializedVersion: 2
+        x: 794
+        y: 407
+        width: 89
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5092da5b0cd1aa3b0800000000000000
+      internalID: -5500551281360688891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_midground_5
+      rect:
+        serializedVersion: 2
+        x: 887
+        y: 4
+        width: 298
+        height: 429
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9cd3ddb31db84c6e0800000000000000
+      internalID: -1818174618782057015
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_midground_6
+      rect:
+        serializedVersion: 2
+        x: 1176
+        y: 407
+        width: 91
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5aaf27d8c9fd8e10800000000000000
+      internalID: 2201690433853041246
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_midground_7
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 392
+        width: 74
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89b40be947ddad610800000000000000
+      internalID: 1646872106705636248
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_midground_8
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 393
+        width: 75
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7913bf72637624eb0800000000000000
+      internalID: -4737110375743671913
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_midground_9
+      rect:
+        serializedVersion: 2
+        x: 801
+        y: 393
+        width: 76
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 477a305b6043ca2c0800000000000000
+      internalID: -4419099930945935500
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_midground_10
+      rect:
+        serializedVersion: 2
+        x: 1185
+        y: 393
+        width: 78
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14defb607ea5ca880800000000000000
+      internalID: -8598397640259932863
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_midground_11
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 379
+        width: 65
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 724fed4302ad719a0800000000000000
+      internalID: -6262296924974549977
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_midground_12
+      rect:
+        serializedVersion: 2
+        x: 445
+        y: 379
+        width: 66
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1dbbb3e50da2be390800000000000000
+      internalID: -7788084056184603695
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_midground_13
+      rect:
+        serializedVersion: 2
+        x: 1189
+        y: 379
+        width: 67
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15b627f38cf31fd10800000000000000
+      internalID: 2157575825777650513
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_midground_14
+      rect:
+        serializedVersion: 2
+        x: 411
+        y: 13
+        width: 68
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76e425ae3f7009700800000000000000
+      internalID: 544944299101539943
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_midground_15
+      rect:
+        serializedVersion: 2
+        x: 419
+        y: 72
+        width: 56
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5743925df27338ef0800000000000000
+      internalID: -107181287547521931
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_midground_16
+      rect:
+        serializedVersion: 2
+        x: 435
+        y: 73
+        width: 98
+        height: 302
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab4622a17f070ad40800000000000000
+      internalID: 5593594943791850682
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_midground_17
+      rect:
+        serializedVersion: 2
+        x: 1177
+        y: 3
+        width: 90
+        height: 373
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cca7f47e925ba65b0800000000000000
+      internalID: -5374284013734233396
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_midground_18
+      rect:
+        serializedVersion: 2
+        x: 12
+        y: 57
+        width: 46
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c50cfd805c71a4e00800000000000000
+      internalID: 1029661599832457308
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_midground_19
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 38
+        width: 46
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a268fafa8e4a981e0800000000000000
+      internalID: -2195042024079522262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_midground_20
+      rect:
+        serializedVersion: 2
+        x: 791
+        y: 6
+        width: 91
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7285feb17e2944760800000000000000
+      internalID: 7441234005626673191
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_kiler_midground_21
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 5
+        width: 51
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4271c6433b0063d20800000000000000
+      internalID: 3257792150127777572
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      bg_kiler_midground_0: 6733610175417612564
+      bg_kiler_midground_1: 4649986719805968696
+      bg_kiler_midground_10: -8598397640259932863
+      bg_kiler_midground_11: -6262296924974549977
+      bg_kiler_midground_12: -7788084056184603695
+      bg_kiler_midground_13: 2157575825777650513
+      bg_kiler_midground_14: 544944299101539943
+      bg_kiler_midground_15: -107181287547521931
+      bg_kiler_midground_16: 5593594943791850682
+      bg_kiler_midground_17: -5374284013734233396
+      bg_kiler_midground_18: 1029661599832457308
+      bg_kiler_midground_19: -2195042024079522262
+      bg_kiler_midground_2: 3341133782159090845
+      bg_kiler_midground_20: 7441234005626673191
+      bg_kiler_midground_21: 3257792150127777572
+      bg_kiler_midground_3: 2436285778371987505
+      bg_kiler_midground_4: -5500551281360688891
+      bg_kiler_midground_5: -1818174618782057015
+      bg_kiler_midground_6: 2201690433853041246
+      bg_kiler_midground_7: 1646872106705636248
+      bg_kiler_midground_8: -4737110375743671913
+      bg_kiler_midground_9: -4419099930945935500
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

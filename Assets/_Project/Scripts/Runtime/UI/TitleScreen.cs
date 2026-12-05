@@ -15,22 +15,25 @@ namespace IstenmeyenMiras.UI
             UIKit.Img(Root, UIColors.Night, null, true);
 
             // Crooked tower silhouette on the field, purely decorative.
-            var tower = UIKit.Box(Root, "Tower", new Vector2(0.78f, 0f), new Vector2(0f, 250f), new Vector2(150f, 500f));
+            var tower = UIKit.Box(Root, "Tower", new Vector2(0.88f, 0f), new Vector2(0f, 250f), new Vector2(150f, 500f));
             UIKit.Img(tower, new Color(0.17f, 0.12f, 0.22f));
             tower.localEulerAngles = new Vector3(0f, 0f, 4f);
             var field = UIKit.Rect(Root, "Field", Vector2.zero, new Vector2(1f, 0f), Vector2.zero, new Vector2(0f, 90f));
             UIKit.Img(field, new Color(0.22f, 0.3f, 0.14f));
 
-            var card = UIKit.Box(Root, "TitleCard", new Vector2(0.38f, 0.5f), new Vector2(0f, 40f), new Vector2(620f, 470f));
-            UIKit.Parchment(card);
-            var title = UIKit.Rect(card, "Title", new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(20f, -140f), new Vector2(-20f, -30f));
-            var t = UIKit.Label(title, UIStrings.GameTitle, 64, UIColors.Seal, TextAnchor.MiddleCenter, FontStyle.Bold);
-            t.gameObject.AddComponent<Shadow>().effectColor = new Color(0f, 0f, 0f, 0.35f);
-            var sub = UIKit.Rect(card, "Subtitle", new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(20f, -180f), new Vector2(-20f, -135f));
-            UIKit.Label(sub, UIStrings.GameSubtitle, 24, UIColors.InkSoft, TextAnchor.MiddleCenter, FontStyle.Italic);
+            // Centred wood board (user's UI art); parchment fallback when the art is missing.
+            bool wood = UIKit.WoodPanelSprite != null;
+            var card = UIKit.Box(Root, "TitleCard", new Vector2(0.5f, 0.5f), new Vector2(0f, 20f), new Vector2(640f, 480f));
+            UIKit.WoodPanel(card);
+            var title = UIKit.Rect(card, "Title", new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(40f, -150f), new Vector2(-40f, -45f));
+            var t = UIKit.Label(title, UIStrings.GameTitle, 64, wood ? UIColors.Parchment : UIColors.Seal, TextAnchor.MiddleCenter, FontStyle.Bold);
+            var to = t.gameObject.AddComponent<Outline>(); to.effectColor = wood ? new Color(0.18f, 0.1f, 0.05f) : new Color(0f, 0f, 0f, 0.35f); to.effectDistance = new Vector2(3f, -3f);
+            var sub = UIKit.Rect(card, "Subtitle", new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(40f, -195f), new Vector2(-40f, -150f));
+            var st = UIKit.Label(sub, UIStrings.GameSubtitle, 24, wood ? UIColors.ParchmentDark : UIColors.InkSoft, TextAnchor.MiddleCenter, FontStyle.Italic);
+            if (wood) { var so = st.gameObject.AddComponent<Outline>(); so.effectColor = new Color(0.18f, 0.1f, 0.05f); }
 
-            _start = UIKit.Button(card, "Start", UIStrings.Start, new Vector2(0.5f, 0f), new Vector2(0f, 180f), new Vector2(280f, 64f), () => Session.RequestStart());
-            UIKit.Button(card, "Quit", UIStrings.Quit, new Vector2(0.5f, 0f), new Vector2(0f, 90f), new Vector2(280f, 64f), Application.Quit);
+            _start = UIKit.WoodButton(card, "Start", UIStrings.Start, new Vector2(0.5f, 0f), new Vector2(0f, 190f), new Vector2(300f, 80f), () => Session.RequestStart());
+            UIKit.WoodButton(card, "Quit", UIStrings.Quit, new Vector2(0.5f, 0f), new Vector2(0f, 95f), new Vector2(300f, 80f), Application.Quit);
         }
 
         public override void Show()

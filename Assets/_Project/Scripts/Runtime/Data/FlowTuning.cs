@@ -18,6 +18,20 @@ namespace IstenmeyenMiras
         [Tooltip("UI için tek karede sayılan en büyük süre (odak kaybı sonrası dev kareyi keser).")]
         [Range(0.02f, 0.25f)] public float maxUiDelta = 0.1f;
 
+        [Header("Kamera ve boss odası (kamera + mühür)")]
+        [Tooltip("Normal odalarda görüş yüksekliği (tile). Küçük = karakterler daha büyük.")]
+        [Range(6f, 20f)] public float normalViewHeightTiles = 10f;
+        [Tooltip("Boss arenasında varsayılan geniş görüş yüksekliği (tile). Kat tanımı kendi değerini verebilir.")]
+        [Range(6f, 24f)] public float bossViewHeightTiles = 12.5f;
+        [Tooltip("Normal <-> arena görüşü geçiş süresi (gerçek zaman, s). 0 = anında.")]
+        [Range(0f, 3f)] public float viewTransitionSeconds = 0.6f;
+        [Tooltip("Boss kapısının kapanma/açılma süresi (oyun zamanı, s). 0 = anında.")]
+        [Range(0f, 2f)] public float sealTweenSeconds = 0.3f;
+
+        [Header("Intro videosu")]
+        [Tooltip("Video başladıktan sonra bu kadar süre tuşla geçilemez (menüdeki basış videoyu hemen atlamasın), s.")]
+        [Range(0f, 1f)] public float introSkipLock = 0.3f;
+
         [Header("Erişilebilirlik")]
         [Tooltip("Ekran sarsıntısı çarpanı. 0 = sarsıntı yok.")]
         [Range(0f, 1f)] public float screenShakeScale = 1f;

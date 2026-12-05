@@ -12,10 +12,16 @@ namespace IstenmeyenMiras.Gameplay
     {
         public readonly GameSession Session;
         public readonly GameplayData Data;
-        public readonly TileWorld Map;
+        /// <summary>
+        /// Tile collision. Replaced by a rebuilt copy when the boss door seals / opens (the door tiles become '#'), so always
+        /// read it through the level instead of caching it.
+        /// </summary>
+        public TileWorld Map { get; private set; }
         public readonly Transform Root;
         public readonly int FloorIndex;
         public readonly FloorDefinition Floor;
+        /// <summary>Visual data for this level: <see cref="Floor"/>, or the hub's floorIndex 0 definition (may be null).</summary>
+        public readonly FloorDefinition Art;
         public readonly GameInput Input;
         public readonly Camera Cam;
         public float Time;
@@ -39,6 +45,15 @@ namespace IstenmeyenMiras.Gameplay
         public readonly List<Vector2> Lanterns = new List<Vector2>();
 
         public Rect ArenaPx;
+        /// <summary>Boss-room seal (user decision B). Disabled when the floor has no <c>bossDoor</c>.</summary>
+        public readonly ArenaSeal Seal;
+        /// <summary>World-px rect of the boss doorway; only valid when <see cref="HasSeal"/>.</summary>
+        public Rect SealDoorPx { get; private set; }
+        /// <summary>The floor defines a boss doorway.</summary>
+        public bool HasSeal { get; }
+        string[] _rows;
+        bool _mapSealed;
+        SpriteRenderer _sealSr;
         public bool StairsOpen;
         Rect _exitPx, _doorPx, _dedePx;
         bool _hasExit, _hasDoor, _hasDede;
@@ -46,6 +61,8 @@ namespace IstenmeyenMiras.Gameplay
         SpriteRenderer _stairs;
         Tilemap _front;
         Tile _stepTile;
+        readonly List<(SpriteRenderer sr, ParallaxLayer layer)> _parallax = new List<(SpriteRenderer, ParallaxLayer)>();
+        readonly List<(ClipPlayer player, AnimationClip clip)> _ambient = new List<(ClipPlayer, AnimationClip)>();
 
         public SeededRandom Rng => Session.Run.Random;
         public IReadOnlyList<HeirloomDefinition> Owned => Session.Run.OwnedHeirlooms;
@@ -68,14 +85,19 @@ namespace IstenmeyenMiras.Gameplay
             Session = session; Data = data; FloorIndex = floorIndex; Input = input; Cam = cam;
             HitStop = new HitStop(data.Tuning); Shake = new ScreenShake(data.Tuning.shakeStep);
             Floor = floorIndex == 1 ? data.Floor1 : null;
-            var rows = FloorMaps.ForFloor(floorIndex) ?? FloorMaps.Kiler;
-            Map = new TileWorld(rows);
+            Art = Floor != null ? Floor : FindFloorArt(session, floorIndex);
+            _rows = FloorMaps.ForFloor(floorIndex) ?? FloorMaps.Kiler;
+            Map = new TileWorld(_rows);
+            HasSeal = Floor != null && Floor.bossDoor.width > 0 && Floor.bossDoor.height > 0;
+            Seal = new ArenaSeal(HasSeal, Session.Flow != null ? Session.Flow.sealTweenSeconds : 0.3f);
+            if (HasSeal) SealDoorPx = Map.TileRectToWorld(Floor.bossDoor);
             Root = new GameObject(floorIndex == 0 ? "Floor0_Hub" : "Floor" + floorIndex).transform;
             Root.SetParent(parent, false);
             ArenaPx = Map.TileRectToWorld(Floor != null && Floor.bossArena.width > 0 ? Floor.bossArena : new RectInt(40, 0, 20, 14));
             BuildTiles();
             BuildObjects();
             BuildMarkers();
+            BuildSealVisual();
             _prompt = Vis.Text(Root, "", Vector2.zero, 6f, new Color(1f, 0.95f, 0.75f));
         }
 
@@ -92,19 +114,156 @@ namespace IstenmeyenMiras.Gameplay
             for (int i = 0; i < 3; i++) { solid[i] = MakeTile(PlaceholderArt.Brick(i, false)); bg[i] = MakeTile(PlaceholderArt.Brick(i, true)); }
             var beam = MakeTile(PlaceholderArt.Beam); var window = MakeTile(Vis.Pick(Floor != null ? Floor.windowBackdropSprite : null, PlaceholderArt.Window()));
             _stepTile = MakeTile(PlaceholderArt.Step);
+            // Art backdrop: parallax layers replace the brick back tiles (windows stay); the front tiles take the art tint.
+            bool parallax = BuildParallax();
+            if (Art != null) _front.color = Art.tileTint;
             for (int row = 0; row < Map.Height; row++)
                 for (int x = 0; x < Map.Width; x++)
                 {
                     char c = Map.At(x, row);
                     var cell = new Vector3Int(x, Map.Height - 1 - row, 0);
                     int v = (x * 7 + row * 13) % 3;
-                    back.SetTile(cell, c == 'w' ? window : bg[v]);
+                    if (c == 'w') back.SetTile(cell, window);
+                    else if (!parallax) back.SetTile(cell, bg[v]);
                     if (c == '#') _front.SetTile(cell, solid[v]);
                     else if (c == 'n') _front.SetTile(cell, beam);
                 }
-            if (Floor != null && Floor.backgroundSprite != null)
+            if (!parallax && Floor != null && Floor.backgroundSprite != null)
                 Vis.Sprite(Root, "Background", Floor.backgroundSprite, Order.Backdrop, new Vector2(Map.WidthPx * 0.5f, Map.HeightPx * 0.5f));
         }
+
+        static FloorDefinition FindFloorArt(GameSession session, int index)
+        {
+            var floors = session != null && session.Db != null ? session.Db.floors : null;
+            if (floors != null) foreach (var f in floors) if (f != null && f.floorIndex == index) return f;
+            return null;
+        }
+
+        /// <summary>
+        /// Builds one tiled SpriteRenderer per <see cref="ParallaxLayer"/> copy (one per zig-zag band). Each is wide enough
+        /// to cover the map plus a view either side at any scroll; <see cref="UpdateParallax"/> moves them. False if none.
+        /// </summary>
+        bool BuildParallax()
+        {
+            if (Art == null || Art.parallaxLayers == null) return false;
+            int built = 0;
+            for (int i = 0; i < Art.parallaxLayers.Length; i++)
+            {
+                var layer = Art.parallaxLayers[i];
+                if (layer == null || layer.sprite == null || layer.heightPx <= 0f) continue;
+                var b = layer.sprite.bounds.size; // units at the sprite's PPU
+                float scale = layer.heightPx / TileWorld.Tile / Mathf.Max(0.0001f, b.y);
+                float widthUnits = (Map.WidthPx * 3f) / TileWorld.Tile / scale;
+                float y = layer.yOffsetPx;
+                do
+                {
+                    var sr = Vis.Sprite(Root, "Parallax" + i, layer.sprite, Order.Backdrop + i, new Vector2(Map.WidthPx * 0.5f, y));
+                    sr.drawMode = SpriteDrawMode.Tiled;
+                    sr.tileMode = SpriteTileMode.Continuous;
+                    sr.size = new Vector2(widthUnits, b.y);
+                    sr.color = layer.tint;
+                    sr.transform.localScale = new Vector3(scale, scale, 1f);
+                    // The tiled rect is placed by the sprite pivot (setup imports backgrounds bottom-centre), so y is the bottom edge.
+                    float pivotY = layer.sprite.pivot.y / Mathf.Max(1f, layer.sprite.rect.height);
+                    sr.transform.position = Vis.ToWorld(new Vector2(Map.WidthPx * 0.5f, y + layer.heightPx * pivotY));
+                    _parallax.Add((sr, layer));
+                    built++;
+                    y += layer.repeatYPx;
+                } while (layer.repeatYPx > 0f && y < Map.HeightPx);
+            }
+            return built > 0;
+        }
+
+        /// <summary>Scrolls the parallax layers for a camera centred at <paramref name="camWorld"/> (world units).</summary>
+        public void UpdateParallax(Vector3 camWorld)
+        {
+            float mapMidX = Map.WidthPx * 0.5f / TileWorld.Tile;
+            foreach (var (sr, layer) in _parallax)
+            {
+                if (sr == null) continue;
+                var p = sr.transform.position;
+                p.x = mapMidX + (camWorld.x - mapMidX) * layer.scroll;
+                sr.transform.position = p;
+            }
+        }
+
+        /// <summary>Door placeholder (or <see cref="FloorDefinition.bossDoorSprite"/>) standing in the doorway, scaled by the seal progress.</summary>
+        void BuildSealVisual()
+        {
+            if (!HasSeal) return;
+            var d = SealDoorPx;
+            var fallback = PlaceholderArt.Box("boss_door_" + (int)d.width + "x" + (int)d.height, Mathf.Max(2, (int)d.width), Mathf.Max(2, (int)d.height),
+                new Color(0.42f, 0.27f, 0.16f), new Color(0.78f, 0.62f, 0.2f), new Vector2(0.5f, 0f));
+            _sealSr = Vis.Sprite(Root, "BossDoor", Vis.Pick(Floor.bossDoorSprite, fallback), Order.Prop + 1, new Vector2(d.center.x, d.yMin));
+            _sealSr.enabled = false;
+        }
+
+        /// <summary>Makes the doorway tiles solid / passable by swapping in a rebuilt <see cref="TileWorld"/> (shared map rows are never mutated).</summary>
+        void ApplySealSolid(bool solid)
+        {
+            if (!HasSeal || solid == _mapSealed) return;
+            _mapSealed = solid;
+            bool steps = Map.HiddenStepsSolid;
+            var rows = _rows;
+            if (solid)
+            {
+                rows = new string[_rows.Length];
+                for (int i = 0; i < rows.Length; i++) rows[i] = _rows[i];
+                var r = Floor.bossDoor;
+                for (int row = r.y; row < r.y + r.height && row < rows.Length; row++)
+                {
+                    if (row < 0) continue;
+                    var chars = rows[row].PadRight(r.x + r.width, '.').ToCharArray();
+                    for (int x = Mathf.Max(0, r.x); x < r.x + r.width; x++) chars[x] = '#';
+                    rows[row] = new string(chars);
+                }
+            }
+            Map = new TileWorld(rows) { HiddenStepsSolid = steps };
+        }
+
+        /// <summary>
+        /// Seal decision, run once per simulated frame after every body has moved (so a knockback or roll that ended in the
+        /// doorway this frame defers the seal instead of trapping anyone). Never closes on a body that overlaps the doorway.
+        /// </summary>
+        void TickSeal(float dt)
+        {
+            if (!HasSeal) return;
+            var p = Player;
+            bool blocked = p.Box.Overlaps(SealDoorPx);
+            for (int i = 0; i < Enemies.Count && !blocked; i++) if (!Enemies[i].Dead && Enemies[i].Box.Overlaps(SealDoorPx)) blocked = true;
+            if (!blocked && Boss != null && !Boss.Dead && Boss.Box.Overlaps(SealDoorPx)) blocked = true;
+            Seal.Tick(dt, new SealInput
+            {
+                PlayerFullyInside = !p.Dead && ArenaSeal.IsFullyInside(p.Box, SealDoorPx, ArenaPx),
+                DoorBlocked = blocked,
+                BossAlive = Boss != null && !Boss.Dead,
+            });
+            ApplySealSolid(Seal.IsSolid);
+            if (_sealSr != null)
+            {
+                _sealSr.enabled = Seal.Progress > 0f;
+                _sealSr.transform.localScale = new Vector3(1f, Seal.Progress, 1f);
+            }
+        }
+
+        /// <summary>
+        /// True while the camera should show the whole boss arena: Torun is past the doorway inside the arena and the boss
+        /// lives (so it eases back when the arena is left or the door opens after the boss falls).
+        /// </summary>
+        public bool WantsBossView
+        {
+            get
+            {
+                if (Floor == null || Boss == null || Boss.Dead || Player == null) return false;
+                var c = Player.Center;
+                if (!ArenaPx.Contains(c)) return false;
+                if (!HasSeal) return c.x >= ArenaPx.xMin + TileWorld.Tile;
+                return ArenaPx.center.x > SealDoorPx.center.x ? c.x >= SealDoorPx.xMax : c.x <= SealDoorPx.xMin;
+            }
+        }
+
+        /// <summary>Arena centre in world px (camera target while the boss view is on).</summary>
+        public Vector2 ArenaCenterPx => ArenaPx.center;
 
         static Tilemap MakeTilemap(Transform grid, string name, int order)
         {
@@ -143,12 +302,15 @@ namespace IstenmeyenMiras.Gameplay
                             break;
                         case 'X': _exitPx = _hasExit ? Rect.MinMaxRect(Mathf.Min(_exitPx.xMin, bottom.x - 8f), Mathf.Min(_exitPx.yMin, bottom.y), Mathf.Max(_exitPx.xMax, bottom.x + 8f), Mathf.Max(_exitPx.yMax, bottom.y + 16f)) : new Rect(bottom.x - 8f, bottom.y, 16f, 16f); _hasExit = true; break;
                         case 'H':
-                            Vis.Sprite(Root, "Hearth", PlaceholderArt.Hearth, Order.Prop, bottom);
+                            Vis.Sprite(Root, "Hearth", Vis.Pick(Art != null ? Art.hearthSprite : null, PlaceholderArt.Hearth), Order.Prop, bottom);
                             AddLantern(bottom + new Vector2(0f, 8f));
                             break;
-                        case 's': Vis.Sprite(Root, "Samovar", PlaceholderArt.Samovar, Order.Prop, bottom); break;
+                        case 's':
+                            if (Art == null || Art.npcIdleClip == null) Vis.Sprite(Root, "Samovar", Vis.Pick(Art != null ? Art.samovarSprite : null, PlaceholderArt.Samovar), Order.Prop, bottom);
+                            break;
                         case 'C':
-                            Vis.Sprite(Root, "Dede", PlaceholderArt.Dede, Order.Prop, bottom);
+                            var dede = Vis.Sprite(Root, "Dede", PlaceholderArt.Dede, Order.Prop, bottom);
+                            if (Art != null && Art.npcIdleClip != null) _ambient.Add((new ClipPlayer(dede.gameObject), Art.npcIdleClip));
                             _dedePx = new Rect(bottom.x - 16f, bottom.y, 32f, 24f); _hasDede = true; break;
                         case 'D':
                             Vis.Sprite(Root, "TowerDoor", PlaceholderArt.Door(), Order.Prop, bottom);
@@ -180,7 +342,7 @@ namespace IstenmeyenMiras.Gameplay
             Lanterns.Add(c);
             Vis.Sprite(Root, "Lantern", PlaceholderArt.Lantern, Order.Lantern, c);
             float r = Floor != null && Floor.lanternRadius > 0f ? Floor.lanternRadius : 64f;
-            var glow = Vis.Sprite(Root, "LanternGlow", PlaceholderArt.Circle("glow", 32, new Color(1f, 0.75f, 0.35f, 0.22f), true), Order.Lantern, c);
+            var glow = Vis.Sprite(Root, "LanternGlow", PlaceholderArt.Glow("lanternGlow", 32, new Color(1f, 0.75f, 0.35f, 0.35f)), Order.Lantern, c);
             glow.transform.localScale = Vector3.one * (r / 32f);
         }
 
@@ -341,6 +503,7 @@ namespace IstenmeyenMiras.Gameplay
             if (_pendingEnemies.Count > 0) { Enemies.AddRange(_pendingEnemies); _pendingEnemies.Clear(); }
             for (int i = 0; i < Enemies.Count; i++) if (!Enemies[i].Dead) Enemies[i].Tick(dtG);
             Boss?.Tick(dtG);
+            TickSeal(dtG);
             foreach (var s in _shelves) s.Tick(dtG);
             TickZones(dtG);
             TickProjectiles(dtG);
@@ -358,6 +521,7 @@ namespace IstenmeyenMiras.Gameplay
             foreach (var e in Enemies) e.Sync();
             Boss?.Sync();
             foreach (var o in Orbs) o.Sync();
+            foreach (var (player, clip) in _ambient) player.Play(clip, GameDt);
         }
 
         void TickZones(float dt)

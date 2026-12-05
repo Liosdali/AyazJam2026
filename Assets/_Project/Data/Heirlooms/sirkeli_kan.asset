@@ -71,10 +71,11 @@ MonoBehaviour:
     text: "\xD6f be o\u011Flum, sar\u0131msak kokusundan semaverin ate\u015Fi s\xF6necek!
       \u0130ki ad\u0131m \xF6tede dur da \xE7ay\u0131m\u0131n tad\u0131 ka\xE7mas\u0131n."
     stageDirection: 
+    skippableUnseen: 0
     portraitSprite: {fileID: 0}
     panelArt: {fileID: 0}
   unique: 1
-  iconSprite: {fileID: 0}
+  iconSprite: {fileID: 21300000, guid: 97bc25481c167504a980bab546c7e63b, type: 3}
   markOverlaySprite: {fileID: 0}
   markOverlayClip: {fileID: 0}
-  cardArt: {fileID: 0}
+  cardArt: {fileID: 21300000, guid: 97bc25481c167504a980bab546c7e63b, type: 3}

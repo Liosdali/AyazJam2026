@@ -71,7 +71,15 @@ namespace IstenmeyenMiras.Gameplay
         readonly GameObject _go;
         AnimationClip _clip;
         float _t;
-        public ClipPlayer(GameObject go) { _go = go; }
+        /// <summary>
+        /// Binds to <paramref name="go"/>. Players refuse to sample non-legacy clips on an object without an Animator, so
+        /// an empty one (no controller, never driven) is added; the clip is still sampled manually.
+        /// </summary>
+        public ClipPlayer(GameObject go)
+        {
+            _go = go;
+            if (go != null && go.GetComponent<Animator>() == null) go.AddComponent<Animator>();
+        }
 
         /// <summary>Selects a clip (null = keep the static sprite). Returns true if a clip is playing.</summary>
         public bool Play(AnimationClip clip, float dt)

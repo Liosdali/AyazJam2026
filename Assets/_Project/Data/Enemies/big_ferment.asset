@@ -15,7 +15,7 @@ MonoBehaviour:
   id: big_ferment
   displayName: "B\xFCy\xFCk Fermente"
   hp: 600
-  size: {x: 40, y: 48}
+  size: {x: 40, y: 44}
   patrolSpeed: 30
   chaseSpeed: 30
   sightX: 320
@@ -33,12 +33,12 @@ MonoBehaviour:
     hazardLifetime: 0
     dropsOrbs: 0
   microEffects: []
-  idleClip: {fileID: 0}
-  moveClip: {fileID: 0}
+  idleClip: {fileID: 7400000, guid: 19b6634b088c1754aa6069ed4b7afd48, type: 2}
+  moveClip: {fileID: 7400000, guid: 19b6634b088c1754aa6069ed4b7afd48, type: 2}
   windupClip: {fileID: 0}
   attackClip: {fileID: 0}
   hurtClip: {fileID: 0}
-  deathClip: {fileID: 0}
+  deathClip: {fileID: 7400000, guid: 8c07c762afb28a846b45c4815fab1b22, type: 2}
   telegraphSprite: {fileID: 0}
   armor: 180
   armorDamageTaken: 0.2
@@ -54,7 +54,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: e792c705ff4f9a745957c6e2aa13aa74, type: 2}
   - {fileID: 11400000, guid: ea06dac95e668284ebe5d75729e43e55, type: 2}
   - {fileID: 11400000, guid: f1abc3e302a510547b0e922e63434e5d, type: 2}
-  armoredClip: {fileID: 0}
-  brokenClip: {fileID: 0}
-  lidOpenClip: {fileID: 0}
-  defeatClip: {fileID: 0}
+  armoredClip: {fileID: 7400000, guid: 19b6634b088c1754aa6069ed4b7afd48, type: 2}
+  brokenClip: {fileID: 7400000, guid: 50a4bc1323a300b4180eeb67b179e4ac, type: 2}
+  lidOpenClip: {fileID: 7400000, guid: 50a4bc1323a300b4180eeb67b179e4ac, type: 2}
+  defeatClip: {fileID: 7400000, guid: 8c07c762afb28a846b45c4815fab1b22, type: 2}

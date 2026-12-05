@@ -14,6 +14,8 @@ namespace IstenmeyenMiras
         {
             if (session == null) return;
             if (session.Db.uiFont != null) UIKit.Font = session.Db.uiFont;
+            UIKit.WoodButtonSprite = session.Db.uiWoodButton;
+            UIKit.WoodPanelSprite = session.Db.uiWoodPanel;
 
             if (Object.FindFirstObjectByType<EventSystem>() == null)
             {

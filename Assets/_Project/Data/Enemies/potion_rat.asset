@@ -61,10 +61,10 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 6f17480e2ec90a64cafa7076012fe574, type: 2}
   - {fileID: 11400000, guid: 3256d307332d7c44db4ae1bee7395c24, type: 2}
   - {fileID: 11400000, guid: 046522e0964ac5242b41fa4f5624e4e6, type: 2}
-  idleClip: {fileID: 0}
-  moveClip: {fileID: 0}
-  windupClip: {fileID: 0}
-  attackClip: {fileID: 0}
+  idleClip: {fileID: 7400000, guid: aa5c7c2eeee1d734084dfff57b157df8, type: 2}
+  moveClip: {fileID: 7400000, guid: f600385a045ca6e468122b3c8a2389c5, type: 2}
+  windupClip: {fileID: 7400000, guid: abc6e13b39099b94e99cd1036f0f86db, type: 2}
+  attackClip: {fileID: 7400000, guid: c53a82aa0dee0334da195ab3d6507b19, type: 2}
   hurtClip: {fileID: 0}
   deathClip: {fileID: 0}
   telegraphSprite: {fileID: 0}

@@ -252,6 +252,16 @@ Faz 2'de tüm cooldownlar ×0.8. Saldırı seçimi: ikisi de hazırsa seeded eş
 60-90 s; ölçüm: Ters C ~65 DPS, zırh ~9 vuruş, isabet payı %35 → hp kısmı ~30 s.
 Ölüm: kavanoz çatlar, turşu suyu akar; 1.5 s sonra merdiven açılır.
 
+**Boss odası kuralı (karar 2026-12-05, tüm katlar için):** Her katın boss odası ayrıdır.
+Oyuncunun gövdesi kapı aralığının tamamen içine geçince kapı kapanır (katı olur) ve boss
+ölene kadar açılmaz; boss ölünce kapı ve çıkış açılır, oyuncu sonraki kata (ya da dilim
+sonuna) geçer. Ölüm çarka gider ve kat yeniden kurulur, yani kapı kilitli başlamaz. Kapı
+aralığı `FloorDefinition.bossDoor` (tile) verisidir. Kamera normal odalarda yakındır
+(~10 tile yüksekliğinde, karakterler büyük görünür); boss odasına girince tüm arenayı
+gösteren geniş açıya geçer (~12.5 tile). Çarpışma kutuları ve harita bu kameradan etkilenmez.
+Not: yeni Kiler haritasında arena iç genişliği 288 px, gaz fazında 160 px'e daralır
+(yukarıdaki 320 → 192 değerleri duvarlar dahil eski ölçüdür), bkz. `design/levels/kat-1-kiler.md`.
+
 ### 7.5 Dilim sonu
 
 Merdivene E: "Kat 2: Lanet Bürokrasi ve Arşiv — devamı gelecek" ekranı, kalan taş ve toplanan

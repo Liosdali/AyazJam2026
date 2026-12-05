@@ -42,13 +42,54 @@ MonoBehaviour:
   manaRegen: 15
   hitboxSize: {x: 10, y: 14}
   orbPickupRadius: 10
-  idleClip: {fileID: 0}
-  runClip: {fileID: 0}
-  jumpClip: {fileID: 0}
-  fallClip: {fileID: 0}
-  wallSlideClip: {fileID: 0}
-  meleeClip: {fileID: 0}
-  castClip: {fileID: 0}
-  hurtClip: {fileID: 0}
-  deathClip: {fileID: 0}
+  rollDistance: 64
+  rollDuration: 0.22
+  rollIFrameStart: 0.02
+  rollIFrameDur: 0.16
+  rollCooldown: 0.55
+  rollCdMin: 0.25
+  rollDistFloor: 0.7
+  rollExitSpeedMult: 0.6
+  perfectDodgeMana: 15
+  perfectDodgeCdRefund: 0.3
+  perfectDodgeICD: 0.6
+  hitStopPerfectDodge: 0.04
+  meleeBuffer: 0.12
+  rollBuffer: 0.12
+  meleeCancelFrom: 0.08
+  rollJumpCancelFrom: 0.1
+  maxRealDelta: 0.1
+  hitStopMelee: 0.04
+  hitStopHeavy: 0.07
+  hitStopBoss: 0.05
+  hitStopKill: 0.03
+  hitStopHurt: 0.06
+  hitStopCap: 0.12
+  shakeMeleePx: 1
+  shakeMeleeDur: 0.06
+  shakeHeavyPx: 2
+  shakeHeavyDur: 0.1
+  shakeBossPx: 1
+  shakeBossDur: 0.06
+  shakeKillPx: 1
+  shakeKillDur: 0.06
+  shakeHurtPx: 2
+  shakeHurtDur: 0.12
+  shakeSlamPx: 3
+  shakeSlamDur: 0.2
+  shakeStep: 0.033
+  killManaRefund: 8
+  armorBreakMana: 25
+  killRollCdRefund: 0.25
+  rollPlaceholderSquash: 0.7
+  rollClip: {fileID: 7400000, guid: 01b83745b590eb8498266f2399ca608e, type: 2}
+  idleClip: {fileID: 7400000, guid: 030e822495dd425488d606c0a65f3249, type: 2}
+  runClip: {fileID: 7400000, guid: 105bbea3a1a91334481af708ac381ffd, type: 2}
+  jumpClip: {fileID: 7400000, guid: ad0f53d81947de048aa1a211950403c8, type: 2}
+  fallClip: {fileID: 7400000, guid: 641a296a63a76904784a618d13ecdcec, type: 2}
+  wallSlideClip: {fileID: 7400000, guid: d01c86bf49ee54e4bb5e1a52f2caec5e, type: 2}
+  meleeClip: {fileID: 7400000, guid: 2b4ed900dd3b0674987131e90da2eadf, type: 2}
+  castClip: {fileID: 7400000, guid: 6458641c431e8a3449a62ae5d0f2fc27, type: 2}
+  hurtClip: {fileID: 7400000, guid: ad634414ec5df77488a7b29455803379, type: 2}
+  deathClip: {fileID: 7400000, guid: 5b3c3c3613f85d645a45fa0b578a6630, type: 2}
   skeletonSprite: {fileID: 0}

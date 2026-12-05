@@ -51,25 +51,25 @@ getir") mekândaki "DEDE BEY'in turşusu" etiketiyle çarpışarak güldürür.
 ################.........################...............XXX#
 #.............B................B.....B..#.................x#
 #.......................................#...............xxx#
-#...................P.................L.#...............xxx#
+#...................P...................#...............xxx#
 #..............###########..............#....####.###..xxxx#
-#..............##.......................#..............xxxx#
+#..............##.....................L.#..............xxxx#
 #............####..........................##........xxxxxx#
 #............####..J...R....R..P..R........##....K...xxxxxx#
 #..#########################################################
-#..#........########..B..................B.................#
-#..#........########..........w............................#
-#..#..L.....########.................................L.....#
+#..#........########..B.......w..........B.................#
+#..#........########.......................................#
+#..#........########.......................................#
 #..#........########......########.........................#
-#..#.......................................................#
+#..#..L..............................................L.....#
 #.................................##.......................#
 #.........P....J....R...J.nnnoonnn##.R......P..............#
 ########################################################..##
-#.....................................B...............##..##
+#...w.................w...........w...B.........w.....##..##
+#.........L...........................................##..##
 #.....................................................##..##
-#...w.....L...........w...........w.......L.....w.....##..##
 #.............#######.................................##..##
-#......#######........................................##..##
+#......#######............................L...........##..##
 #......#######...................##.......................##
 #.@..#########..........P.....V..##......R..V.....R.......##
 ############################################################
@@ -186,12 +186,22 @@ sayılınca Turşu #1'e ~0:25'te varılır.
 | C | Soğuk mor iksir #8A5CD6, koyu mavi taş | Pembe-mor buhar | En karanlık; ışık kavanozlardan gelir |
 | Arena | Turşu yeşili + kırmızı telegraf | Kapı feneri amberi | Düz ve okunur |
 
+- **Çizilmiş sanata uyum (2026-12-05):** Kullanıcının sprite sayfaları (`Art/Sprites/Tiles/1.kat.jpg`) Kat 1'i
+  şöyle gösteriyor: soğuk mavi-gri tuğla duvar, barlı pencereler ve örümcek ağları (ön katman), kahverengi
+  ahşap raflar, kavanozlar, sarımsak ve soğan örgüleri (orta katman), kemerli tuğla mahzen, fıçılar ve zincirler
+  (uzak katman), kırık cam, yeşil sızıntı ve kırmızı sıvı lekeli taş zemin. Bu bölümdeki renk tablosu (amber/sirke/mor)
+  yön olarak kalır ama sanat çizilmiş hâliyle baskındır: A bölümünde sıcak fener ışığı raflara, B'de yeşil
+  sızıntı ve fıçılara, C'de mor iksir parıltısına vurgu verir. Arka plan üç paralaks katmandır, tile seti değildir;
+  katı yüzeyler zemin şeridinden ve duvar katmanından kesilen tile'larla çizilir.
 - Şekil dili: güvenli şekiller yuvarlak (kavanoz, fıçı), tehlike şekilleri keskin (kırık şişe, çatlak).
 - Işık: oyuncu ışığı 96 px, ortam %15 aynı kalır. Fenerler düz disk değil, geometriyle şekillenen ışık.
   Dünyanın kendi ışıkları (pencere hüzmeleri, sirke fıçısı parıltısı, iksir kavanozları, alembik) oyuncu
   yarıçapı dışında da seviyenin şeklini verir. **Zemin kenar ışığı:** katı tile üst kenarı %35 parlaklıkta,
   karanlıktan bağımsız. Işık listesi (konum, yarıçap, renk, titreşim): taslak §7.3.
-- **Kamera:** ~22 × 12.5 tile (bugün 26.7 × 15); karakterler daha büyük görünür.
+- **Kamera (güncellendi 2026-12-05):** Normal odalarda ~10 tile yüksekliğinde (~17.8 tile geniş, bugün 15 tile
+  yüksek); karakterler büyük görünür. Boss odasına girince arenanın tamamını gösteren geniş açıya (~12.5 tile
+  yüksek) geçer. Çarpışma kutuları ve harita değişmez. **Boss odası kapısı:** oyuncu içeri girince kapanır,
+  boss ölünce açılır (`design/unity-slice.md` §7.4).
 - Renk körlüğü: sirke = yatay dalgalı şerit + kabarcık, zehir = yuvarlak buhar + X işareti, fener = alev ikonu
   + titreşim. Hiçbir ayrım yalnız renge dayanmaz.
 

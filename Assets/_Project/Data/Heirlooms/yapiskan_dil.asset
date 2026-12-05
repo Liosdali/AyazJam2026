@@ -72,10 +72,11 @@ MonoBehaviour:
     text: "Sak\u0131n o dille benim \u015Fekerli\u011Fe uzanay\u0131m deme! Zaten
       kurba\u011Fa gibi bak\u0131yorsun, sinirlerim bozuluyor."
     stageDirection: 
+    skippableUnseen: 0
     portraitSprite: {fileID: 0}
     panelArt: {fileID: 0}
   unique: 1
-  iconSprite: {fileID: 0}
+  iconSprite: {fileID: 21300000, guid: ac651e29e7a14244eab2bfb58711b8c3, type: 3}
   markOverlaySprite: {fileID: 0}
   markOverlayClip: {fileID: 0}
-  cardArt: {fileID: 0}
+  cardArt: {fileID: 21300000, guid: ac651e29e7a14244eab2bfb58711b8c3, type: 3}

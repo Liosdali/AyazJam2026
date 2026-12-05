@@ -33,7 +33,9 @@ namespace IstenmeyenMiras.EditorSetup
 
             IstenmeyenMiras.Editor.DefaultDataGenerator.CreateAll();
             FillDialogue();
+            SetupArt();
             var db = CreateDatabase();
+            EnsureHubFloorInDatabase(db);
             CreateScene(db);
             AssetDatabase.SaveAssets();
             AssetDatabase.Refresh();
@@ -219,6 +221,13 @@ namespace IstenmeyenMiras.EditorSetup
             if (db.flowTuning == null) db.flowTuning = AssetDatabase.LoadAssetAtPath<FlowTuning>(DataRoot + "/FlowTuning.asset");
             if (db.witchNotes == null) db.witchNotes = AssetDatabase.LoadAssetAtPath<WitchNotes>(DialogueRoot + "/WitchNotes.asset");
             if (db.dialogue == null) db.dialogue = AssetDatabase.LoadAssetAtPath<DialogueLibrary>(DialogueRoot + "/DialogueLibrary.asset");
+            if (db.uiWoodButton == null) db.uiWoodButton = MakeBlankWoodButton();
+            if (db.uiWoodPanel == null) db.uiWoodPanel = AssetDatabase.LoadAssetAtPath<Sprite>(SpriteRoot + "/UI/Cut/ui_frame_wood.png");
+            if (db.introVideo == null) // first video in Art/Video, so a renamed or replaced file is still picked up
+            {
+                var vids = AssetDatabase.FindAssets("t:VideoClip", new[] { "Assets/_Project/Art/Video" });
+                if (vids.Length > 0) db.introVideo = AssetDatabase.LoadAssetAtPath<UnityEngine.Video.VideoClip>(AssetDatabase.GUIDToAssetPath(vids[0]));
+            }
             if (IsEmpty(db.floors)) db.floors = FindAll<FloorDefinition>();
             if (IsEmpty(db.enemies)) db.enemies = FindAll<EnemyDefinition>(e => !(e is BossDefinition));
             if (IsEmpty(db.bosses)) db.bosses = FindAll<BossDefinition>();
@@ -281,6 +290,321 @@ namespace IstenmeyenMiras.EditorSetup
             EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(ScenePath, true) };
             // Play from the editor always starts in Game.unity (not persisted across editor restarts).
             EditorSceneManager.playModeStartScene = AssetDatabase.LoadAssetAtPath<SceneAsset>(ScenePath);
+        }
+
+        // ------------------------------------------------------------------ art (cut sprites -> import, clips, data)
+
+        private const string SpriteRoot = "Assets/_Project/Art/Sprites";
+        private const string AnimRoot = "Assets/_Project/Art/Animations";
+        /// <summary>Drawn body height = this × the entity's collision-box height.</summary>
+        private const float BodyToBox = 1.15f;
+        /// <summary>Extra visual scale for Torun, Dede and the small enemies (sprite only; collision boxes unchanged).</summary>
+        private const float CharacterVisualScale = 1.8f;
+        /// <summary>
+        /// Filter for the cut art. The sheets are high-res AI pixel art shown ~3-4× downscaled, so Bilinear + mipmaps
+        /// (checked against Point on a 1280×720 capture) avoids the shimmer and dropped outlines Point gives.
+        /// </summary>
+        private const FilterMode CutFilter = FilterMode.Bilinear;
+        private const bool CutMipmaps = true;
+        private const float GamePxPerUnit = 16f;
+
+        /// <summary>Imports the cut sprites, builds AnimationClips and assigns them to the data assets. Re-runnable.</summary>
+        public static void SetupArt()
+        {
+            if (!AssetDatabase.IsValidFolder(SpriteRoot + "/Player/Cut")) { Debug.LogWarning("[İstenmeyen Miras] Cut sprites not found; art setup skipped."); return; }
+            EnsureFolder(AnimRoot);
+            var tuning = AssetDatabase.LoadAssetAtPath<PlayerTuning>(DataRoot + "/PlayerTuning.asset");
+            var pickle = AssetDatabase.LoadAssetAtPath<EnemyDefinition>(DataRoot + "/Enemies/pickle_bomber.asset");
+            var rat = AssetDatabase.LoadAssetAtPath<EnemyDefinition>(DataRoot + "/Enemies/potion_rat.asset");
+            var slime = AssetDatabase.LoadAssetAtPath<EnemyDefinition>(DataRoot + "/Enemies/jam_slime.asset");
+            var blob = AssetDatabase.LoadAssetAtPath<EnemyDefinition>(DataRoot + "/Enemies/jam_blob.asset");
+            var boss = AssetDatabase.LoadAssetAtPath<BossDefinition>(DataRoot + "/Enemies/big_ferment.asset");
+
+            // ---- import settings: PPU from each subject's reference frame so the body is BodyToBox × its box height ----
+            // Characters and small enemies are drawn CharacterVisualScale × larger than their box (user decision
+            // 2026-12-05: bigger look, collision and map unchanged). Boss and props keep box scale.
+            const float S = CharacterVisualScale;
+            float playerPpu = Ppu("Player/Cut/player_idle_01", S * (tuning != null ? tuning.hitboxSize.y : 14f));
+            ImportSet("Player/Cut", "player_", playerPpu);
+            ImportSet("Player/Cut", "dede_", playerPpu); // same art scale as Torun
+            ImportSet("Enemies/Cut", "pickle_", Ppu("Enemies/Cut/pickle_walk_01", S * (pickle != null ? pickle.size.y : 14f)));
+            ImportSet("Enemies/Cut", "fare_", Ppu("Enemies/Cut/fare_run_01", S * (rat != null ? rat.size.y : 6f)));
+            float slimePpu = Ppu("Enemies/Cut/slime_idle_01", S * (slime != null ? slime.size.y : 12f));
+            ImportSet("Enemies/Cut", "slime_", slimePpu);
+            ImportOne("Enemies/Cut/slime_split_03", Ppu("Enemies/Cut/slime_split_03", S * (blob != null ? blob.size.y : 6f)), BottomCentre); // Reçel Parçası
+            ImportSet("Bosses/Cut", "boss_", Ppu("Bosses/Cut/boss_ferment_idle_01", boss != null ? boss.size.y : 48f));
+            ImportOne("Props/Cut/prop_samovar", playerPpu, BottomCentre);
+            ImportOne("Props/Cut/prop_fireplace", Ppu("Props/Cut/prop_fireplace", 48f / BodyToBox), BottomCentre); // 3 tiles tall
+            foreach (var n in new[] { "bg_kiler_far_arches", "bg_kiler_midground", "bg_kiler_layer1_wall", "bg_kiler_floor_strip" })
+                ImportOne("Tiles/Cut/" + n, GamePxPerUnit, BottomCentre);
+            ImportSet("Heirlooms/Cut", "heirloom_", GamePxPerUnit, new Vector2(0.5f, 0.5f));
+
+            // ---- clips ----
+            if (tuning != null)
+            {
+                tuning.idleClip = Clip("Player/idle", 6f, true, P("player_idle_01"), P("player_idle_02"), P("player_idle_03"));
+                tuning.runClip = Clip("Player/run", 10f, true, P("player_run_01"), P("player_run_02"), P("player_run_03"));
+                tuning.jumpClip = Clip("Player/jump", 10f, true, P("player_run_02"));
+                tuning.fallClip = Clip("Player/fall", 10f, true, P("player_run_02"));
+                tuning.wallSlideClip = Clip("Player/wall_slide", 10f, true, P("player_hurt_01"));
+                tuning.meleeClip = Clip("Player/melee", 14f, false, P("player_attack_01"), P("player_attack_02"), P("player_attack_03"), P("player_attack_04"));
+                tuning.castClip = Clip("Player/cast", 14f, true, P("player_attack_04"));
+                tuning.hurtClip = Clip("Player/hurt", 10f, false, P("player_hurt_01"), P("player_hurt_02"));
+                tuning.deathClip = Clip("Player/death", 8f, false, P("player_death_01"), P("player_death_02"), P("player_death_03"));
+                tuning.rollClip = Clip("Player/roll", 14f, true, P("player_dodge_roll_01"), P("player_dodge_roll_02"), P("player_dodge_roll_03"));
+                EditorUtility.SetDirty(tuning);
+            }
+            if (pickle != null)
+            {
+                pickle.idleClip = Clip("Pickle/idle", 6f, true, E("pickle_walk_01"));
+                pickle.moveClip = Clip("Pickle/walk", 6f, true, E("pickle_walk_01"), E("pickle_walk_02"));
+                // warn → red → primed spread over the fuse.
+                float fuse = GameplayFuse(pickle);
+                pickle.windupClip = Clip("Pickle/windup", 3f / fuse, false, E("pickle_warn_01"), E("pickle_red_01"), E("pickle_primed_01"));
+                pickle.deathClip = Clip("Pickle/explode", 8f, false, E("pickle_explode_01"));
+                EditorUtility.SetDirty(pickle);
+            }
+            if (rat != null)
+            {
+                rat.idleClip = Clip("Rat/idle", 6f, true, E("fare_run_01"));
+                rat.moveClip = Clip("Rat/run", 10f, true, E("fare_run_01"), E("fare_run_02"), E("fare_run_03"), E("fare_run_04"));
+                rat.windupClip = Clip("Rat/windup", 10f, true, E("fare_run_03"));
+                rat.attackClip = Clip("Rat/dash", 14f, true, E("fare_run_01"), E("fare_run_02"), E("fare_run_03"), E("fare_run_04"));
+                EditorUtility.SetDirty(rat);
+            }
+            if (slime != null)
+            {
+                slime.idleClip = Clip("Slime/idle", 6f, true, E("slime_idle_01"), E("slime_idle_02"));
+                slime.moveClip = slime.idleClip;
+                slime.windupClip = Clip("Slime/windup", 6f, true, E("slime_angry_01"));
+                slime.attackClip = slime.windupClip;
+                slime.deathClip = Clip("Slime/split", 8f, false, E("slime_split_01"), E("slime_split_02"));
+                EditorUtility.SetDirty(slime);
+            }
+            if (blob != null)
+            {
+                blob.idleClip = Clip("Blob/idle", 6f, true, E("slime_split_03"));
+                blob.moveClip = blob.idleClip;
+                EditorUtility.SetDirty(blob);
+            }
+            if (boss != null)
+            {
+                Sprite B(string n) => LoadSprite("Bosses/Cut/" + n);
+                boss.armoredClip = Clip("Boss/armored", 6f, true, B("boss_ferment_idle_01"));
+                boss.idleClip = boss.armoredClip; boss.moveClip = boss.armoredClip;
+                boss.brokenClip = Clip("Boss/cracked", 6f, true, B("boss_ferment_cracking_01"));
+                boss.lidOpenClip = boss.brokenClip;
+                boss.defeatClip = Clip("Boss/defeat", 8f, false, B("boss_ferment_gush_fx_01"));
+                boss.deathClip = boss.defeatClip;
+                var slam = Clip("Boss/vine_slam", 14f, true, B("boss_ferment_vine_slam_01"));
+                foreach (var a in boss.attacks)
+                {
+                    if (a == null) continue;
+                    if (a.id != "garlic_vapour") a.attackClip = slam;
+                    a.vfxClip = boss.defeatClip;
+                    EditorUtility.SetDirty(a);
+                }
+                EditorUtility.SetDirty(boss);
+            }
+
+            // ---- heirlooms, muska stones ----
+            var iconFor = new Dictionary<string, string>
+            {
+                { "sirkeli_kan", "sirkeli_kan" }, { "yapiskan_dil", "yapiskan_dil" }, { "burokratik_sabir", "burokratik_sabir" },
+                { "alevli_nefes", "mide_yanmasi" }, { "dedenin_inadi", "dedenin_inadi" }, { "parlayan_gozler", "parlayan_gozler" },
+                { "kambur", "egik_durus" }, { "altin_miknatisi", "altin_miknatisi" }, { "titreme", "kahve_carpintisi" },
+            };
+            foreach (var kv in iconFor)
+            {
+                var h = AssetDatabase.LoadAssetAtPath<HeirloomDefinition>($"{DataRoot}/Heirlooms/{kv.Key}.asset");
+                var icon = LoadSprite("Heirlooms/Cut/heirloom_icon_" + kv.Value);
+                if (h == null || icon == null) continue;
+                h.iconSprite = icon; h.cardArt = icon;
+                EditorUtility.SetDirty(h);
+            }
+            var rules = AssetDatabase.LoadAssetAtPath<RunRules>(DataRoot + "/RunRules.asset");
+            if (rules != null)
+            {
+                rules.stoneIntactSprite = LoadSprite("Heirlooms/Cut/heirloom_muska_01");
+                rules.stoneCrackedSprite = LoadSprite("Heirlooms/Cut/heirloom_muska_06");
+                EditorUtility.SetDirty(rules);
+            }
+
+            // ---- floors: Kat 1 backdrop layers, hub (floor 0) art ----
+            var far = LoadSprite("Tiles/Cut/bg_kiler_far_arches");
+            var mid = LoadSprite("Tiles/Cut/bg_kiler_midground");
+            var wall = LoadSprite("Tiles/Cut/bg_kiler_layer1_wall");
+            var floor1 = AssetDatabase.LoadAssetAtPath<FloorDefinition>(DataRoot + "/Floors/floor1_kiler.asset");
+            if (floor1 != null)
+            {
+                floor1.backgroundSprite = far;
+                // Kiler bands: room floors at y = 16, 144, 272 px (rows 29/21/13), 7 open tiles each → one copy per band.
+                floor1.parallaxLayers = new[]
+                {
+                    new ParallaxLayer { sprite = far, scroll = 0.8f, heightPx = 128f, yOffsetPx = 16f, repeatYPx = 128f, tint = new Color(0.75f, 0.75f, 0.8f) },
+                    new ParallaxLayer { sprite = wall, scroll = 0.6f, heightPx = 40f, yOffsetPx = 88f, repeatYPx = 128f, tint = new Color(0.8f, 0.8f, 0.85f) },
+                    new ParallaxLayer { sprite = mid, scroll = 0.35f, heightPx = 56f, yOffsetPx = 16f, repeatYPx = 128f, tint = new Color(0.7f, 0.68f, 0.68f) },
+                };
+                floor1.tileTint = new Color(0.62f, 0.56f, 0.56f);
+                EditorUtility.SetDirty(floor1);
+            }
+            var hub = AssetDatabase.LoadAssetAtPath<FloorDefinition>(DataRoot + "/Floors/floor0_hub.asset");
+            if (hub == null)
+            {
+                hub = ScriptableObject.CreateInstance<FloorDefinition>();
+                hub.floorIndex = 0; hub.displayName = "Diriliş Ocağı"; hub.sizeTiles = new Vector2Int(40, 12);
+                AssetDatabase.CreateAsset(hub, DataRoot + "/Floors/floor0_hub.asset");
+            }
+            hub.backgroundSprite = wall;
+            // Hub (40 × 12): room floor top at y = 32 px, 9 open tiles.
+            hub.parallaxLayers = new[]
+            {
+                new ParallaxLayer { sprite = wall, scroll = 0.3f, heightPx = 144f, yOffsetPx = 32f, repeatYPx = 0f, tint = new Color(0.85f, 0.8f, 0.8f) },
+                new ParallaxLayer { sprite = mid, scroll = 0.15f, heightPx = 56f, yOffsetPx = 32f, repeatYPx = 0f, tint = new Color(0.75f, 0.72f, 0.72f) },
+            };
+            hub.tileTint = new Color(0.62f, 0.56f, 0.56f);
+            hub.npcIdleClip = Clip("Dede/sit_idle", 2f, true, P("dede_sit_idle_01"), P("dede_sit_idle_02"));
+            Clip("Dede/make_tea", 4f, true, P("dede_make_tea_01"), P("dede_make_tea_02"));
+            Clip("Dede/cheer_wave", 6f, true, P("dede_cheer_wave_01"), P("dede_cheer_wave_02"), P("dede_cheer_wave_03"));
+            hub.hearthSprite = LoadSprite("Props/Cut/prop_fireplace");
+            hub.samovarSprite = LoadSprite("Props/Cut/prop_samovar");
+            EditorUtility.SetDirty(hub);
+            AssetDatabase.SaveAssets();
+            Debug.Log($"[İstenmeyen Miras] Art setup done (player PPU {playerPpu:0.#}, slime PPU {slimePpu:0.#}, filter {CutFilter}).");
+        }
+
+        private static readonly Vector2 BottomCentre = new Vector2(0.5f, 0f);
+
+        private static Sprite P(string n) => LoadSprite("Player/Cut/" + n);
+        private static Sprite E(string n) => LoadSprite("Enemies/Cut/" + n);
+        private static Sprite LoadSprite(string rel) => AssetDatabase.LoadAssetAtPath<Sprite>($"{SpriteRoot}/{rel}.png");
+
+        private static float GameplayFuse(EnemyDefinition e)
+        {
+            var s = e.GetState("Fuse");
+            return s != null && s.duration > 0f ? s.duration : 0.6f;
+        }
+
+        /// <summary>PPU that makes the opaque height of <paramref name="rel"/> equal BodyToBox × boxHeightPx game px.</summary>
+        private static float Ppu(string rel, float boxHeightPx)
+        {
+            string path = $"{SpriteRoot}/{rel}.png";
+            if (!File.Exists(path) || boxHeightPx <= 0f) return GamePxPerUnit;
+            var tex = new Texture2D(2, 2, TextureFormat.RGBA32, false);
+            try
+            {
+                if (!tex.LoadImage(File.ReadAllBytes(path))) return GamePxPerUnit;
+                var px = tex.GetPixels32();
+                int w = tex.width, h = tex.height, top = -1, bottom = -1;
+                for (int y = 0; y < h && bottom < 0; y++) for (int x = 0; x < w; x++) if (px[y * w + x].a > 128) { bottom = y; break; }
+                for (int y = h - 1; y >= 0 && top < 0; y--) for (int x = 0; x < w; x++) if (px[y * w + x].a > 128) { top = y; break; }
+                float bodyTexPx = top >= bottom && bottom >= 0 ? top - bottom + 1 : h;
+                float drawnGamePx = BodyToBox * boxHeightPx;
+                return bodyTexPx / (drawnGamePx / GamePxPerUnit);
+            }
+            finally { Object.DestroyImmediate(tex); }
+        }
+
+        private static void ImportSet(string folder, string prefix, float ppu, Vector2? pivot = null)
+        {
+            foreach (var guid in AssetDatabase.FindAssets("t:Texture2D", new[] { $"{SpriteRoot}/{folder}" }))
+            {
+                string path = AssetDatabase.GUIDToAssetPath(guid);
+                if (!Path.GetFileName(path).StartsWith(prefix)) continue;
+                if (prefix == "slime_" && path.EndsWith("slime_split_03.png")) continue; // the blob piece has its own scale
+                ImportPath(path, ppu, pivot ?? BottomCentre);
+            }
+        }
+
+        private static void ImportOne(string rel, float ppu, Vector2 pivot) => ImportPath($"{SpriteRoot}/{rel}.png", ppu, pivot);
+
+        /// <summary>
+        /// The user's wood buttons have English words baked in ("Play"). Builds a text-free copy of ui_btn_wood_play by
+        /// repeating a plain plank column (at <c>SampleX</c>) across the lettered middle; the planks are horizontal, so
+        /// the copy reads as the same board. Written to UI/Generated so a re-cut of UI/Cut does not delete it.
+        /// </summary>
+        private static Sprite MakeBlankWoodButton()
+        {
+            const float SampleX = 0.12f, FromX = 0.15f, ToX = 0.85f;
+            string src = $"{SpriteRoot}/UI/Cut/ui_btn_wood_play.png";
+            if (!System.IO.File.Exists(src)) return null;
+            var tex = new Texture2D(2, 2, TextureFormat.RGBA32, false);
+            tex.LoadImage(System.IO.File.ReadAllBytes(src));
+            int w = tex.width, h = tex.height, sx = Mathf.RoundToInt(w * SampleX);
+            var col = tex.GetPixels(sx, 0, 1, h);
+            for (int x = Mathf.RoundToInt(w * FromX); x < Mathf.RoundToInt(w * ToX); x++) tex.SetPixels(x, 0, 1, h, col);
+            tex.Apply();
+            EnsureFolder(SpriteRoot + "/UI/Generated");
+            string dst = $"{SpriteRoot}/UI/Generated/ui_btn_wood_blank.png";
+            System.IO.File.WriteAllBytes(dst, tex.EncodeToPNG());
+            UnityEngine.Object.DestroyImmediate(tex);
+            AssetDatabase.ImportAsset(dst, ImportAssetOptions.ForceSynchronousImport);
+            ImportPath(dst, 100f, new Vector2(0.5f, 0.5f));
+            return AssetDatabase.LoadAssetAtPath<Sprite>(dst);
+        }
+
+        private static void ImportPath(string path, float ppu, Vector2 pivot)
+        {
+            var imp = AssetImporter.GetAtPath(path) as TextureImporter;
+            if (imp == null) return;
+            var st = new TextureImporterSettings();
+            imp.ReadTextureSettings(st);
+            bool changed = imp.textureType != TextureImporterType.Sprite || imp.spriteImportMode != SpriteImportMode.Single
+                || !Mathf.Approximately(st.spritePixelsPerUnit, ppu) || st.spriteAlignment != (int)SpriteAlignment.Custom || st.spritePivot != pivot
+                || st.spriteMeshType != SpriteMeshType.FullRect || imp.filterMode != CutFilter || imp.mipmapEnabled != CutMipmaps;
+            if (!changed) return;
+            imp.textureType = TextureImporterType.Sprite;
+            imp.spriteImportMode = SpriteImportMode.Single;
+            imp.ReadTextureSettings(st);
+            st.spritePixelsPerUnit = ppu;
+            st.spriteAlignment = (int)SpriteAlignment.Custom;
+            st.spritePivot = pivot;
+            st.spriteMeshType = SpriteMeshType.FullRect; // tiled backgrounds need it; cheap for the rest
+            imp.SetTextureSettings(st);
+            imp.filterMode = CutFilter;
+            imp.mipmapEnabled = CutMipmaps;
+            imp.textureCompression = TextureImporterCompression.Uncompressed;
+            imp.alphaIsTransparency = true;
+            imp.SaveAndReimport();
+        }
+
+        /// <summary>Creates or rewrites (same GUID) a sprite clip at Art/Animations/&lt;name&gt;.anim. Null frames are skipped.</summary>
+        private static AnimationClip Clip(string name, float fps, bool loop, params Sprite[] frames)
+        {
+            var list = new List<Sprite>();
+            foreach (var f in frames) if (f != null) list.Add(f);
+            if (list.Count == 0) { Debug.LogWarning("[İstenmeyen Miras] No frames for clip " + name); return null; }
+            string path = $"{AnimRoot}/{name}.anim";
+            EnsureFolder(Path.GetDirectoryName(path).Replace('\\', '/'));
+            var clip = AssetDatabase.LoadAssetAtPath<AnimationClip>(path);
+            bool create = clip == null;
+            if (create) clip = new AnimationClip();
+            clip.ClearCurves();
+            clip.frameRate = Mathf.Max(1f, fps);
+            var binding = EditorCurveBinding.PPtrCurve("", typeof(SpriteRenderer), "m_Sprite");
+            var keys = new ObjectReferenceKeyframe[list.Count + 1];
+            for (int i = 0; i < list.Count; i++) keys[i] = new ObjectReferenceKeyframe { time = i / fps, value = list[i] };
+            keys[list.Count] = new ObjectReferenceKeyframe { time = list.Count / fps, value = list[list.Count - 1] }; // length = n / fps
+            AnimationUtility.SetObjectReferenceCurve(clip, binding, keys);
+            var settings = AnimationUtility.GetAnimationClipSettings(clip);
+            settings.loopTime = loop;
+            AnimationUtility.SetAnimationClipSettings(clip, settings);
+            clip.wrapMode = loop ? WrapMode.Loop : WrapMode.ClampForever;
+            if (create) AssetDatabase.CreateAsset(clip, path); else EditorUtility.SetDirty(clip);
+            return clip;
+        }
+
+        /// <summary>Adds the hub floor (index 0) to the database so the hub level can find its art.</summary>
+        private static void EnsureHubFloorInDatabase(GameDatabase db)
+        {
+            var hub = AssetDatabase.LoadAssetAtPath<FloorDefinition>(DataRoot + "/Floors/floor0_hub.asset");
+            if (db == null || hub == null) return;
+            var list = new List<FloorDefinition>(db.floors ?? new FloorDefinition[0]);
+            if (list.Contains(hub)) return;
+            list.Add(hub);
+            db.floors = list.ToArray();
+            EditorUtility.SetDirty(db);
+            AssetDatabase.SaveAssets();
         }
 
         private static void EnsureFolder(string path)

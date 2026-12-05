@@ -23,6 +23,7 @@ namespace IstenmeyenMiras.Gameplay
         readonly BossDefinition _def;
         readonly GameplayData _d;
         readonly ClipPlayer _clip;
+        SpriteRenderer _attackSr; ClipPlayer _attackClip;
         public float Hp, MaxHp, Armor, MaxArmor;
         public int Phase = 1;
         public bool Active;
@@ -272,6 +273,22 @@ namespace IstenmeyenMiras.Gameplay
 
         void RemoveVapour() { _vapourOn = false; _vapL?.Destroy(); _vapR?.Destroy(); _vapL = _vapR = null; }
 
+        /// <summary>The running attack's <see cref="AttackDefinition.attackClip"/> (e.g. vine slam) plays on a child beside the jar.</summary>
+        void SyncAttackOverlay()
+        {
+            var a = _s == S.Throw ? _d.VinegarThrow : _s == S.Slam ? _d.JarSlam : _s == S.Spray ? _d.GarlicSpray : null;
+            var clip = a != null ? a.attackClip : null;
+            if (clip == null) { if (_attackSr != null) _attackSr.enabled = false; return; }
+            if (_attackSr == null)
+            {
+                _attackSr = Vis.Sprite(Go.transform, "AttackFx", null, Order.Telegraph - 1, Pos);
+                _attackSr.transform.localPosition = new Vector3(Size.x * 0.6f / TileWorld.Tile, 0f, 0f); // facing side (parent scale.x flips it)
+                _attackClip = new ClipPlayer(_attackSr.gameObject);
+            }
+            _attackSr.enabled = true;
+            _attackClip.Play(clip, L.GameDt);
+        }
+
         public override void Sync()
         {
             if (Go == null) return;
@@ -279,8 +296,9 @@ namespace IstenmeyenMiras.Gameplay
             Go.transform.localScale = new Vector3(_facing, 1f, 1f);
             bool lidOpen = Phase >= 2 || _s == S.Transition;
             AnimationClip clip = _s == S.Dying || _s == S.Defeated ? _def.defeatClip : _s == S.Transition ? _def.lidOpenClip
-                : _s == S.Throw || _s == S.Slam || _s == S.Spray ? _def.attackClip : Armor > 0f ? _def.armoredClip : _def.brokenClip;
+                : (_s == S.Throw || _s == S.Slam || _s == S.Spray) && _def.attackClip != null ? _def.attackClip : Armor > 0f ? _def.armoredClip : _def.brokenClip;
             if (!_clip.Play(clip, L.GameDt) && Sr != null) Sr.sprite = PlaceholderArt.Golem(Armor > 0f, lidOpen);
+            SyncAttackOverlay();
             if (Sr == null) return;
             Color c = Color.white;
             if (_s == S.Throw) { Go.transform.rotation = Quaternion.Euler(0f, 0f, -_facing * 8f); c = new Color(1f, 1f, 0.6f); } // arm raised telegraph

@@ -132,6 +132,33 @@ namespace IstenmeyenMiras.UI
             return b;
         }
 
+        /// <summary>Wood button art set by UIRoot from GameDatabase; null falls back to parchment.</summary>
+        public static Sprite WoodButtonSprite;
+        /// <summary>Wood panel art set by UIRoot from GameDatabase; null falls back to parchment.</summary>
+        public static Sprite WoodPanelSprite;
+
+        /// <summary>Menu button on the wood art (light lettering, brighter on hover/select, darker when pressed).</summary>
+        public static Button WoodButton(Transform parent, string name, string label, Vector2 anchor, Vector2 pos, Vector2 size, UnityAction onClick)
+        {
+            if (WoodButtonSprite == null) return Button(parent, name, label, anchor, pos, size, onClick);
+            var rt = Box(parent, name, anchor, pos, size);
+            var img = Img(rt, Color.white, WoodButtonSprite, true);
+            var b = rt.gameObject.AddComponent<Button>();
+            b.targetGraphic = img;
+            var cb = b.colors;
+            cb.normalColor = new Color(0.82f, 0.82f, 0.82f); cb.highlightedColor = Color.white; cb.selectedColor = Color.white;
+            cb.pressedColor = new Color(0.62f, 0.62f, 0.62f);
+            b.colors = cb;
+            if (onClick != null) b.onClick.AddListener(onClick);
+            var t = Text(rt, "Label", label, 30, UIColors.Parchment, TextAnchor.MiddleCenter, FontStyle.Bold);
+            var o = t.gameObject.AddComponent<Outline>(); o.effectColor = new Color(0.18f, 0.1f, 0.05f); o.effectDistance = new Vector2(2f, -2f);
+            return b;
+        }
+
+        /// <summary>Wood panel when the art exists, otherwise parchment.</summary>
+        public static Image WoodPanel(RectTransform rt) =>
+            WoodPanelSprite != null ? Img(rt, Color.white, WoodPanelSprite) : Parchment(rt);
+
         /// <summary>Horizontal fill bar; returns the fill Image (set fillAmount).</summary>
         public static Image Bar(Transform parent, string name, Vector2 aMin, Vector2 aMax, Vector2 oMin, Vector2 oMax, Color fill, out Text label)
         {

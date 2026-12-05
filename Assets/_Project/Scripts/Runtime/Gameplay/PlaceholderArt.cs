@@ -81,6 +81,21 @@ namespace IstenmeyenMiras.Gameplay
             return Make(key, t, Center);
         }
 
+        /// <summary>Soft light pool: alpha falls off smoothly from the centre to 0 at the rim (no flat core, no dither).</summary>
+        public static Sprite Glow(string key, int radius, Color col)
+        {
+            if (Cache.TryGetValue(key, out var c)) return c;
+            int s = radius * 2; var t = Blank(s, s);
+            for (int y = 0; y < s; y++) for (int x = 0; x < s; x++)
+            {
+                float d = Vector2.Distance(new Vector2(x + 0.5f, y + 0.5f), new Vector2(radius, radius)) / radius;
+                if (d > 1f) continue;
+                var k = col; float f = 1f - d; k.a *= f * f;
+                t.SetPixel(x, y, k);
+            }
+            return Make(key, t, Center);
+        }
+
         /// <summary>Circle sector pointing +x (pivot at centre): an arc band when inner &gt; 0, a cone otherwise.</summary>
         public static Sprite Sector(string key, int radius, float halfAngleDeg, float inner01, Color col)
         {

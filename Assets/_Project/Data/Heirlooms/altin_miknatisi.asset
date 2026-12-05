@@ -72,10 +72,11 @@ MonoBehaviour:
     text: "Bak cebin \u015F\u0131ng\u0131rdamaya ba\u015Flam\u0131\u015F, yukar\u0131da
       hazine bulursan yar\u0131s\u0131 benim. Fikir babas\u0131 benim sonu\xE7ta."
     stageDirection: 
+    skippableUnseen: 0
     portraitSprite: {fileID: 0}
     panelArt: {fileID: 0}
   unique: 1
-  iconSprite: {fileID: 0}
+  iconSprite: {fileID: 21300000, guid: d14bc40e6796f754ca1a60454289af6b, type: 3}
   markOverlaySprite: {fileID: 0}
   markOverlayClip: {fileID: 0}
-  cardArt: {fileID: 0}
+  cardArt: {fileID: 21300000, guid: d14bc40e6796f754ca1a60454289af6b, type: 3}

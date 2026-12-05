@@ -1,0 +1,1677 @@
+fileFormatVersion: 2
+guid: aa024333114681144abc7a64561613d2
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 563921863890470561
+    second: prop_hanging_vines_0
+  - first:
+      213: -6299262400182531904
+    second: prop_hanging_vines_1
+  - first:
+      213: -1271692519780738426
+    second: prop_hanging_vines_2
+  - first:
+      213: 1190173265148194850
+    second: prop_hanging_vines_3
+  - first:
+      213: 2973768389952977444
+    second: prop_hanging_vines_4
+  - first:
+      213: -8822484517827894685
+    second: prop_hanging_vines_5
+  - first:
+      213: -2612443403473526595
+    second: prop_hanging_vines_6
+  - first:
+      213: -217568939617364180
+    second: prop_hanging_vines_7
+  - first:
+      213: -4000527843235914542
+    second: prop_hanging_vines_8
+  - first:
+      213: -4112556507499253807
+    second: prop_hanging_vines_9
+  - first:
+      213: 121821249439195584
+    second: prop_hanging_vines_10
+  - first:
+      213: -3136903075003968590
+    second: prop_hanging_vines_11
+  - first:
+      213: -6928684397110515646
+    second: prop_hanging_vines_12
+  - first:
+      213: 4270499043780228746
+    second: prop_hanging_vines_13
+  - first:
+      213: 6726964997478668684
+    second: prop_hanging_vines_14
+  - first:
+      213: -3356078858926492597
+    second: prop_hanging_vines_15
+  - first:
+      213: 5230889363824147767
+    second: prop_hanging_vines_16
+  - first:
+      213: 1327456424610449602
+    second: prop_hanging_vines_17
+  - first:
+      213: 799265231387891940
+    second: prop_hanging_vines_18
+  - first:
+      213: 6189268894437796635
+    second: prop_hanging_vines_19
+  - first:
+      213: 9042999169381823826
+    second: prop_hanging_vines_20
+  - first:
+      213: 4186908648544106877
+    second: prop_hanging_vines_21
+  - first:
+      213: 4506642295632710358
+    second: prop_hanging_vines_22
+  - first:
+      213: -7912176790778700792
+    second: prop_hanging_vines_23
+  - first:
+      213: -1109278929787931177
+    second: prop_hanging_vines_24
+  - first:
+      213: -2611915514341083700
+    second: prop_hanging_vines_25
+  - first:
+      213: 8765692564534590095
+    second: prop_hanging_vines_26
+  - first:
+      213: 2603607651420884885
+    second: prop_hanging_vines_27
+  - first:
+      213: -8351588252785394228
+    second: prop_hanging_vines_28
+  - first:
+      213: 7485580014839620172
+    second: prop_hanging_vines_29
+  - first:
+      213: 725959183387039000
+    second: prop_hanging_vines_30
+  - first:
+      213: -1693297771820959436
+    second: prop_hanging_vines_31
+  - first:
+      213: -5792254999796521300
+    second: prop_hanging_vines_32
+  - first:
+      213: -8556377202462779029
+    second: prop_hanging_vines_33
+  - first:
+      213: 8512074704710530868
+    second: prop_hanging_vines_34
+  - first:
+      213: 3897229334502291163
+    second: prop_hanging_vines_35
+  - first:
+      213: 74145942260007887
+    second: prop_hanging_vines_36
+  - first:
+      213: 1900935489551576275
+    second: prop_hanging_vines_37
+  - first:
+      213: -4027473191159723377
+    second: prop_hanging_vines_38
+  - first:
+      213: 8096885249592170413
+    second: prop_hanging_vines_39
+  - first:
+      213: 6792966470079710263
+    second: prop_hanging_vines_40
+  - first:
+      213: 8732180124811825195
+    second: prop_hanging_vines_41
+  - first:
+      213: -1550812067133901098
+    second: prop_hanging_vines_42
+  - first:
+      213: -5271701323420614094
+    second: prop_hanging_vines_43
+  - first:
+      213: -93815736325673279
+    second: prop_hanging_vines_44
+  - first:
+      213: 7094818169131655113
+    second: prop_hanging_vines_45
+  - first:
+      213: -27345952068562222
+    second: prop_hanging_vines_46
+  - first:
+      213: 2748347167653240597
+    second: prop_hanging_vines_47
+  - first:
+      213: 4413129470686061879
+    second: prop_hanging_vines_48
+  - first:
+      213: 4129930777812486934
+    second: prop_hanging_vines_49
+  - first:
+      213: 5026542705585650900
+    second: prop_hanging_vines_50
+  - first:
+      213: -4098393114214425755
+    second: prop_hanging_vines_51
+  - first:
+      213: 1028928175914398912
+    second: prop_hanging_vines_52
+  - first:
+      213: 5166167917856786434
+    second: prop_hanging_vines_53
+  - first:
+      213: -4820230019787710819
+    second: prop_hanging_vines_54
+  - first:
+      213: 283816460288638820
+    second: prop_hanging_vines_55
+  - first:
+      213: 114791998659769408
+    second: prop_hanging_vines_56
+  - first:
+      213: 1498509661942259564
+    second: prop_hanging_vines_57
+  - first:
+      213: 7511735553815078499
+    second: prop_hanging_vines_58
+  - first:
+      213: 6158392156760399590
+    second: prop_hanging_vines_59
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: prop_hanging_vines_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 317
+        width: 32
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a6844a82f373d700800000000000000
+      internalID: 563921863890470561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prop_hanging_vines_1
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 284
+        width: 58
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c84522d8368498a0800000000000000
+      internalID: -6299262400182531904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prop_hanging_vines_2
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 319
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68a92f6146a0a5ee0800000000000000
+      internalID: -1271692519780738426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prop_hanging_vines_3
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 314
+        width: 28
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22033526748548010800000000000000
+      internalID: 1190173265148194850
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prop_hanging_vines_4
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 317
+        width: 22
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42abe6f4892f44920800000000000000
+      internalID: 2973768389952977444
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prop_hanging_vines_5
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 299
+        width: 36
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3622c76131d309580800000000000000
+      internalID: -8822484517827894685
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prop_hanging_vines_6
+      rect:
+        serializedVersion: 2
+        x: 89
+        y: 300
+        width: 44
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db0e52cd09cbebbd0800000000000000
+      internalID: -2612443403473526595
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prop_hanging_vines_7
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 149
+        width: 285
+        height: 180
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c27d2ffb33a0bfcf0800000000000000
+      internalID: -217568939617364180
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prop_hanging_vines_8
+      rect:
+        serializedVersion: 2
+        x: 346
+        y: 319
+        width: 68
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2dc1ddd4f154b78c0800000000000000
+      internalID: -4000527843235914542
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prop_hanging_vines_9
+      rect:
+        serializedVersion: 2
+        x: 367
+        y: 24
+        width: 180
+        height: 305
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1df29cb45a34de6c0800000000000000
+      internalID: -4112556507499253807
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prop_hanging_vines_10
+      rect:
+        serializedVersion: 2
+        x: 545
+        y: 297
+        width: 6
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c1eaeae7cbc0b100800000000000000
+      internalID: 121821249439195584
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prop_hanging_vines_11
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 310
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b3de87f54b7774d0800000000000000
+      internalID: -3136903075003968590
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prop_hanging_vines_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 293
+        width: 18
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 248af65204e58df90800000000000000
+      internalID: -6928684397110515646
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prop_hanging_vines_13
+      rect:
+        serializedVersion: 2
+        x: 53
+        y: 262
+        width: 38
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a867a26114cd34b30800000000000000
+      internalID: 4270499043780228746
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prop_hanging_vines_14
+      rect:
+        serializedVersion: 2
+        x: 85
+        y: 281
+        width: 30
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c89d333360bfa5d50800000000000000
+      internalID: 6726964997478668684
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prop_hanging_vines_15
+      rect:
+        serializedVersion: 2
+        x: 123
+        y: 217
+        width: 36
+        height: 83
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b44fc7f1f00dc61d0800000000000000
+      internalID: -3356078858926492597
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prop_hanging_vines_16
+      rect:
+        serializedVersion: 2
+        x: 516
+        y: 290
+        width: 34
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73d7b16792ad79840800000000000000
+      internalID: 5230889363824147767
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prop_hanging_vines_17
+      rect:
+        serializedVersion: 2
+        x: 13
+        y: 250
+        width: 26
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c847b3c5921c6210800000000000000
+      internalID: 1327456424610449602
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prop_hanging_vines_18
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 233
+        width: 39
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e812364e7f871b00800000000000000
+      internalID: 799265231387891940
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prop_hanging_vines_19
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 267
+        width: 14
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1be6507443b4e550800000000000000
+      internalID: 6189268894437796635
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prop_hanging_vines_20
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 256
+        width: 21
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 255f72b25df2f7d70800000000000000
+      internalID: 9042999169381823826
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prop_hanging_vines_21
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 269
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d797b7f8b33ea1a30800000000000000
+      internalID: 4186908648544106877
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prop_hanging_vines_22
+      rect:
+        serializedVersion: 2
+        x: 115
+        y: 251
+        width: 22
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6da40f86a4fca8e30800000000000000
+      internalID: 4506642295632710358
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prop_hanging_vines_23
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 252
+        width: 17
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80c9b89112d423290800000000000000
+      internalID: -7912176790778700792
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prop_hanging_vines_24
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 214
+        width: 29
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d53a29c0bc0b90f0800000000000000
+      internalID: -1109278929787931177
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prop_hanging_vines_25
+      rect:
+        serializedVersion: 2
+        x: 89
+        y: 226
+        width: 30
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc53e50adac90cbd0800000000000000
+      internalID: -2611915514341083700
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prop_hanging_vines_26
+      rect:
+        serializedVersion: 2
+        x: 26
+        y: 218
+        width: 15
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8afd5fd1fef5a970800000000000000
+      internalID: 8765692564534590095
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prop_hanging_vines_27
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 196
+        width: 28
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59f4e6d4d5fd12420800000000000000
+      internalID: 2603607651420884885
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prop_hanging_vines_28
+      rect:
+        serializedVersion: 2
+        x: 117
+        y: 236
+        width: 14
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ccdb6629bb2391c80800000000000000
+      internalID: -8351588252785394228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prop_hanging_vines_29
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 211
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c42674afc5f12e760800000000000000
+      internalID: 7485580014839620172
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prop_hanging_vines_30
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 221
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 815973fe700231a00800000000000000
+      internalID: 725959183387039000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prop_hanging_vines_31
+      rect:
+        serializedVersion: 2
+        x: 113
+        y: 221
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 439b6a3e5a23088e0800000000000000
+      internalID: -1693297771820959436
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prop_hanging_vines_32
+      rect:
+        serializedVersion: 2
+        x: 118
+        y: 213
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca6e5a034c6cd9fa0800000000000000
+      internalID: -5792254999796521300
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prop_hanging_vines_33
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 197
+        width: 12
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6994fa9444a14980800000000000000
+      internalID: -8556377202462779029
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prop_hanging_vines_34
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 178
+        width: 25
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 437fbd358d6f02670800000000000000
+      internalID: 8512074704710530868
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prop_hanging_vines_35
+      rect:
+        serializedVersion: 2
+        x: 87
+        y: 195
+        width: 22
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd6bd3b6e6db51630800000000000000
+      internalID: 3897229334502291163
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prop_hanging_vines_36
+      rect:
+        serializedVersion: 2
+        x: 105
+        y: 212
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc3c1f5775b670100800000000000000
+      internalID: 74145942260007887
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prop_hanging_vines_37
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 129
+        width: 45
+        height: 77
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3dca7a391ca716a10800000000000000
+      internalID: 1900935489551576275
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prop_hanging_vines_38
+      rect:
+        serializedVersion: 2
+        x: 76
+        y: 153
+        width: 29
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8a048a987a8b18c0800000000000000
+      internalID: -4027473191159723377
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prop_hanging_vines_39
+      rect:
+        serializedVersion: 2
+        x: 93
+        y: 171
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da79a014c3aed5070800000000000000
+      internalID: 8096885249592170413
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prop_hanging_vines_40
+      rect:
+        serializedVersion: 2
+        x: 59
+        y: 137
+        width: 21
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7348d3c8307754e50800000000000000
+      internalID: 6792966470079710263
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prop_hanging_vines_41
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 121
+        width: 21
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b209226fe8fee2970800000000000000
+      internalID: 8732180124811825195
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prop_hanging_vines_42
+      rect:
+        serializedVersion: 2
+        x: 25
+        y: 101
+        width: 37
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d6381934a86a7ae0800000000000000
+      internalID: -1550812067133901098
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prop_hanging_vines_43
+      rect:
+        serializedVersion: 2
+        x: 79
+        y: 111
+        width: 6
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 232ce87b39727d6b0800000000000000
+      internalID: -5271701323420614094
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prop_hanging_vines_44
+      rect:
+        serializedVersion: 2
+        x: 85
+        y: 116
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ce67f9b513b2bef0800000000000000
+      internalID: -93815736325673279
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prop_hanging_vines_45
+      rect:
+        serializedVersion: 2
+        x: 25
+        y: 73
+        width: 28
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9cf541de88bd57260800000000000000
+      internalID: 7094818169131655113
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prop_hanging_vines_46
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 67
+        width: 16
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d298e06009de9ff0800000000000000
+      internalID: -27345952068562222
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prop_hanging_vines_47
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 18
+        width: 26
+        height: 73
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51f1c670037142620800000000000000
+      internalID: 2748347167653240597
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prop_hanging_vines_48
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 90
+        width: 21
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 735ec003fd59e3d30800000000000000
+      internalID: 4413129470686061879
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prop_hanging_vines_49
+      rect:
+        serializedVersion: 2
+        x: 37
+        y: 35
+        width: 25
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61b477e3926705930800000000000000
+      internalID: 4129930777812486934
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prop_hanging_vines_50
+      rect:
+        serializedVersion: 2
+        x: 45
+        y: 69
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4dc73ce75fdd1c540800000000000000
+      internalID: 5026542705585650900
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prop_hanging_vines_51
+      rect:
+        serializedVersion: 2
+        x: 26
+        y: 57
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56b97554d259f17c0800000000000000
+      internalID: -4098393114214425755
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prop_hanging_vines_52
+      rect:
+        serializedVersion: 2
+        x: 51
+        y: 32
+        width: 6
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c4b4c879bc774e00800000000000000
+      internalID: 1028928175914398912
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prop_hanging_vines_53
+      rect:
+        serializedVersion: 2
+        x: 398
+        y: 23
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2088fd9895ae1b740800000000000000
+      internalID: 5166167917856786434
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prop_hanging_vines_54
+      rect:
+        serializedVersion: 2
+        x: 489
+        y: 19
+        width: 16
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9e11eee55a1b1db0800000000000000
+      internalID: -4820230019787710819
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prop_hanging_vines_55
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 0
+        width: 26
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46fb9e0219150f300800000000000000
+      internalID: 283816460288638820
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prop_hanging_vines_56
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 20
+        width: 20
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0443c2fe6b2d79100800000000000000
+      internalID: 114791998659769408
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prop_hanging_vines_57
+      rect:
+        serializedVersion: 2
+        x: 306
+        y: 0
+        width: 23
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6f1f8c1996cbc410800000000000000
+      internalID: 1498509661942259564
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prop_hanging_vines_58
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 0
+        width: 19
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 366e1d3ffab0f3860800000000000000
+      internalID: 7511735553815078499
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prop_hanging_vines_59
+      rect:
+        serializedVersion: 2
+        x: 345
+        y: 0
+        width: 13
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ee514bb901077550800000000000000
+      internalID: 6158392156760399590
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      prop_hanging_vines_0: 563921863890470561
+      prop_hanging_vines_1: -6299262400182531904
+      prop_hanging_vines_10: 121821249439195584
+      prop_hanging_vines_11: -3136903075003968590
+      prop_hanging_vines_12: -6928684397110515646
+      prop_hanging_vines_13: 4270499043780228746
+      prop_hanging_vines_14: 6726964997478668684
+      prop_hanging_vines_15: -3356078858926492597
+      prop_hanging_vines_16: 5230889363824147767
+      prop_hanging_vines_17: 1327456424610449602
+      prop_hanging_vines_18: 799265231387891940
+      prop_hanging_vines_19: 6189268894437796635
+      prop_hanging_vines_2: -1271692519780738426
+      prop_hanging_vines_20: 9042999169381823826
+      prop_hanging_vines_21: 4186908648544106877
+      prop_hanging_vines_22: 4506642295632710358
+      prop_hanging_vines_23: -7912176790778700792
+      prop_hanging_vines_24: -1109278929787931177
+      prop_hanging_vines_25: -2611915514341083700
+      prop_hanging_vines_26: 8765692564534590095
+      prop_hanging_vines_27: 2603607651420884885
+      prop_hanging_vines_28: -8351588252785394228
+      prop_hanging_vines_29: 7485580014839620172
+      prop_hanging_vines_3: 1190173265148194850
+      prop_hanging_vines_30: 725959183387039000
+      prop_hanging_vines_31: -1693297771820959436
+      prop_hanging_vines_32: -5792254999796521300
+      prop_hanging_vines_33: -8556377202462779029
+      prop_hanging_vines_34: 8512074704710530868
+      prop_hanging_vines_35: 3897229334502291163
+      prop_hanging_vines_36: 74145942260007887
+      prop_hanging_vines_37: 1900935489551576275
+      prop_hanging_vines_38: -4027473191159723377
+      prop_hanging_vines_39: 8096885249592170413
+      prop_hanging_vines_4: 2973768389952977444
+      prop_hanging_vines_40: 6792966470079710263
+      prop_hanging_vines_41: 8732180124811825195
+      prop_hanging_vines_42: -1550812067133901098
+      prop_hanging_vines_43: -5271701323420614094
+      prop_hanging_vines_44: -93815736325673279
+      prop_hanging_vines_45: 7094818169131655113
+      prop_hanging_vines_46: -27345952068562222
+      prop_hanging_vines_47: 2748347167653240597
+      prop_hanging_vines_48: 4413129470686061879
+      prop_hanging_vines_49: 4129930777812486934
+      prop_hanging_vines_5: -8822484517827894685
+      prop_hanging_vines_50: 5026542705585650900
+      prop_hanging_vines_51: -4098393114214425755
+      prop_hanging_vines_52: 1028928175914398912
+      prop_hanging_vines_53: 5166167917856786434
+      prop_hanging_vines_54: -4820230019787710819
+      prop_hanging_vines_55: 283816460288638820
+      prop_hanging_vines_56: 114791998659769408
+      prop_hanging_vines_57: 1498509661942259564
+      prop_hanging_vines_58: 7511735553815078499
+      prop_hanging_vines_59: 6158392156760399590
+      prop_hanging_vines_6: -2612443403473526595
+      prop_hanging_vines_7: -217568939617364180
+      prop_hanging_vines_8: -4000527843235914542
+      prop_hanging_vines_9: -4112556507499253807
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

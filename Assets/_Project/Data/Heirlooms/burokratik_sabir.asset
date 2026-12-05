@@ -71,10 +71,11 @@ MonoBehaviour:
     text: "Ad\u0131m atmadan \xF6nce niye dilek\xE7e yazar gibi bekliyorsun evlad\u0131m?
       H\u0131zlan biraz, devlet memuru mu oldun ba\u015F\u0131m\u0131za!"
     stageDirection: 
+    skippableUnseen: 0
     portraitSprite: {fileID: 0}
     panelArt: {fileID: 0}
   unique: 1
-  iconSprite: {fileID: 0}
+  iconSprite: {fileID: 21300000, guid: 32af0c9d1f6c3ae45aed8e61d44d7dfc, type: 3}
   markOverlaySprite: {fileID: 0}
   markOverlayClip: {fileID: 0}
-  cardArt: {fileID: 0}
+  cardArt: {fileID: 21300000, guid: 32af0c9d1f6c3ae45aed8e61d44d7dfc, type: 3}
