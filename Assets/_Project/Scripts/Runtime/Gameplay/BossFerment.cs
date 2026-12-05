@@ -74,12 +74,13 @@ namespace IstenmeyenMiras.Gameplay
                 Hp -= h.Damage * _def.armorDamageTaken;
                 if (Armor <= 0f)
                 {
-                    Armor = 0f; Enter(S.Stagger); L.Burst(PlaceholderArt.Ring(24), Center, 0.4f, new Color(0.7f, 0.9f, 1f));
+                    Armor = 0f; Enter(S.Stagger);
+                    L.Shards(Center, Size, _def.id == "waiting_princess" ? new Color(1f, 0.75f, 0.4f) : new Color(0.7f, 0.9f, 1f), 14);
                     if (h.FromPlayer && P != null && !P.Dead) P.AddMana(_d.Tuning.armorBreakMana); // A4 (design/gdd/dynamic-flow.md §3.5)
                 }
             }
             else Hp -= h.Damage;
-            L.Burst(PlaceholderArt.Ring(5), Center + new Vector2(h.Dir.x * -10f, 0f), 0.12f, Color.white);
+            if (h.Kind != HitKind.Bolt) L.HitSpark(Center - h.Dir.normalized * Size.x * 0.35f, h.Dir);
             if (Hp <= 0f) { Hp = 0f; Enter(S.Dying); return; }
             if (Phase == 1 && Hp <= MaxHp * _def.phaseThreshold) Enter(S.Transition);
         }
@@ -166,7 +167,8 @@ namespace IstenmeyenMiras.Gameplay
                     {
                         var a = _sprayA;
                         L.Feedback(0f, 1f, 0.12f);
-                        L.Burst(PlaceholderArt.Cone("spray", Mathf.RoundToInt(a.range), a.coneAngle, new Color(0.85f, 1f, 0.5f, 0.85f)), Mouth, 0.35f, Color.white, Mathf.Atan2(_sprayDir.y, _sprayDir.x) * Mathf.Rad2Deg);
+                        if (a.id == "paper_gust") L.PaperGust(Mouth, _sprayDir, a.range, a.coneAngle);
+                        else L.Burst(PlaceholderArt.Cone("spray", Mathf.RoundToInt(a.range), a.coneAngle, new Color(0.85f, 1f, 0.5f, 0.85f)), Mouth, 0.35f, Color.white, Mathf.Atan2(_sprayDir.y, _sprayDir.x) * Mathf.Rad2Deg);
                         if (Level.InCone(Mouth, _sprayDir, a.range, a.coneAngle, P.Box)) P.Hurt(a.damage, a.deathCause, Mouth, new Vector2(120f, -80f), false);
                         _cd[a] = a.cooldown * CdMult; Enter(S.Walk);
                     }
