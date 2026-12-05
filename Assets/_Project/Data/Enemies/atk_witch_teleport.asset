@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0328843f6afd1c9489db14e7bf5f2555, type: 3}
+  m_Name: atk_witch_teleport
+  m_EditorClassIdentifier: IstenmeyenMiras.Runtime::IstenmeyenMiras.AttackDefinition
+  id: witch_teleport
+  pattern: 10
+  phases: 0100000002000000
+  telegraph: 0.35
+  telegraphLock: 0
+  damage: 0
+  cooldown: 6
+  radius: 0
+  coneAngle: 0
+  range: 0
+  projectileCount: 0
+  spread: 0
+  projectileSpeed: 0
+  hazardSpawn: {fileID: 0}
+  hazardSize: 0
+  hazardLifetime: 0
+  secondaryDamage: 0
+  secondarySpeed: 0
+  secondaryHeight: 0
+  deathCause: 4
+  telegraphSprite: {fileID: 0}
+  attackClip: {fileID: 0}
+  projectileSprite: {fileID: 0}
+  vfxClip: {fileID: 0}

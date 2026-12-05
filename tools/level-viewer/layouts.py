@@ -57,7 +57,25 @@ def boss_block(rows, door):
 BOSS_W = 32   # arena interior width in tiles (was 22)
 
 
-def boss_room(c, bx, floor, door='.', mirror=False, buttons=False):
+# Inside of each boss room, built for its boss's signature attack (production/todo-playtest-2026-12-05.md 6e).
+# Entries: ('slab', x0, x1, up) = 1-tile platform whose top is `up` tiles above the floor (air under it);
+# ('block', x0, x1, up) = solid from the floor up to `up` tiles (a counter); ('belt', x) = queue belt 'Q' on the floor.
+# Columns are 1..32 inside the room; keep 2-6 and 27-31 clear for the frog's leap / witch's teleport, and the boss's
+# own walking strip around column 19 ('K') at least as wide as the boss.
+ROOMS = {
+    'default': [('slab', 5, 9, 2), ('slab', 12, 17, 4), ('slab', 20, 24, 2)],
+    # Mühürdar: stamps rain on marked lanes; the low shelves (2 tiles of air under them) are shelters, belts drag to him.
+    'stamp': [('slab', 3, 7, 3), ('slab', 10, 14, 5), ('slab', 21, 25, 3), ('belt', 9), ('belt', 23)],
+    # Prenses: the tongue sweeps the floor; lily pads 2 up are out of its reach. Leap lands in 2-6 / 27-31.
+    'frog': [('slab', 8, 10, 2), ('slab', 13, 15, 2), ('slab', 22, 24, 2), ('slab', 17, 19, 4)],
+    # Fokurdayan Baba: the soup flood fills the floor, the counters stay dry; the lid flies at counter height.
+    'kitchen': [('block', 3, 6, 2), ('block', 10, 13, 2), ('block', 24, 26, 2), ('slab', 7, 9, 5)],
+    # Uykusuz Cadı: beds and a wardrobe shelter from the pillow rain; she teleports to either far side.
+    'witch': [('slab', 7, 11, 3), ('slab', 13, 17, 6), ('slab', 21, 25, 3)],
+}
+
+
+def boss_room(c, bx, floor, door='.', mirror=False, buttons=False, kind='default'):
     """Builds a sealed boss room whose door column is `bx` and whose floor surface is row `floor`.
 
     Interior: BOSS_W wide, up to 16 tall. Two low shelves (2 up) and a high middle shelf (4 up) for vertical play,
@@ -73,9 +91,14 @@ def boss_room(c, bx, floor, door='.', mirror=False, buttons=False):
     f = h + 1                                              # floor surface row inside the block
     for r in range(f - 6, f):
         blk[r][0] = door                                   # 6-tile doorway
-    for a, b, s in [(5, 9, f - 2), (12, 17, f - 4), (20, 24, f - 2)]:
+    for item in ROOMS[kind]:
+        if item[0] == 'belt':
+            blk[f - 1][item[1]] = 'Q'
+            continue
+        what, a, b, up = item
         for i in range(a, b + 1):
-            blk[s][i] = '#'
+            for r in (range(f - up, f) if what == 'block' else [f - up]):
+                blk[r][i] = '#'
     for k in range(5):                                     # exit stairs, 1 to 5 tiles high
         for r in range(f - 1 - k, f):
             blk[r][w - 4 + k] = 'x'
@@ -146,7 +169,7 @@ def burokrasi(rows):
     c.air(15, 16, 36, 37)                     # first gap
     c.air(63, 64, 28, 29)
     c.slab(51, 53, 24); c.slab(44, 49, 20)    # optional terrace with the queue belt and an orb
-    boss_room(c, 105, 16, buttons=True)
+    boss_room(c, 105, 16, buttons=True, kind='stamp')
     for x, ch in [(5, '@'), (12, 'L'), (26, 'Z'), (33, 'T')]:
         c.stand(x, 36, ch)
     c.put(20, 30, 'F')
@@ -173,7 +196,7 @@ def teraryum(rows):
     c.air(35, 36, 16, 17)
     for i, (x0, s) in enumerate([(71, 24), (73, 26), (75, 28), (77, 30), (79, 32)]):
         c.slab(x0, x0 + 1, s, 2)              # floating stone steps down into the basin
-    boss_room(c, 106, 27)                     # boss floor surface 27, halfway up
+    boss_room(c, 106, 27, kind='frog')        # boss floor surface 27, halfway up
     c.slab(101, 105, 27)                      # arrival strip at the door
     c.slab(96, 99, 29); c.slab(101, 104, 31); c.slab(96, 99, 33); c.column(100, 104, 35, 36)
     for x, ch in [(4, '@'), (8, 'L'), (24, 'U')] + [(x, 'm') for x in range(14, 20)]:
@@ -204,7 +227,7 @@ def mutfak(rows):
     c.column(98, 103, 38, 39)
     c.air(66, 67, 24, 25)
     c.slab(56, 58, 20); c.slab(62, 66, 16)    # optional hanging racks with an orb
-    boss_room(c, 104, 38)
+    boss_room(c, 104, 38, kind='kitchen')
     c.g[10][14] = 'T'                         # hot plate in the floor
     for x, ch in [(2, 'o'), (5, '@'), (10, 'L'), (22, 'A')]:
         c.stand(x, 10, ch)
@@ -233,7 +256,7 @@ def cadi(rows):
     c.slab(61, 62, 17)                        # upper corridor floor reaches into the bedroom
     c.slab(70, 73, 15)                        # optional chandelier ledge
     c.air(40, 41, 36, 37)
-    boss_room(c, 33, 17, door='D', mirror=True)
+    boss_room(c, 33, 17, door='D', mirror=True, kind='witch')
     for x, ch in [(2, 'o'), (6, '@'), (10, 'S'), (15, 'L'), (28, 'G'), (45, 'T'), (50, 'L')]:
         c.stand(x, 36, ch)
     c.put(80, 28, 'Y')

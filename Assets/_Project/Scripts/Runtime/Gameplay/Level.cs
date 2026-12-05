@@ -487,7 +487,16 @@ namespace IstenmeyenMiras.Gameplay
                 Life = lifetime, Permanent = lifetime <= 0f,
             };
             z.Sr = Vis.Sprite(Root, z.Kind.ToString(), Vis.Pick(def.sprite, sticky ? PlaceholderArt.Sticky((int)width) : PlaceholderArt.Puddle((int)width)), Order.Hazard, bottom);
+            if (def.pushSpeed > 0f)
+            {
+                // Belts in the boss room run towards the boss (or the arena centre before it exists); elsewhere to the right.
+                float towards = Boss != null ? Boss.Pos.x : ArenaPx.center.x;
+                z.PushDir = ArenaPx.Contains(bottom + new Vector2(0f, 1f)) && towards < bottom.x ? -1f : 1f;
+                z.Sr.flipX = z.PushDir < 0f;   // the belt art's arrows point right
+            }
             if (def.activeClip != null && def.activeClip.isLooping) z.Anim = new ClipPlayer(z.Sr.gameObject);
+            // The art is drawn for def.size.x; stretch it to the zone's real width so it shows the area that acts (6b).
+            if (def.sprite != null && def.size.x > 0f) z.Sr.transform.localScale = new Vector3(width / def.size.x, 1f, 1f);
             Zones.Add(z);
             return z;
         }
@@ -615,6 +624,20 @@ namespace IstenmeyenMiras.Gameplay
             fx.Anim.Play(clip, 0f);
             _fx.Add(fx);
             return fx;
+        }
+
+        /// <summary>
+        /// Scales a playing effect so its first frame spans <paramref name="widthPx"/>, never taller than
+        /// <paramref name="maxHeightPx"/>: the art then covers the hurt area it shows (todo-playtest-2026-12-05 6b).
+        /// </summary>
+        public static void FitFx(Fx fx, float widthPx, float maxHeightPx)
+        {
+            if (fx?.Sr == null || fx.Sr.sprite == null) return;
+            var b = fx.Sr.sprite.bounds.size * TileWorld.Tile;
+            if (b.x <= 0f || b.y <= 0f) return;
+            float sx = widthPx / b.x, sy = Mathf.Min(sx, maxHeightPx / b.y);
+            var s = fx.Sr.transform.localScale;
+            fx.Sr.transform.localScale = new Vector3(Mathf.Sign(s.x) * sx, sy, 1f);
         }
 
         /// <summary>Called by the boss on death: steps become solid, stairs appear (design §7.4 "1.5 s sonra merdiven açılır").</summary>
@@ -907,7 +930,7 @@ namespace IstenmeyenMiras.Gameplay
                     }
                     pr.Pos = next;
                 }
-                if (pr.Sr != null) pr.Sr.transform.position = Vis.ToWorld(pr.Pos);
+                if (pr.Sr != null) pr.Sr.transform.position = Vis.ToWorld(pr.Pos + pr.SpriteOffset);
             }
         }
 

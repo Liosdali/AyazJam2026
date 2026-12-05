@@ -63,6 +63,18 @@ namespace IstenmeyenMiras.Gameplay
             a => string.Equals(a, "-debugopenstairs", System.StringComparison.OrdinalIgnoreCase));
         float _debugStairsT = -1f;
 
+        /// <summary>QA only: "-debugbossattack i" puts Torun in the boss room and starts the boss's attack i 1.3 s in.</summary>
+        static readonly int DebugBossAttack = DebugArgInt("-debugbossattack");
+        float _debugAttackT = -1f;
+
+        static int DebugArgInt(string flag)
+        {
+            var args = System.Environment.GetCommandLineArgs();
+            for (int i = 0; i < args.Length - 1; i++)
+                if (string.Equals(args[i], flag, System.StringComparison.OrdinalIgnoreCase) && int.TryParse(args[i + 1], out int v)) return v;
+            return -1;
+        }
+
         void Build(int index, bool report)
         {
             _level?.Destroy();
@@ -72,6 +84,19 @@ namespace IstenmeyenMiras.Gameplay
             _framing.Snap(_level.WantsBossView);
             UpdateCamera(1f);
             _debugStairsT = DebugOpenStairs && index >= 1 ? 0.5f : -1f;
+            int atMs = DebugArgInt("-debugbossattackms");   // when to start it (default 1300 ms; screenshots are at 2 s)
+            _debugAttackT = DebugBossAttack >= 0 && index >= 1 && _level.Boss != null ? (atMs > 0 ? atMs / 1000f : 1.3f) : -1f;
+            if (_debugAttackT > 0f)
+            {
+                // Torun stands on the arena floor, 120 px from the boss towards the door side.
+                var b = _level.Boss; float dir = b.Pos.x > _level.ArenaPx.center.x ? -1f : 1f;
+                foreach (float off in new[] { 120f, 100f, 140f, 80f, 160f, 60f })
+                {
+                    _level.Player.Pos = new Vector2(b.Pos.x + dir * off, b.Pos.y + 2f);
+                    if (!_level.Map.Overlaps(_level.Player.Box)) break;
+                }
+                _camPx = _level.Player.Center;
+            }
             if (report) _session.ReportFloorEntered(index, index == 0 ? "Diriliş Ocağı" : _level.Floor != null ? _level.Floor.displayName : "Kat " + index);
             WriteSession();
         }
@@ -87,6 +112,7 @@ namespace IstenmeyenMiras.Gameplay
                 if (_level.Boss == null || !_level.Boss.Active) _session.BossName = null;
                 _level.Tick(dt);
                 if (_debugStairsT > 0f && (_debugStairsT -= dt) <= 0f) _level.DebugOpenStairsOnStep();
+                if (_debugAttackT > 0f && (_debugAttackT -= dt) <= 0f) _level.Boss?.DebugStartAttack(DebugBossAttack);
             }
             else if (_ticking)
             {

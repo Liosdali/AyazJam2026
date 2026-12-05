@@ -23,6 +23,7 @@ MonoBehaviour:
   speedCapMult: 1
   speedMult: 1
   jumpMult: 1
+  pushSpeed: 0
   triggerRange: 0
   intervalMin: 0
   intervalMax: 0

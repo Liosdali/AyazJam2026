@@ -17,6 +17,7 @@ namespace IstenmeyenMiras
         [Tooltip("hp oranı bu değere inince faz 2")] public float phaseThreshold = 0.5f;
         public float phase2CooldownMult = 0.8f;
         public float transitionInvuln = 1.5f;
+        [Tooltip("Ölümden sonra silikleşip kaybolma süresi (s)")] public float defeatFadeSeconds = 1.2f;
         public int transitionHealOrbs = 2;
         public int transitionManaOrbs = 2;
         public AttackDefinition[] attacks = Array.Empty<AttackDefinition>();

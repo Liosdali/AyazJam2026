@@ -43,7 +43,7 @@ MonoBehaviour:
     duration: 1
     durationMax: 0
     speed: 0
-    range: 40
+    range: 24
   onDeath:
     spawnEnemy: {fileID: 0}
     spawnCount: 0

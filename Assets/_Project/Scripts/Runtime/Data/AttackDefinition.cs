@@ -3,8 +3,16 @@ using UnityEngine;
 
 namespace IstenmeyenMiras
 {
-    /// <summary>How a boss performs an attack: arcing projectiles, a jump slam with ground waves, a cone, or closing side walls.</summary>
-    public enum AttackPattern { Auto, Throw, Slam, Spray, Vapour }
+    /// <summary>
+    /// How a boss performs an attack: arcing projectiles, a jump slam with ground waves, a cone, closing side walls, and the
+    /// per-boss signatures (todo-playtest-2026-12-05 6e): Rain (objects drop into marked lanes; radius = half lane width,
+    /// projectileCount = lanes), Tongue (low band: range = length, radius = band bottom above floor, secondaryHeight =
+    /// band height, projectileSpeed = tongue speed px/s, secondarySpeed = pull), Leap (slam to the far side of the room),
+    /// Flood (hazardSpawn covers the floor, secondaryHeight deep, hazardLifetime s), Boomerang (lid out and back: range,
+    /// projectileSpeed, radius = lane bottom, secondaryHeight = lane height) and Teleport (telegraph = fade time).
+    /// Values are appended so existing assets keep their pattern.
+    /// </summary>
+    public enum AttackPattern { Auto, Throw, Slam, Spray, Vapour, Rain, Tongue, Leap, Flood, Boomerang, Teleport }
 
     /// <summary>One boss attack (design §7.4).</summary>
     [CreateAssetMenu(fileName = "Attack", menuName = "İstenmeyen Miras/Attack")]

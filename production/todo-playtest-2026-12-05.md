@@ -50,6 +50,33 @@ Kod:
 ## 5. Ses (3b'den doğdu)
 - [ ] 5a. Oyunda ses efekti altyapısı yok (yalnız çark tıkı var). Basamak, vuruş, boss saldırısı gibi olaylar için basit bir SFX sistemi kur.
 
+## 6. İkinci oynanış turu (2026-12-05)
+Kaynak: kullanıcının ikinci oynanışı. Bölüm 2 ve 4 burada somut plana döndü.
+
+- [x] 6a. **Yaratıklar çukurda takılıyor, köşelerde duruyor.** Neden: yürüyenler her duvarda ve kenarda dönüyor; 2 tile'lık çukura düşen iki duvar arasında sonsuza dek gidip geliyor. Kovalarken kenara gelince durup oyuncuya bakıyor; uçanlar dönüş yolunda duvara çarpınca o köşede kalıyor. Çözüm: çukurda sıkışan (kısa sürede iki duvardan dönen) yaratık alçak duvarın üstüne zıplasın; kovalarken alçak basamağa zıplasın; 1 sn'den uzun kenarda/duvarda bekleyen kovalamayı bırakıp devriyeye dönsün; uçan, yolu kapanınca önce dikey sonra yatay gitsin, yine olmazsa bulunduğu yeri yeni evi yapsın. Test: çukura konan yürüyen 3 sn içinde çıkıyor; kenarda bekleyen 2 sn içinde hareket ediyor.
+- [x] 6b. **Hitbox'lar efektlerle uyumsuz.** Her saldırının hasar alanını (slam yarıçapı, koni, dalga, fırlatma topu, birikinti) efekt sprite'ının gerçek boyutu ve pivotuyla karşılaştıran bir denetim; uyumsuz olanlarda efekt ölçeği ya da alan düzeltilir. Test: her saldırı için alan ile efektin görünen genişliği arasındaki fark sınır içinde.
+- [x] 6c. **Mühürdar'ın attığı bant oyuncuyu sürüklemiyor.** Neden: `queue_belt` yalnız hızı %60'a düşürüyor, itme yok. Çözüm: `HazardDefinition.pushSpeed` + bandın yönü; bant üstündeki oyuncu (ve zemindeki düşman) o yöne sürüklenir, sprite yöne göre çevrilir. Fırlatılan bantlar boss'a doğru akar. Test: bant üstünde duran oyuncu bant yönünde kayar, bandın dışında kaymaz.
+- [x] 6d. **Boss öldükten sonra kaybolmuyor.** Çözüm: ölüm animasyonundan sonra boss silikleşip yok olur (çarpışma ve görüntü kalkar), toz/parıltı. Test: Defeated sonrası boss görünmez ve temas hasarı yok.
+- [x] 6e. **Boss saldırıları ve odaları çeşitlensin.** Her boss'a kendi imza saldırısı, oda bu saldırıya göre kurulur (oda dış ölçüsü, kapı ve merdiven aynı kalır, yalnız iç düzen değişir):
+  - Kat 1 Büyük Fermente: olduğu gibi (temel boss).
+  - Kat 2 Mühürdar: **Damga Yağmuru** (tavandan işaretli şeritlere damgalar iner) + sürükleyen bantlar. Oda: yerde boss'a doğru akan iki kalıcı bant, iki yükseklikte dosya rafları (bantlardan kaçış).
+  - Kat 3 Prenses Bekleyen (kurbağa): **Uzun Dil** (yere yakın, odanın neredeyse tamamı kadar uzanan dil; değerse hasar + boss'a çekme) ve **Nilüfer Sıçraması** (karşı tarafa zıplar, indiği yerde dalga). Oda: 2 tile yükseklikte nilüfer platformları; dilin üstünde kalır, zıplayarak kaçılır.
+  - Kat 4 Fokurdayan Baba: **Çorba Taşması** (uyarıdan sonra zemin birkaç saniye kaynar çorba olur) ve **Kapak Bumerangı** (kapak yatay gider, geri döner). Oda: zeminden 2 tile yüksek tezgâhlar ve raflar.
+  - Kat 5 Uykusuz Cadı: **Işınlanma** (silikleşir, Torun'un uzağında belirir) ve **Yastık Yağmuru** (rastgele sütunlara yastık iner); faz 2'de uyku sisi kalır. Oda: yatak ve dolap platformları, yüksek ve dağınık.
+  - Her yeni saldırıda: DangerZone uyarısı, efekt, hasar alanı efektle aynı, EditMode testi (alan geometrisi ve oda platformlarının saldırıdan kaçmaya izin verdiği).
+  - Odalar `tools/level-viewer/layouts.py` içinde boss'a göre üretilir; `FloorMaps.cs` bir betikle ondan güncellenir.
+
+Sıra: 6d → 6c → 6a → 6b → 6e (boss boss). Ses (5) yine dışarıda.
+
+**Yapıldı (2026-12-06), oyunda kullanıcı kontrolü bekliyor:**
+- 6a: `Enemies.cs` alçak duvara zıplama, kovalamayı bırakma, uçanın dönüşü; `EnemyUnstuckTests` (eski kodda 3/3 kırmızı görüldü).
+- 6b: slam alanı = uyarısı (2r × 0.6r) ve efekt ona ölçekli; koni efektleri koninin ortasında ve boyunda; fırlatma topu zemindeki işarete iner; mermi ve düşen nesne sanatı hasar dairesine ortalı (`Vis.CentreOffset`, önce kırmızı görüldü); zon sanatı zon genişliğinde; zehir bulutu sanatı r32'ye; biber patlaması 24 px; patlama uyarısı patlama kadar uzun; buhar duvarı efekti duvarın içinde.
+- 6c: `HazardDefinition.pushSpeed` 40 px/s, bant boss'a doğru akar, sprite yöne çevrilir.
+- 6d: `BossDefinition.defeatFadeSeconds` 1.2 s, sonra toz ve görüntü kalkar.
+- 6e: yeni desenler `BossMoves` + `BossFerment` (Rain, Tongue, Leap, Flood, Boomerang, Teleport); odalar `layouts.py ROOMS`, `sync_floormaps.py` ile `FloorMaps.cs`. Kat 1 aynı. Mühürdar'ın slam'i, Prenses'in belly_flop ve koni dili, Baba'nın lid_slam ve buhar duvarı, Cadı'nın bed_slam ve yastık fırlatması kaldırıldı. `BossSignatureTests`.
+- QA bayrağı: `-debugbossattack <i>` (+ `-debugbossattackms`) boss odasında i. saldırıyı başlatır. Kanıt: `production/qa/evidence/boss-6e-*`, `round2-normal`.
+- Bölüm 2 ve 4'ün çoğu bununla karşılandı; 4b (faz 2'de oda değişimi) yapılmadı.
+
 ## Önerilen sıra
 1. 3a: merdiven kilitleme hatası.
 2. 1: havada duran proplar.

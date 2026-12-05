@@ -53,6 +53,7 @@ MonoBehaviour:
   phaseThreshold: 0.5
   phase2CooldownMult: 0.8
   transitionInvuln: 1.5
+  defeatFadeSeconds: 1.2
   transitionHealOrbs: 2
   transitionManaOrbs: 2
   attacks:

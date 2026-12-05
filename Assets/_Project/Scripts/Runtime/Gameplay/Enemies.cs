@@ -5,9 +5,27 @@ namespace IstenmeyenMiras.Gameplay
     /// <summary>
     /// Small enemy base (design §7.2). Every number comes from the <see cref="EnemyDefinition"/> and its named
     /// <see cref="StateTiming"/>s; the design value is only a fallback when a state is missing.
+    /// <para>
+    /// Unstuck rules (production/todo-playtest-2026-12-05.md 6a), shared by every ground enemy:
+    /// <list type="bullet">
+    /// <item><b>Wall hop</b>: a ground enemy hops over a LOW wall (top at most <c>WallHop.range</c> px above its feet,
+    /// default 2 tiles, with room above for its box) when it is trapped (two wall turns within <c>Trapped.duration</c> s,
+    /// default 1.5, then the next low wall is hopped instead of turned at) or when a chase runs into it. Hop speed
+    /// vy = sqrt(2·g·(wallHeight + 4 px)) plus <c>WallHop.speed</c> px/s forward (default 40). High walls are never hopped.</item>
+    /// <item><b>Give up</b>: a chase blocked by a ledge or a high wall for more than <c>ChaseBlocked.duration</c> s
+    /// (default 1) turns away and patrols for <c>GiveUp.duration</c> s (default 1.5) before it may chase again.</item>
+    /// </list>
+    /// </para>
     /// </summary>
     public abstract class Enemy : Body
     {
+        /// <summary>Extra height above the wall top a wall hop aims for (todo-playtest-2026-12-05 6a spec: +4 px).</summary>
+        protected const float HopClearancePx = 4f;
+        const float NoTurn = -1e6f;
+        float _clock;                                   // own time, advanced by Tick (deterministic, hit-stop aware)
+        float _wallTurnA = NoTurn, _wallTurnB = NoTurn; // the two most recent wall turns (A older)
+        float _chaseBlocked, _giveUp;
+        bool _hopping; float _hopDir, _hopSpeed;
         public EnemyDefinition Def;
         public float Hp, MaxHp;
         protected float Facing = 1f, Stun, PullTime;
@@ -120,9 +138,12 @@ namespace IstenmeyenMiras.Gameplay
             if (Def.deathFxClip != null) L.PlayFx(Def.deathFxClip, Pos, flipX: Facing < 0f);
         }
 
+        /// <summary>Advances one gameplay step (dt = 0 during hit-stop).</summary>
         public void Tick(float dt)
         {
             Flash -= dt;
+            _clock += dt;
+            if (_giveUp > 0f) _giveUp -= dt;
             if (PullTime > 0f) { PullTime -= dt; Move(Vel * dt); if (L.Player != null && Box.Overlaps(L.Player.Box)) PullTime = 0f; }
             else if (Stun > 0f)
             {
@@ -162,20 +183,120 @@ namespace IstenmeyenMiras.Gameplay
             if (_barBack != null) Object.Destroy(_barBack.gameObject);
         }
 
-        /// <summary>Walks at <paramref name="speed"/> in Facing, turning at walls and ledges. Returns false if it turned.</summary>
+        /// <summary>
+        /// Walks at <paramref name="speed"/> in Facing, turning at walls and ledges. When trapped (two wall turns within
+        /// <c>Trapped.duration</c> s, e.g. in a 2-wide pit) the next LOW wall is hopped instead (todo-playtest-2026-12-05 6a).
+        /// Returns false if it turned.
+        /// </summary>
         protected bool Walk(float dt, float speed)
         {
             bool turned = false;
-            if (Grounded && (WallAhead(Facing) || LedgeAhead(Facing))) { Facing = -Facing; turned = true; }
-            Vel.x = Facing * speed;
+            if (!HoldHop() && Grounded)
+            {
+                bool wall = WallAhead(Facing);
+                if (wall && Trapped && TryHopWall(dt)) { _wallTurnA = _wallTurnB = NoTurn; }
+                else if (wall || LedgeAhead(Facing))
+                {
+                    if (wall) { _wallTurnA = _wallTurnB; _wallTurnB = _clock; }
+                    Facing = -Facing; turned = true;
+                }
+            }
+            if (!_hopping) Vel.x = Facing * speed;
             Fall(dt, Gravity, 1f, L.Data.Tuning.maxFall);
             return !turned;
+        }
+
+        /// <summary>
+        /// One chase step towards Facing at <paramref name="speed"/> (todo-playtest-2026-12-05 6a): hops a LOW wall in the
+        /// way; stops at a ledge or a high wall, and once blocked longer than <c>ChaseBlocked.duration</c> s turns away and
+        /// starts <see cref="GivingUp"/> for <c>GiveUp.duration</c> s. Applies gravity and moves.
+        /// </summary>
+        protected void ChaseStep(float dt, float speed)
+        {
+            bool blocked = false;
+            if (!HoldHop())
+            {
+                if (Grounded && WallAhead(Facing)) blocked = !TryHopWall(dt);
+                else if (Grounded && LedgeAhead(Facing)) blocked = true;
+                if (!_hopping) Vel.x = blocked ? 0f : Facing * speed;
+            }
+            Fall(dt, Gravity, 1f, L.Data.Tuning.maxFall);
+            _chaseBlocked = blocked ? _chaseBlocked + dt : 0f;
+            if (_chaseBlocked > GameplayData.Dur(Def, "ChaseBlocked", 1f))
+            {
+                _chaseBlocked = 0f; Facing = -Facing;
+                _giveUp = GameplayData.Dur(Def, "GiveUp", 1.5f);
+            }
+        }
+
+        /// <summary>True while a blocked chase has been given up: the enemy patrols and must not chase (6a).</summary>
+        protected bool GivingUp => _giveUp > 0f;
+
+        /// <summary>Two wall turns within <c>Trapped.duration</c> s, the last one recent: the enemy is pacing in a hole.</summary>
+        bool Trapped
+        {
+            get
+            {
+                float w = GameplayData.Dur(Def, "Trapped", 1.5f);
+                return _wallTurnB - _wallTurnA <= w && _clock - _wallTurnB <= w;
+            }
+        }
+
+        /// <summary>Highest wall a ground enemy may hop (<c>WallHop.range</c>, default 2 tiles).</summary>
+        protected float MaxHopWall => GameplayData.Rng(Def, "WallHop", 2f * TileWorld.Tile);
+
+        /// <summary>
+        /// Height in px of the wall within <paramref name="reach"/> px ahead in <paramref name="dir"/>, measured from the
+        /// feet, if it is at most <paramref name="maxHeight"/> and the box has room to rise over it (its own column free up
+        /// to the wall top + <see cref="HopClearancePx"/>, and free on top of the wall). -1 when there is no such low wall.
+        /// </summary>
+        protected float LowWallHeight(float dir, float maxHeight, float reach = 2f)
+        {
+            var b = Box;
+            if (!L.Map.Overlaps(new Rect(b.x + dir * reach, b.y + 1f, b.width, b.height - 2f))) return -1f;
+            for (float h = 1f; h <= maxHeight + 0.001f; h += 1f)
+            {
+                if (L.Map.Overlaps(new Rect(b.x + dir * reach, b.y + h, b.width, b.height))) continue;
+                bool headroom = !L.Map.Overlaps(new Rect(b.x, b.y + 1f, b.width, b.height + h + HopClearancePx - 1f));
+                return headroom ? h : -1f;
+            }
+            return -1f;
+        }
+
+        /// <summary>
+        /// Starts a wall hop over the low wall just ahead, if there is one: vy = sqrt(2·g·(height + 4 px)) (+ g·dt/2 so the
+        /// stepped integration really reaches that height), forward <c>WallHop.speed</c>. False (nothing changed) otherwise.
+        /// </summary>
+        protected bool TryHopWall(float dt)
+        {
+            float h = LowWallHeight(Facing, MaxHopWall);
+            if (h <= 0f) return false;
+            StartHop(Mathf.Sqrt(2f * Gravity * (h + HopClearancePx)) + Gravity * dt * 0.5f, GameplayData.Spd(Def, "WallHop", 40f));
+            return true;
+        }
+
+        /// <summary>Launches a hop in Facing; the forward speed is held until landing (a wall side would zero it).</summary>
+        protected void StartHop(float vy, float forward)
+        {
+            _hopping = true; _hopDir = Facing; _hopSpeed = forward;
+            Vel = new Vector2(Facing * forward, vy); Grounded = false;
+        }
+
+        /// <summary>While a hop is airborne re-applies its forward speed and returns true; ends it on landing.</summary>
+        protected bool HoldHop()
+        {
+            if (!_hopping) return false;
+            if (Grounded) { _hopping = false; return false; }
+            Facing = _hopDir; Vel.x = _hopDir * _hopSpeed;
+            return true;
         }
     }
 
     /// <summary>
     /// Patlayan Turşu (design §7.2). Transitions: Patrol --sees--> Chase --dist ≤ Chase.range--> Fuse --Fuse.duration--> Explode.
-    /// Chase --lost sight--> Patrol. Fuse --melee--> Launched --lands--> Explode. Fuse --lethal non-melee--> Explode.
+    /// Chase --lost sight--> Patrol. Chase --blocked (ledge / high wall) &gt; ChaseBlocked.duration--> Patrol, turned away,
+    /// no chase for GiveUp.duration (todo-playtest-2026-12-05 6a; chase hops low walls, patrol hops out of pits).
+    /// Fuse --melee--> Launched --lands--> Explode. Fuse --lethal non-melee--> Explode.
     /// Killed before Fuse: no explosion, onDeath puddle only.
     /// </summary>
     public sealed class PickleBomber : Enemy
@@ -216,15 +337,13 @@ namespace IstenmeyenMiras.Gameplay
                 case S.Patrol:
                     if (Pos.x > Home.x + patrolR) Facing = -1f; else if (Pos.x < Home.x - patrolR) Facing = 1f;
                     Walk(dt, GameplayData.Spd(Def, "Patrol", Def.patrolSpeed));
-                    if (SeesPlayer()) _s = S.Chase;
+                    if (SeesPlayer() && !GivingUp) _s = S.Chase;
                     break;
                 case S.Chase:
+                    if (!SeesPlayer() || GivingUp) { _s = S.Patrol; Home = Pos; break; }
                     Facing = DirToPlayer;
-                    if (!SeesPlayer()) { _s = S.Patrol; Home = Pos; break; }
-                    bool blocked = Grounded && LedgeAhead(Facing);
-                    Vel.x = blocked ? 0f : Facing * GameplayData.Spd(Def, "Chase", Def.chaseSpeed);
-                    Fall(dt, Gravity, 1f, L.Data.Tuning.maxFall);
-                    if (Vector2.Distance(Center, L.Player.Center) <= GameplayData.Rng(Def, "Chase", 28f)) { _s = S.Fuse; _t = GameplayData.Dur(Def, "Fuse", 0.6f); float r = GameplayData.Rng(Def, "Explode", 40f); ShowWarn(new Rect(Center.x - r, Pos.y, r * 2f, r * 0.7f), _t); }
+                    ChaseStep(dt, GameplayData.Spd(Def, "Chase", Def.chaseSpeed));
+                    if (Vector2.Distance(Center, L.Player.Center) <= GameplayData.Rng(Def, "Chase", 28f)) { _s = S.Fuse; _t = GameplayData.Dur(Def, "Fuse", 0.6f); float r = GameplayData.Rng(Def, "Explode", 40f); ShowWarn(new Rect(Center.x - r, Pos.y, r * 2f, r + Size.y * 0.5f), _t); /* as tall as the blast reaches (6b) */ }
                     break;
                 case S.Fuse:
                     Vel.x = 0f; Fall(dt, Gravity, 1f, L.Data.Tuning.maxFall);
@@ -280,7 +399,8 @@ namespace IstenmeyenMiras.Gameplay
     /// <summary>
     /// İksirli Fare (design §7.2). Scurry (seeded direction every Scurry.duration..durationMax) --sees--> Windup --> Dash
     /// --touch--> bite + micro effect --> Retreat --> Cooldown --> Windup (or Scurry if lost; never with Parlayan Gözler).
-    /// Dash without contact --> Cooldown.
+    /// Dash without contact --> Cooldown; a dash stopped by a LOW wall hops over it during Cooldown, and Scurry hops out
+    /// of a pit like any walker (todo-playtest-2026-12-05 6a, see <see cref="Enemy"/>).
     /// </summary>
     public sealed class PotionRat : Enemy
     {
@@ -334,7 +454,12 @@ namespace IstenmeyenMiras.Gameplay
                         if (fx != null && fx.Length > 0) L.Player.ApplyMicro(fx[L.Rng.Range(0, fx.Length)]); // seeded, equal odds
                         Enter(S.Retreat); Facing = -Facing;
                     }
-                    else if (_t <= 0f || WallLeft || WallRight) Enter(S.Cooldown);
+                    else if (_t <= 0f || WallLeft || WallRight)
+                    {
+                        bool wall = Grounded && (WallLeft || WallRight);
+                        Enter(S.Cooldown);
+                        if (wall) TryHopWall(dt); // a dash into a low pit wall carries over it (todo-playtest-2026-12-05 6a)
+                    }
                     break;
                 case S.Retreat:
                     Vel.x = Facing * GameplayData.Spd(Def, "Retreat", 120f);
@@ -343,7 +468,8 @@ namespace IstenmeyenMiras.Gameplay
                     if (_t <= 0f) Enter(S.Cooldown);
                     break;
                 case S.Cooldown:
-                    Vel.x = 0f; Fall(dt, Gravity, 1f, maxFall);
+                    if (!HoldHop()) Vel.x = 0f;
+                    Fall(dt, Gravity, 1f, maxFall);
                     if (_t <= 0f)
                     {
                         bool alert = L.Has(HeirloomBehaviour.EnemiesAlert) && _aggro; // "fareler hiç boşta kalmaz"
@@ -369,7 +495,8 @@ namespace IstenmeyenMiras.Gameplay
 
     /// <summary>
     /// Reçel Balçığı (design §7.2). Idle --sees--> Hop every Hop.duration s: Hop.range px towards Torun, Hop.speed px high.
-    /// Contact damage always. Death: onDeath spawns blobs + sticky floor.
+    /// Contact damage always. Death: onDeath spawns blobs + sticky floor. A hop towards a LOW wall within a tile (pit side)
+    /// rises to wall height + 4 px and keeps its forward speed until it lands (todo-playtest-2026-12-05 6a).
     /// </summary>
     public sealed class JamSlime : Enemy
     {
@@ -379,17 +506,23 @@ namespace IstenmeyenMiras.Gameplay
 
         protected override void Think(float dt)
         {
+            HoldHop();
             if (!_active && SeesPlayer()) { _active = true; _hopTimer = GameplayData.Dur(Def, "Hop", 1.6f); }
             if (Grounded) Vel.x = 0f;
-            if (_active && Grounded)
+            if (_active && Grounded && L.Player != null)
             {
                 _hopTimer -= dt;
                 if (_hopTimer <= 0f)
                 {
                     _hopTimer = GameplayData.Dur(Def, "Hop", 1.6f);
                     float h = GameplayData.Spd(Def, "Hop", 30f), dist = GameplayData.Rng(Def, "Hop", 60f);
-                    float vy = Mathf.Sqrt(2f * Gravity * h), flight = 2f * vy / Gravity;
-                    Facing = DirToPlayer; Vel = new Vector2(Facing * dist / flight, vy);
+                    Facing = DirToPlayer;
+                    // A LOW wall within a tile ahead (pit side): hop high enough to clear it, held forward (6a).
+                    float wall = LowWallHeight(Facing, MaxHopWall, TileWorld.Tile);
+                    float vy = Mathf.Sqrt(2f * Gravity * (wall > 0f ? Mathf.Max(h, wall + HopClearancePx) : h));
+                    float flight = 2f * vy / Gravity;
+                    if (wall > 0f) StartHop(vy + Gravity * dt * 0.5f, dist / flight);
+                    else Vel = new Vector2(Facing * dist / flight, vy);
                 }
             }
             Fall(dt, Gravity, 1f, L.Data.Tuning.maxFall);
@@ -407,19 +540,28 @@ namespace IstenmeyenMiras.Gameplay
         }
     }
 
-    /// <summary>Reçel Parçası (design §7.2): follows Torun at Follow.speed when seen; touch damage; does not split.</summary>
+    /// <summary>
+    /// Reçel Parçası (design §7.2): follows Torun at Follow.speed when seen; touch damage; does not split.
+    /// The follow hops low walls; blocked longer than ChaseBlocked.duration it turns away and walks (Patrol.speed, else
+    /// patrolSpeed, else Follow.speed) for GiveUp.duration, then may follow again (todo-playtest-2026-12-05 6a).
+    /// </summary>
     public sealed class JamBlob : Enemy
     {
         public JamBlob(Level l, EnemyDefinition d, Vector2 p) : base(l, d, p, PlaceholderArt.Blob) { }
         protected override void Think(float dt)
         {
-            if (SeesPlayer())
+            float follow = GameplayData.Spd(Def, "Follow", Def.chaseSpeed);
+            if (!GivingUp && SeesPlayer())
             {
                 Facing = DirToPlayer;
-                Vel.x = Grounded && LedgeAhead(Facing) ? 0f : Facing * GameplayData.Spd(Def, "Follow", Def.chaseSpeed);
+                ChaseStep(dt, follow);
             }
-            else Vel.x = 0f;
-            Fall(dt, Gravity, 1f, L.Data.Tuning.maxFall);
+            else if (GivingUp) Walk(dt, GameplayData.Spd(Def, "Patrol", Def.patrolSpeed > 0f ? Def.patrolSpeed : follow));
+            else
+            {
+                if (!HoldHop()) Vel.x = 0f;
+                Fall(dt, Gravity, 1f, L.Data.Tuning.maxFall);
+            }
             ContactDamage();
         }
 
@@ -434,13 +576,23 @@ namespace IstenmeyenMiras.Gameplay
     /// <summary>
     /// Flying enemy (Uçan Dosya, Uçan Oklava, Uçan Yastık, Uykulu Hayalet). No gravity.
     /// Hover (bobs around home: Hover.range px, drifts at Hover.speed) --sees--> Windup (Windup.duration, red patch at the
-    /// target) --> Swoop (straight at the locked point, Swoop.speed, at most Swoop.duration) --> Return (to home height,
+    /// target) --> Swoop (straight at the locked point, Swoop.speed, at most Swoop.duration) --> Return (to home,
     /// Return.speed) --> Hover. Touch damage in every state.
+    /// <para>
+    /// Unstuck (todo-playtest-2026-12-05 6a): Return flies straight home; once a wall blocks it, it goes vertically to
+    /// home height first, then horizontally. If it moves less than ReturnStuck.range px (default 2) in ReturnStuck.duration
+    /// s (default 0.6) it adopts its current position as Home and hovers there. Hover that touches a side wall moves Home
+    /// two Hover.range away from that wall, so the bob never presses into it.
+    /// </para>
     /// </summary>
     public sealed class Flyer : Enemy
     {
         enum S { Hover, Windup, Swoop, Return }
         S _s = S.Hover; float _t, _phase; Vector2 _target;
+        bool _detour; Vector2 _progressFrom; float _progressT;
+
+        void EnterReturn() { _s = S.Return; _detour = false; _progressFrom = Pos; _progressT = 0f; }
+        void EnterHover() { _s = S.Hover; _t = GameplayData.Dur(Def, "Cooldown", 1.2f); }
 
         public Flyer(Level l, EnemyDefinition d, Vector2 p)
             : base(l, d, p + new Vector2(0f, 4f), PlaceholderArt.Box("fly_" + d.id, Mathf.RoundToInt(d.size.x), Mathf.RoundToInt(d.size.y), new Color(0.95f, 0.95f, 0.95f), new Color(0.35f, 0.35f, 0.4f), new Vector2(0.5f, 0f)))
@@ -456,6 +608,9 @@ namespace IstenmeyenMiras.Gameplay
                     Vel = Vector2.ClampMagnitude((want - Pos) * 4f, GameplayData.Spd(Def, "Hover", 40f));
                     Facing = Vel.x >= 0f ? 1f : -1f;
                     Move(Vel * dt);
+                    float bob = GameplayData.Rng(Def, "Hover", 24f);
+                    if (WallLeft) Home.x = Mathf.Max(Home.x, Pos.x + 2f * bob);        // 6a: never hover into a wall
+                    else if (WallRight) Home.x = Mathf.Min(Home.x, Pos.x - 2f * bob);
                     if (_t <= 0f && SeesPlayer())
                     {
                         _s = S.Windup; _t = GameplayData.Dur(Def, "Windup", 0.5f); _target = L.Player.Center; Facing = DirToPlayer;
@@ -469,15 +624,35 @@ namespace IstenmeyenMiras.Gameplay
                 case S.Swoop:
                     Vel = (_target - Center).normalized * GameplayData.Spd(Def, "Swoop", 150f);
                     Move(Vel * dt);
-                    if (_t <= 0f || Vector2.Distance(Center, _target) < 4f || WallLeft || WallRight || ContactDamage()) { _s = S.Return; }
+                    if (_t <= 0f || Vector2.Distance(Center, _target) < 4f || WallLeft || WallRight || ContactDamage()) EnterReturn();
                     break;
                 case S.Return:
-                    Vel = Vector2.ClampMagnitude(Home - Pos, 1f) * GameplayData.Spd(Def, "Return", 60f);
-                    Move(Vel * dt);
-                    if (Vector2.Distance(Pos, Home) < 3f || WallLeft || WallRight) { _s = S.Hover; _t = GameplayData.Dur(Def, "Cooldown", 1.2f); }
+                    TickReturn(dt);
                     break;
             }
             ContactDamage();
+        }
+
+        /// <summary>Return home: straight, or (after a wall) vertical first then horizontal; gives up when it stalls (6a).</summary>
+        void TickReturn(float dt)
+        {
+            float spd = GameplayData.Spd(Def, "Return", 60f);
+            var to = Home - Pos;
+            if (!_detour) Vel = Vector2.ClampMagnitude(to, 1f) * spd;
+            else
+            {
+                float step = Mathf.Max(dt, 1e-4f); // no overshoot: at most the remaining distance this tick
+                Vel = Mathf.Abs(to.y) > 1f ? new Vector2(0f, Mathf.Clamp(to.y / step, -spd, spd))
+                                           : new Vector2(Mathf.Clamp(to.x / step, -spd, spd), 0f);
+            }
+            if (Mathf.Abs(Vel.x) > 0.01f) Facing = Vel.x > 0f ? 1f : -1f;
+            Move(Vel * dt);
+            if (WallLeft || WallRight) _detour = true;
+            if (Vector2.Distance(Pos, Home) < 3f) { EnterHover(); return; }
+            _progressT += dt;
+            if (_progressT < GameplayData.Dur(Def, "ReturnStuck", 0.6f)) return;
+            if (Vector2.Distance(Pos, _progressFrom) < GameplayData.Rng(Def, "ReturnStuck", 2f)) { Home = Pos; EnterHover(); return; }
+            _progressFrom = Pos; _progressT = 0f;
         }
 
         public override void Sync()
@@ -488,8 +663,10 @@ namespace IstenmeyenMiras.Gameplay
     }
 
     /// <summary>
-    /// Ground walker (Bacaklı Saksı, Tencere Kapağı). Patrol (Patrol.speed, turns at walls and ledges) --sees--> Chase
-    /// (Chase.speed if set, still stops at ledges) --lost--> Patrol. Touch damage.
+    /// Ground walker (Bacaklı Saksı, Tencere Kapağı). Patrol (Patrol.speed, turns at walls and ledges, hops out of a pit
+    /// once trapped) --sees--> Chase (Chase.speed if set, hops low walls, stops at ledges and high walls) --lost--> Patrol.
+    /// Chase --blocked &gt; ChaseBlocked.duration--> Patrol turned away for GiveUp.duration (todo-playtest-2026-12-05 6a).
+    /// Touch damage.
     /// </summary>
     public sealed class Walker : Enemy
     {
@@ -498,11 +675,10 @@ namespace IstenmeyenMiras.Gameplay
 
         protected override void Think(float dt)
         {
-            if (SeesPlayer() && GameplayData.Spd(Def, "Chase", 0f) > 0f)
+            if (!GivingUp && SeesPlayer() && GameplayData.Spd(Def, "Chase", 0f) > 0f)
             {
                 Facing = DirToPlayer;
-                Vel.x = Grounded && LedgeAhead(Facing) ? 0f : Facing * GameplayData.Spd(Def, "Chase", Def.chaseSpeed);
-                Fall(dt, Gravity, 1f, L.Data.Tuning.maxFall);
+                ChaseStep(dt, GameplayData.Spd(Def, "Chase", Def.chaseSpeed));
             }
             else Walk(dt, GameplayData.Spd(Def, "Patrol", Def.patrolSpeed));
             ContactDamage();

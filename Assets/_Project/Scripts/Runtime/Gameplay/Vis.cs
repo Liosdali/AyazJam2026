@@ -65,6 +65,15 @@ namespace IstenmeyenMiras.Gameplay
         public static Sprite Pick(Sprite data, Sprite fallback) => data != null ? data : fallback;
 
         /// <summary>Scales <paramref name="sr"/> so its sprite is <paramref name="px"/> game px tall (art projectiles of any import size).</summary>
+        /// <summary>Offset that centres <paramref name="sr"/>'s sprite (drawn <paramref name="px"/> tall) on its position.</summary>
+        public static Vector2 CentreOffset(SpriteRenderer sr, float px)
+        {
+            if (sr == null || sr.sprite == null || sr.sprite.rect.height <= 0f) return Vector2.zero;
+            var s = sr.sprite;
+            // A bottom pivot (0) draws the art above its position: move it down by half its height.
+            return new Vector2((s.pivot.x / s.rect.width - 0.5f) * px * s.rect.width / s.rect.height, (s.pivot.y / s.rect.height - 0.5f) * px);
+        }
+
         public static void FitHeight(SpriteRenderer sr, float px)
         {
             if (sr == null || sr.sprite == null) return;

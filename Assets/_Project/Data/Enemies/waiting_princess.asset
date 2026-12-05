@@ -53,12 +53,13 @@ MonoBehaviour:
   phaseThreshold: 0.5
   phase2CooldownMult: 0.8
   transitionInvuln: 1.5
+  defeatFadeSeconds: 1.2
   transitionHealOrbs: 2
   transitionManaOrbs: 2
   attacks:
-  - {fileID: 11400000, guid: e2478d59d77d1634ebeb18f7c993f41b, type: 2}
+  - {fileID: 11400000, guid: c8ae809b484e67b4b8ddcb2abff3c02b, type: 2}
+  - {fileID: 11400000, guid: 402650e95c9df3141a019f7a22970859, type: 2}
   - {fileID: 11400000, guid: 0e154e1cf2394ad4e8daaa35e296b36c, type: 2}
-  - {fileID: 11400000, guid: df10e4d266c466c40aa54aad3028248f, type: 2}
   armoredClip: {fileID: 7400000, guid: 577aa5cf2e7e2e4478b7f47774216976, type: 2}
   brokenClip: {fileID: 7400000, guid: 3525d054a3194b747aca039d0b6e1e65, type: 2}
   lidOpenClip: {fileID: 7400000, guid: 84fedf019fd8f8941a4596f901d371cd, type: 2}

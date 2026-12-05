@@ -18,7 +18,7 @@ MonoBehaviour:
   telegraph: 0.7
   telegraphLock: 0
   damage: 12
-  cooldown: 3.5
+  cooldown: 4
   radius: 0
   coneAngle: 0
   range: 0
@@ -26,7 +26,7 @@ MonoBehaviour:
   spread: 48
   projectileSpeed: 0
   hazardSpawn: {fileID: 11400000, guid: 0a863cc3c6953c64186fb52c0f598b75, type: 2}
-  hazardSize: 32
+  hazardSize: 48
   hazardLifetime: 5
   secondaryDamage: 0
   secondarySpeed: 0

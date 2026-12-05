@@ -19,6 +19,7 @@ namespace IstenmeyenMiras
         public float speedCapMult = 1f;
         public float speedMult = 1f;
         public float jumpMult = 1f;
+        [Tooltip("Üstünde durana uygulanan sürükleme hızı (px/s); yönü zonun yönü (bant)")] public float pushSpeed = 0f;
 
         [Header("Tetik")]
         [Tooltip("Oyuncu bu yatay mesafedeyken çalışır (px)")] public float triggerRange = 0f;

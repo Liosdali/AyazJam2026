@@ -28,7 +28,9 @@ namespace IstenmeyenMiras.EditorSetup
 
             // ---- hazards ----
             var stamp = Hazard("stamp_drop", h => { h.damage = 14f; h.triggerRange = 140f; h.intervalMin = 3f; h.intervalMax = 5f; h.telegraph = 0.7f; h.deathCause = DeathCause.Crush; });
-            var belt = Hazard("queue_belt", h => { h.size = new Vector2(48f, 4f); h.speedMult = 0.6f; });
+            // pushSpeed: the belt drags whoever stands on it (todo-playtest-2026-12-05 6c); walking against it stays possible.
+            var belt = Hazard("queue_belt", h => { h.size = new Vector2(48f, 4f); h.speedMult = 0.85f; h.pushSpeed = 40f; });
+            var soupFlood = Hazard("soup_flood", h => { h.size = new Vector2(32f, 10f); h.damage = 10f; h.tickInterval = 0.5f; h.deathCause = DeathCause.Splash; });
             var moss = Hazard("slippery_moss", h => { h.size = new Vector2(16f, 4f); h.accelMult = 0.25f; h.decelMult = 0.15f; h.speedCapMult = 1.15f; });
             var vine = Hazard("carnivorous_vine", h => { h.size = new Vector2(16f, 10f); h.damage = 8f; h.tickInterval = 0.8f; h.deathCause = DeathCause.Bite; });
             var pollen = Hazard("pollen_flower", h => { h.size = new Vector2(24f, 16f); h.damage = 4f; h.tickInterval = 0.6f; h.deathCause = DeathCause.Poison; });
@@ -53,8 +55,8 @@ namespace IstenmeyenMiras.EditorSetup
 
             var pin = Enemy("rolling_pin", "Uçan Oklava", EnemyBehaviour.Flyer, 18, new Vector2(16, 6), 12, new Color(0.85f, 0.7f, 0.5f), slime,
                 St("Hover", speed: 45f, range: 28f), St("Windup", duration: 0.5f), St("Swoop", duration: 0.8f, speed: 170f), St("Return", speed: 70f), St("Cooldown", duration: 1.2f));
-            var pepper = Enemy("fire_pepper", "Alevli Biber", EnemyBehaviour.Bomber, 18, new Vector2(8, 12), 22, new Color(1f, 0.45f, 0.3f), pickle,
-                St("Patrol", range: 48f, speed: 45f), St("Chase", speed: 115f, range: 28f), St("Fuse", duration: 0.6f), St("Explode", range: 40f, duration: 1f));
+            var pepper = Enemy("fire_pepper", "Alevli Biber", EnemyBehaviour.Bomber, 18, new Vector2(8, 12), 22, new Color(1f, 0.45f, 0.3f), pickle,   // Explode 24: its fire_burst art is ~22 px wide (6b)
+                St("Patrol", range: 48f, speed: 45f), St("Chase", speed: 115f, range: 28f), St("Fuse", duration: 0.6f), St("Explode", range: 24f, duration: 1f));
             pepper.onDeath = new OnDeathEffect { hazard = steam, hazardSize = 32f, hazardLifetime = 4f };
             var lid = Enemy("pot_lid", "Tencere Kapağı", EnemyBehaviour.Walker, 30, new Vector2(16, 6), 12, new Color(0.75f, 0.75f, 0.82f), rat,
                 St("Patrol", speed: 50f), St("Chase", speed: 80f));
@@ -82,22 +84,29 @@ namespace IstenmeyenMiras.EditorSetup
             ghost.visualScale = 1f;
             foreach (var e in new[] { file, pen, pot, pin, lid, pillow, ghost, broom, slipper, pepper, staple, frog }) EditorUtility.SetDirty(e);
 
-            // ---- bosses: same four attack patterns as Büyük Fermente, each with its own numbers and mix ----
+            // ---- bosses: each has its own signature attacks and a room built for them (todo-playtest-2026-12-05 6e,
+            //      rooms in tools/level-viewer/layouts.py ROOMS). Büyük Fermente keeps the original four (GameplayData). ----
+            // Mühürdar: stamps rain on marked lanes (shelter under the low shelves), thrown belts drag Torun to him.
             var stamper = Boss("stamp_master", "Mühürdar", 700, 200, Color.white, new Vector2(52, 52), 1f,
-                Atk("stamp_slam", AttackPattern.Slam, a => { a.phases = new[] { 1, 2 }; a.telegraph = 0.8f; a.telegraphLock = 0.3f; a.damage = 24f; a.radius = 48f; a.cooldown = 5.5f; a.secondaryDamage = 10f; a.secondarySpeed = 150f; a.secondaryHeight = 12f; a.deathCause = DeathCause.Crush; }),
-                Atk("ink_throw", AttackPattern.Throw, a => { a.phases = new[] { 1, 2 }; a.telegraph = 0.7f; a.damage = 12f; a.cooldown = 3.5f; a.projectileCount = 3; a.spread = 48f; a.hazardSpawn = belt; a.hazardSize = 32f; a.hazardLifetime = 5f; a.deathCause = DeathCause.Splash; }),
+                Atk("stamp_rain", AttackPattern.Rain, a => { a.phases = new[] { 1, 2 }; a.telegraph = 0.9f; a.damage = 20f; a.radius = 12f; a.projectileCount = 4; a.cooldown = 5f; a.deathCause = DeathCause.Crush; }),
+                Atk("ink_throw", AttackPattern.Throw, a => { a.phases = new[] { 1, 2 }; a.telegraph = 0.7f; a.damage = 12f; a.cooldown = 4f; a.projectileCount = 3; a.spread = 48f; a.hazardSpawn = belt; a.hazardSize = 48f; a.hazardLifetime = 5f; a.deathCause = DeathCause.Splash; }),
                 Atk("paper_gust", AttackPattern.Spray, a => { a.phases = new[] { 2 }; a.telegraph = 0.9f; a.damage = 16f; a.range = 110f; a.coneAngle = 25f; a.cooldown = 5f; a.deathCause = DeathCause.Crush; }));
             var princess = Boss("waiting_princess", "Prenses Bekleyen", 750, 160, Color.white, new Vector2(52, 40), 1f,
-                Atk("belly_flop", AttackPattern.Slam, a => { a.phases = new[] { 1, 2 }; a.telegraph = 0.9f; a.telegraphLock = 0.3f; a.damage = 24f; a.radius = 56f; a.cooldown = 6f; a.secondaryDamage = 12f; a.secondarySpeed = 130f; a.secondaryHeight = 16f; a.deathCause = DeathCause.Splash; }),
-                Atk("pond_throw", AttackPattern.Throw, a => { a.phases = new[] { 1, 2 }; a.telegraph = 0.7f; a.damage = 12f; a.cooldown = 3.5f; a.projectileCount = 4; a.spread = 56f; a.hazardSpawn = moss; a.hazardSize = 32f; a.hazardLifetime = 6f; a.deathCause = DeathCause.Splash; }),
-                Atk("tongue_lash", AttackPattern.Spray, a => { a.phases = new[] { 1, 2 }; a.telegraph = 0.8f; a.damage = 18f; a.range = 140f; a.coneAngle = 12f; a.cooldown = 4.5f; a.deathCause = DeathCause.Bite; }));
+            // Prenses Bekleyen: a long low tongue across the room (stand on a lily pad, 2 tiles up, or jump it) and a leap
+            // to the far side with ground waves.
+                Atk("long_tongue", AttackPattern.Tongue, a => { a.phases = new[] { 1, 2 }; a.telegraph = 0.8f; a.damage = 16f; a.range = 400f; a.radius = 2f; a.secondaryHeight = 16f; a.projectileSpeed = 1400f; a.secondarySpeed = 160f; a.cooldown = 4f; a.deathCause = DeathCause.Bite; }),
+                Atk("lily_leap", AttackPattern.Leap, a => { a.phases = new[] { 1, 2 }; a.telegraph = 0.9f; a.damage = 22f; a.radius = 40f; a.cooldown = 6f; a.secondaryDamage = 10f; a.secondarySpeed = 140f; a.secondaryHeight = 12f; a.deathCause = DeathCause.Splash; }),
+                Atk("pond_throw", AttackPattern.Throw, a => { a.phases = new[] { 1, 2 }; a.telegraph = 0.7f; a.damage = 12f; a.cooldown = 3.5f; a.projectileCount = 4; a.spread = 56f; a.hazardSpawn = moss; a.hazardSize = 16f; a.hazardLifetime = 6f; a.deathCause = DeathCause.Splash; }));
             var cauldron = Boss("angry_cauldron", "Fokurdayan Baba", 820, 220, Color.white, new Vector2(48, 54), 1f,
                 Atk("soup_throw", AttackPattern.Throw, a => { a.phases = new[] { 1, 2 }; a.telegraph = 0.6f; a.damage = 13f; a.cooldown = 3.2f; a.projectileCount = 4; a.spread = 56f; a.hazardSpawn = puddle; a.hazardSize = 32f; a.hazardLifetime = 5f; a.deathCause = DeathCause.Splash; }),
-                Atk("lid_slam", AttackPattern.Slam, a => { a.phases = new[] { 1, 2 }; a.telegraph = 0.8f; a.telegraphLock = 0.3f; a.damage = 26f; a.radius = 48f; a.cooldown = 5.5f; a.secondaryDamage = 11f; a.secondarySpeed = 160f; a.secondaryHeight = 12f; a.deathCause = DeathCause.Crush; }),
-                Atk("steam_walls", AttackPattern.Vapour, a => { a.phases = new[] { 2 }; a.telegraph = 3f; a.damage = 12f; a.range = 64f; a.hazardSpawn = steamWall; a.deathCause = DeathCause.Splash; }));
+            // Fokurdayan Baba: the floor floods with boiling soup (get on a counter) and the lid flies at counter height
+            // (get down, or jump it): the two push Torun opposite ways.
+                Atk("soup_flood", AttackPattern.Flood, a => { a.phases = new[] { 1, 2 }; a.telegraph = 1.2f; a.secondaryHeight = 10f; a.hazardSpawn = soupFlood; a.hazardLifetime = 4f; a.cooldown = 9f; a.deathCause = DeathCause.Splash; }),
+                Atk("lid_boomerang", AttackPattern.Boomerang, a => { a.phases = new[] { 1, 2 }; a.telegraph = 0.7f; a.damage = 16f; a.range = 300f; a.projectileSpeed = 380f; a.radius = 36f; a.secondaryHeight = 16f; a.cooldown = 4.5f; a.deathCause = DeathCause.Crush; }));
             var witch = Boss("sleepless_witch", "Uykusuz Cadı", 950, 240, Color.white, new Vector2(34, 60), 1f,
-                Atk("pillow_throw", AttackPattern.Throw, a => { a.phases = new[] { 1, 2 }; a.telegraph = 0.6f; a.damage = 13f; a.cooldown = 3.2f; a.projectileCount = 3; a.spread = 48f; a.deathCause = DeathCause.Crush; }),
-                Atk("bed_slam", AttackPattern.Slam, a => { a.phases = new[] { 1, 2 }; a.telegraph = 0.8f; a.telegraphLock = 0.3f; a.damage = 26f; a.radius = 52f; a.cooldown = 5.5f; a.secondaryDamage = 12f; a.secondarySpeed = 150f; a.secondaryHeight = 14f; a.deathCause = DeathCause.Crush; }),
+            // Uykusuz Cadı: pillows rain on marked lanes (shelter under the beds), she teleports away from Torun.
+                Atk("pillow_rain", AttackPattern.Rain, a => { a.phases = new[] { 1, 2 }; a.telegraph = 0.8f; a.damage = 14f; a.radius = 9f; a.projectileCount = 5; a.cooldown = 4.5f; a.deathCause = DeathCause.Crush; }),
+                Atk("witch_teleport", AttackPattern.Teleport, a => { a.phases = new[] { 1, 2 }; a.telegraph = 0.35f; a.cooldown = 6f; }),
                 Atk("yawn_cone", AttackPattern.Spray, a => { a.phases = new[] { 1, 2 }; a.telegraph = 0.9f; a.damage = 18f; a.range = 110f; a.coneAngle = 28f; a.cooldown = 5f; a.deathCause = DeathCause.Poison; }),
                 Atk("sleep_fog", AttackPattern.Vapour, a => { a.phases = new[] { 2 }; a.telegraph = 3f; a.damage = 12f; a.range = 64f; a.hazardSpawn = vapour; a.deathCause = DeathCause.Poison; }));
 
@@ -296,7 +305,7 @@ namespace IstenmeyenMiras.EditorSetup
         static void Effects()
         {
             var B = SliceSetup.BottomCentre;
-            var potion = FxClip("potion_burst", 24f, B); var garlicPuff = FxClip("garlic_puff", 36f, Centre); var poison = FxClip("poison_cloud", 40f, B);
+            var potion = FxClip("potion_burst", 24f, B); var garlicPuff = FxClip("garlic_puff", 36f, Centre); var poison = FxClip("poison_cloud", 58f, B);   // 58: art spans the r32 cloud (todo-playtest-2026-12-05 6b)
             var ink = FxClip("ink_splash", 14f, Centre); var stampHit = FxClip("stamp_hit", 24f, B); var wave = FxClip("water_wave", 24f, B);
             var sweep = FxClip("sweep_wind", 22f, Centre); var fire = FxClip("fire_burst", 36f, B, 10f); var soup = FxClip("boiling_soup", 28f, B, 8f);
             var vinegar = FxClip("vinegar_splash", 24f, B); var jarGarlic = FxClip("jar_garlic", 40f, B, 8f); var stampShock = FxClip("stamp_shock", 40f, B);
@@ -307,15 +316,15 @@ namespace IstenmeyenMiras.EditorSetup
             // Büyük Fermente
             Vfx("vinegar_throw", vinegar); Vfx("jar_slam", vinegar); Vfx("garlic_vapour", jarGarlic); Vfx("garlic_spray", garlicPuff);
             // Mühürdar
-            Vfx("stamp_slam", stampShock); Vfx("ink_throw", ink, LoadSprite("Fx/Cut/fx_ink_splash_02")); Vfx("paper_gust", null);
+            Vfx("stamp_rain", stampHit, LoadSprite("Bosses/Cut/muhurdar_fx_01")); Vfx("ink_throw", ink, LoadSprite("Fx/Cut/fx_ink_splash_02")); Vfx("paper_gust", null);
             BossBreakFx("stamp_master", shield);
             // Prenses Bekleyen
-            Vfx("belly_flop", waterShock); Vfx("pond_throw", wave, LoadSprite("Bosses/Cut/prenses_splash_01")); Vfx("tongue_lash", tongue);
+            Vfx("lily_leap", waterShock); Vfx("pond_throw", wave, LoadSprite("Bosses/Cut/prenses_splash_01")); Vfx("long_tongue", null);
             // Fokurdayan Baba
-            Vfx("soup_throw", purple, LoadSprite("Fx/Cut/fx_purple_soup_04")); Vfx("lid_slam", fireRing); Vfx("steam_walls", soup);
+            Vfx("soup_throw", purple, LoadSprite("Fx/Cut/fx_purple_soup_04")); Vfx("soup_flood", soup); Vfx("lid_boomerang", null, LoadSprite("Enemies/Cut/lid_fly_01"));
             BossBreakFx("angry_cauldron", ingredient);
             // Uykusuz Cadı
-            Vfx("pillow_throw", feather, LoadSprite("Bosses/Cut/pillow_fly_01")); Vfx("bed_slam", sleep); Vfx("yawn_cone", coffee); Vfx("sleep_fog", sleep);
+            Vfx("pillow_rain", feather, LoadSprite("Bosses/Cut/pillow_fly_01")); Vfx("witch_teleport", null); Vfx("yawn_cone", coffee); Vfx("sleep_fog", sleep);
             BossBreakFx("sleepless_witch", coffee);
 
             // enemies

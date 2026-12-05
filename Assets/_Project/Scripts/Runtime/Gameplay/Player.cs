@@ -342,6 +342,14 @@ namespace IstenmeyenMiras.Gameplay
             }
         }
 
+        /// <summary>Sum of the belt drags under Torun's feet (px/s), todo-playtest-2026-12-05 6c.</summary>
+        float BeltPush()
+        {
+            float push = 0f;
+            foreach (var z in L.Zones) if (z.Kind == ZoneKind.Puddle || z.Kind == ZoneKind.Sticky) push += z.PushVelocity(Pos, Grounded);
+            return push;
+        }
+
         void GroundZoneMults(out float accel, out float decel)
         {
             accel = 1f; decel = 1f;
@@ -376,7 +384,7 @@ namespace IstenmeyenMiras.Gameplay
             Vel.y -= _stats.Gravity * (Vel.y < 0f ? _t.fallGravMult : 1f) * dt;
             if (Vel.y < -_t.maxFall) Vel.y = -_t.maxFall;
             if (Vel.y < 0f && ((h < 0f && touchL) || (h > 0f && touchR))) Vel.y = Mathf.Max(Vel.y, -_t.wallSlide);
-            Move(Vel * dt);
+            Move((Vel + new Vector2(BeltPush(), 0f)) * dt);
         }
 
         void TickPull(float dt)

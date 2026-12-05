@@ -26,7 +26,7 @@ MonoBehaviour:
   spread: 56
   projectileSpeed: 0
   hazardSpawn: {fileID: 11400000, guid: 79c43cf0ef7c65f4688b7efe3114d886, type: 2}
-  hazardSize: 32
+  hazardSize: 16
   hazardLifetime: 6
   secondaryDamage: 0
   secondarySpeed: 0

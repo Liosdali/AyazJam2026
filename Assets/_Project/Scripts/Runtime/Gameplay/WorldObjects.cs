@@ -100,8 +100,18 @@ namespace IstenmeyenMiras.Gameplay
         public float Life; public bool Permanent; public SpriteRenderer Sr; public float TickTimer; public bool Dead;
         public ClipPlayer Anim; // loops Def.activeClip (conveyor, moss, vine, pollen, steam)
 
-        public bool ContainsFeet(Body b) =>
-            b.Grounded && b.Pos.y <= Rect.yMax + 1f && b.Pos.y >= Rect.yMin - 1f && b.Pos.x >= Rect.xMin && b.Pos.x <= Rect.xMax;
+        /// <summary>Belt direction (+1 right, -1 left) for <see cref="HazardDefinition.pushSpeed"/>.</summary>
+        public float PushDir = 1f;
+
+        public bool ContainsFeet(Body b) => ContainsFeet(b.Pos, b.Grounded);
+
+        /// <summary>True when feet at <paramref name="feet"/> stand on this zone.</summary>
+        public bool ContainsFeet(Vector2 feet, bool grounded) =>
+            grounded && feet.y <= Rect.yMax + 1f && feet.y >= Rect.yMin - 1f && feet.x >= Rect.xMin && feet.x <= Rect.xMax;
+
+        /// <summary>Horizontal drag (px/s) this zone puts on feet standing on it (conveyor belt, todo-playtest-2026-12-05 6c).</summary>
+        public float PushVelocity(Vector2 feet, bool grounded) =>
+            Def != null && Def.pushSpeed > 0f && ContainsFeet(feet, grounded) ? Def.pushSpeed * PushDir : 0f;
 
         public bool Overlaps(Rect box)
         {
@@ -124,6 +134,8 @@ namespace IstenmeyenMiras.Gameplay
         public ProjKind Kind; public Vector2 Pos, Vel; public float Damage, Radius, Life, Height; public DeathCause Cause;
         public bool Gravity; public SpriteRenderer Sr; public bool Dead; public AttackDefinition Attack;
         public AnimationClip HitFx; // played where it lands or hits Torun
+        /// <summary>Added to Pos when drawing, so art with a bottom pivot is centred on the hurt circle (6b).</summary>
+        public Vector2 SpriteOffset;
         public void Destroy() { Dead = true; if (Sr != null) Object.Destroy(Sr.gameObject); Sr = null; }
     }
 
