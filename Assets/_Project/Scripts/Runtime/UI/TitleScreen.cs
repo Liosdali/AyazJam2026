@@ -21,6 +21,17 @@ namespace IstenmeyenMiras.UI
             var field = UIKit.Rect(Root, "Field", Vector2.zero, new Vector2(1f, 0f), Vector2.zero, new Vector2(0f, 90f));
             UIKit.Img(field, new Color(0.22f, 0.3f, 0.14f));
 
+            // Jam badge (seal portrait) left of the board, "AYAZJAM" under it.
+            var badgeArt = session.Db != null ? session.Db.titleBadgeSprite : null;
+            if (badgeArt != null)
+            {
+                var badge = UIKit.Box(Root, "JamBadge", new Vector2(0.125f, 0.5f), new Vector2(0f, 40f), new Vector2(200f, 200f));
+                UIKit.Img(badge, Color.white, badgeArt).preserveAspect = true;
+                var cap = UIKit.Box(Root, "JamName", new Vector2(0.125f, 0.5f), new Vector2(0f, -90f), new Vector2(240f, 50f));
+                var ct = UIKit.Label(cap, UIStrings.JamName, 36, UIColors.Parchment, TextAnchor.MiddleCenter, FontStyle.Bold);
+                var co = ct.gameObject.AddComponent<Outline>(); co.effectColor = new Color(0.18f, 0.1f, 0.05f); co.effectDistance = new Vector2(2f, -2f);
+            }
+
             // Centred wood board (user's UI art); parchment fallback when the art is missing.
             bool wood = UIKit.WoodPanelSprite != null;
             var card = UIKit.Box(Root, "TitleCard", new Vector2(0.5f, 0.5f), new Vector2(0f, 20f), new Vector2(640f, 480f));

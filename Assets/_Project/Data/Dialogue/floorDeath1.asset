@@ -26,7 +26,7 @@ MonoBehaviour:
     text: "Dede, boyu \xFC\xE7 metreydi, \xFCst\xFCme sar\u0131msak buhar\u0131 s\u0131kt\u0131!"
     stageDirection: 
     skippableUnseen: 0
-    portraitSprite: {fileID: 0}
+    portraitSprite: {fileID: 21300000, guid: c7015fb66c31dc34c845ee9eafa897c8, type: 3}
     panelArt: {fileID: 0}
   - speaker: 0
     text: "\u0130yi i\u015Fte, do\u011Fal antibiyotik! Bak burnun a\xE7\u0131lm\u0131\u015Ft\u0131r.

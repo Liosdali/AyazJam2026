@@ -26,7 +26,7 @@ MonoBehaviour:
     text: "\xD6pmedim dede, zorla diliyle yakalad\u0131!"
     stageDirection: 
     skippableUnseen: 0
-    portraitSprite: {fileID: 0}
+    portraitSprite: {fileID: 21300000, guid: c7015fb66c31dc34c845ee9eafa897c8, type: 3}
     panelArt: {fileID: 0}
   - speaker: 0
     text: "Valla ben bilmem, k\xF6yde ad\u0131n 'kurba\u011Fa \xF6pen'e \xE7\u0131karsa

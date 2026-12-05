@@ -8,6 +8,8 @@ namespace IstenmeyenMiras.UI
     {
         public const string GameTitle = "İstenmeyen Miras";
         public const string GameSubtitle = "bir köy masalı";
+        /// <summary>Caption under the title badge.</summary>
+        public const string JamName = "AYAZJAM";
         public const string Start = "Başla";
         public const string Quit = "Çıkış";
         public const string Restart = "Yeniden başla";

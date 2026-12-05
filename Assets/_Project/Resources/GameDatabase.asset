@@ -68,4 +68,5 @@ MonoBehaviour:
   introVideo: {fileID: 32900000, guid: b297f07e9d982ee49a8cf4fb77e6398e, type: 3}
   uiWoodButton: {fileID: 21300000, guid: 9d41ff3b98c8cb74f9bef1fb3741e918, type: 3}
   uiWoodPanel: {fileID: 8253549533111641982, guid: e952446a3995f5f46a5c04f44a64b014, type: 3}
+  titleBadgeSprite: {fileID: 21300000, guid: 879d4d410d6745b4d960eab5e7683ee0, type: 3}
   uiFont: {fileID: 0}

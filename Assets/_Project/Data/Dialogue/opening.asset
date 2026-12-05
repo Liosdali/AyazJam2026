@@ -36,7 +36,7 @@ MonoBehaviour:
       i\u015F alaca\u011F\u0131z."
     stageDirection: 
     skippableUnseen: 0
-    portraitSprite: {fileID: 0}
+    portraitSprite: {fileID: 21300000, guid: c7015fb66c31dc34c845ee9eafa897c8, type: 3}
     panelArt: {fileID: 0}
   - speaker: 0
     text: "Aman, eskilerin kuru g\xFCr\xFClt\xFCs\xFC. Alt\u0131n yokmu\u015F ama
@@ -60,7 +60,7 @@ MonoBehaviour:
     text: "GECE YARISI SAAT \xDC\xC7TE K\u0130M KAZIYOR BEN\u0130M \xC7ATIMI?!"
     stageDirection: 
     skippableUnseen: 0
-    portraitSprite: {fileID: 0}
+    portraitSprite: {fileID: 21300000, guid: d6b7682c9f28c9e4689ddbb285b1d62b, type: 3}
     panelArt: {fileID: 0}
   - speaker: 0
     text: "Vay anam, mezar\u0131n sahibi evdeymi\u015F..."
@@ -73,7 +73,7 @@ MonoBehaviour:
       y\xFCr\xFCtt\xFCn?! Y\xFCz y\u0131ld\u0131r ilk defa deliksiz uyuyacakt\u0131m!"
     stageDirection: "Dedenin elindeki muskay\u0131 g\xF6r\xFCr"
     skippableUnseen: 0
-    portraitSprite: {fileID: 0}
+    portraitSprite: {fileID: 21300000, guid: d6b7682c9f28c9e4689ddbb285b1d62b, type: 3}
     panelArt: {fileID: 0}
   - speaker: 0
     text: "Ayy! Belim tutuldu, romatizmam azd\u0131! Evlad\u0131m, ablan\u0131n emanetini
@@ -93,7 +93,7 @@ MonoBehaviour:
     text: "Dede nereye?! Benim ne su\xE7um var?!"
     stageDirection: 
     skippableUnseen: 0
-    portraitSprite: {fileID: 0}
+    portraitSprite: {fileID: 21300000, guid: c7015fb66c31dc34c845ee9eafa897c8, type: 3}
     panelArt: {fileID: 0}
   - speaker: 2
     text: "Madem mirasa bu kadar merakl\u0131s\u0131n\u0131z, al sana miras! Bu muskadaki
@@ -102,7 +102,7 @@ MonoBehaviour:
     stageDirection: "Parma\u011F\u0131n\u0131 Torun'a do\u011Frultur, etrafta mor
       \u015Fim\u015Fekler \xE7akar"
     skippableUnseen: 0
-    portraitSprite: {fileID: 0}
+    portraitSprite: {fileID: 21300000, guid: d6b7682c9f28c9e4689ddbb285b1d62b, type: 3}
     panelArt: {fileID: 0}
   - speaker: 3
     text: "Cad\u0131 asas\u0131n\u0131 yere vurur. Tam o anda, k\xF6y\xFCn ortas\u0131ndaki
@@ -117,7 +117,7 @@ MonoBehaviour:
       \xE7at\u0131 kat\u0131na getir! \u015Eimdi gidip kahvemi i\xE7ece\u011Fim!"
     stageDirection: "Kulenin en tepesine \u0131\u015F\u0131nlan\u0131rken ba\u011F\u0131r\u0131r"
     skippableUnseen: 0
-    portraitSprite: {fileID: 0}
+    portraitSprite: {fileID: 21300000, guid: d6b7682c9f28c9e4689ddbb285b1d62b, type: 3}
     panelArt: {fileID: 0}
   - speaker: 3
     text: "Sessizlik \xE7\xF6ker. Torun elindeki parlayan muskaya ve dev kuleye deh\u015Fetle

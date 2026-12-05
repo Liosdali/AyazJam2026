@@ -223,6 +223,7 @@ namespace IstenmeyenMiras.EditorSetup
             if (db.witchNotes == null) db.witchNotes = AssetDatabase.LoadAssetAtPath<WitchNotes>(DialogueRoot + "/WitchNotes.asset");
             if (db.dialogue == null) db.dialogue = AssetDatabase.LoadAssetAtPath<DialogueLibrary>(DialogueRoot + "/DialogueLibrary.asset");
             if (db.uiWoodButton == null) db.uiWoodButton = MakeBlankWoodButton();
+            db.titleBadgeSprite = AssetDatabase.LoadAssetAtPath<Sprite>(SpriteRoot + "/UI/Portraits/portrait_fok.png");
             if (db.uiWoodPanel == null) db.uiWoodPanel = AssetDatabase.LoadAssetAtPath<Sprite>(SpriteRoot + "/UI/Cut/ui_frame_wood.png");
             if (db.introVideo == null) // first video in Art/Video, so a renamed or replaced file is still picked up
             {
@@ -440,15 +441,20 @@ namespace IstenmeyenMiras.EditorSetup
                 EditorUtility.SetDirty(rules);
             }
 
-            // ---- Dede's portrait on every Dede line that has none (lines keep a hand-set portrait) ----
-            var dedePortrait = LoadSprite("UI/Portraits/portrait_dede");
+            // ---- speaker portraits on every Dede/Torun/Cadı line that has none (lines keep a hand-set portrait) ----
+            var portraits = new Dictionary<Speaker, Sprite>
+            {
+                { Speaker.Dede, LoadSprite("UI/Portraits/portrait_dede") },
+                { Speaker.Torun, LoadSprite("UI/Portraits/portrait_torun") },
+                { Speaker.Cadi, LoadSprite("UI/Portraits/portrait_cadi") },
+            };
             foreach (var guid in AssetDatabase.FindAssets("t:DialogueSet", new[] { DialogueRoot }))
             {
                 var set = AssetDatabase.LoadAssetAtPath<DialogueSet>(AssetDatabase.GUIDToAssetPath(guid));
                 if (set == null || set.lines == null) continue;
                 bool changed = false;
                 foreach (var line in set.lines)
-                    if (line != null && line.speaker == Speaker.Dede && line.portraitSprite == null) { line.portraitSprite = dedePortrait; changed = true; }
+                    if (line != null && line.portraitSprite == null && portraits.TryGetValue(line.speaker, out var pic)) { line.portraitSprite = pic; changed = true; }
                 if (changed) EditorUtility.SetDirty(set);
             }
 

@@ -60,13 +60,14 @@ def mana_orb():
     return c
 
 
-def portrait_dede(size=144, src_box=(196, 0, 346, 150)):
-    w, h, px = read_png(DEDE)
-    x0, y0, x1, y1 = src_box
-    sw = x1 - x0
+SPRITES = os.path.join(HERE, "..", "..", "Assets", "_Project", "Art", "Sprites")
+
+
+def framed(sample, src_size, bg_in, bg_out, size=144):
+    """Round wood-rimmed portrait: sample(sx, sy) -> rgba of a src_size x src_size picture, scaled to size."""
     c = Canvas(size, size, wrap_y=False)
     r = size / 2.0
-    bg_in, bg_out, rim, rim_hi = hx("7a5634"), hx("4a3020"), hx("2e1c13"), hx("c99558")
+    rim, rim_hi = hx("2e1c13"), hx("c99558")
     for y in range(size):
         for x in range(size):
             d = ((x + 0.5 - r) ** 2 + (y + 0.5 - r) ** 2) ** 0.5
@@ -74,35 +75,96 @@ def portrait_dede(size=144, src_box=(196, 0, 346, 150)):
             if d > r - 3: c.set(x, y, rim); continue
             if d > r - 5: c.set(x, y, rim_hi if y < r else mix(rim_hi, rim, 0.5)); continue
             col = mix(bg_in, bg_out, d / r)
-            sx, sy = x0 + int(x * sw / size), y0 + int(y * sw / size)
-            if 0 <= sx < w and 0 <= sy < h:
-                p = px[sy][sx]
-                if p[3] > 0: col = mix(col, p[:3] + (255,), p[3] / 255.0)
+            p = sample(int(x * src_size / size), int(y * src_size / size))
+            if p and p[3] > 0: col = mix(col, p[:3] + (255,), p[3] / 255.0)
             c.set(x, y, col)
     return c
+
+
+def crop(path, x0, y0, side, bg_in, bg_out):
+    w, h, px = read_png(path)
+    def sample(sx, sy):
+        sx, sy = x0 + sx, y0 + sy
+        return px[sy][sx] if 0 <= sx < w and 0 <= sy < h else None
+    return framed(sample, side, bg_in, bg_out)
+
+
+def portrait_dede():
+    return crop(DEDE, 196, 0, 150, hx("7a5634"), hx("4a3020"))
+
+
+def portrait_torun():
+    return crop(os.path.join(SPRITES, "Player", "Cut", "player_idle_01.png"), 48, -4, 130, hx("4a6e8e"), hx("26384a"))
+
+
+def portrait_cadi():
+    return crop(os.path.join(SPRITES, "Bosses", "Cut", "cadi_idle_01.png"), 2, -6, 136, hx("5e3a7a"), hx("2a1a3a"))
+
+
+def seal_art():
+    """48x48 original pixel-art seal pup on a frosty background (title badge, AYAZJAM)."""
+    c = Canvas(48, 48, wrap_y=False)
+    for y in range(48):
+        for x in range(48): c.set(x, y, mix(hx("9fd4f0"), hx("3c78b4"), y / 47))
+    for (x, y) in [(6, 8), (12, 4), (38, 6), (42, 14), (8, 18), (40, 22), (30, 3), (20, 7)]:   # snow
+        c.set(x, y, hx("ffffff")); c.set(x + 1, y, hx("dff2ff")); c.set(x, y + 1, hx("dff2ff"))
+    def ell(cx, cy, rx, ry, x, y): return ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2
+    body, shade, hi, line = hx("c4ccd6"), hx("8a96a6"), hx("eef2f7"), hx("2a3242")
+    for y in range(48):
+        for x in range(48):
+            b = ell(24, 47, 20, 11, x, y); hd = ell(24, 27, 15, 12.5, x, y)
+            if hd <= 1 or b <= 1:
+                inner = min(hd, b)
+                col = body
+                if (x - 24) + (y - 27) * 0.6 > 9: col = shade
+                if (x - 24) + (y - 27) < -12: col = hi
+                c.set(x, y, col if inner < 0.86 else line)
+    for (x, y) in [(15, 21), (16, 22), (33, 20), (31, 31), (12, 29), (35, 26)]:        # spots
+        c.set(x, y, hx("9aa6b4"))
+    for (ex, ey) in [(18, 25), (30, 25)]:                                          # big eyes
+        for y in range(ey - 3, ey + 3):
+            for x in range(ex - 2, ex + 3):
+                if ell(ex, ey - 0.5, 2.6, 3.2, x, y) <= 1: c.set(x, y, hx("0e1018"))
+        c.set(ex - 1, ey - 2, hx("ffffff")); c.set(ex, ey - 2, hx("ffffff")); c.set(ex + 1, ey + 1, hx("6a7890"))
+    for y in range(28, 38):                                                        # muzzle
+        for x in range(16, 33):
+            if ell(24, 33, 7.5, 4.6, x, y) <= 1: c.set(x, y, hx("e6eaf0"))
+    c.rect(22, 30, 5, 1, hx("1a1e28")); c.rect(23, 31, 3, 1, hx("1a1e28")); c.set(24, 32, hx("1a1e28"))   # nose
+    for (x, y) in [(22, 34), (23, 35), (24, 34), (25, 35), (26, 34)]: c.set(x, y, hx("4a5466"))         # smile
+    for (x, y) in [(19, 32), (20, 34), (28, 32), (29, 34)]: c.set(x, y, hx("6a7890"))                    # whisker dots
+    for k in range(6):                                                             # whiskers
+        c.set(15 - k, 32 + k // 3, hx("f8fbff")); c.set(15 - k, 34 + k // 2, hx("f8fbff"))
+        c.set(33 + k, 32 + k // 3, hx("f8fbff")); c.set(33 + k, 34 + k // 2, hx("f8fbff"))
+    for (x, y) in [(19, 31), (29, 31)]: c.set(x, y, hx("f0b0b8"))                  # cheeks
+    for x in range(6, 42):                                                          # red scarf
+        for y in range(40, 43):
+            if ell(24, 47, 20, 11, x, y) <= 0.9: c.set(x, y, hx("c8303a") if y < 42 else hx("8a1a24"))
+    c.rect(30, 42, 4, 5, hx("c8303a")); c.rect(30, 46, 4, 1, hx("8a1a24")); c.set(31, 43, hx("e85a60"))
+    return c
+
+
+def portrait_seal():
+    art = seal_art()
+    return framed(lambda x, y: art.get(x, y), 48, hx("9fd4f0"), hx("3c78b4"))
+
+
+PORTRAITS = {"dede": portrait_dede, "torun": portrait_torun, "cadi": portrait_cadi, "fok": portrait_seal}
 
 
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     heal_orb().save(os.path.join(OUT, "orb_heal.png"))
     mana_orb().save(os.path.join(OUT, "orb_mana.png"))
-    portrait_dede().save(os.path.join(OUT, "portrait_dede.png"))
-    # review sheet: orbs at 8x, portrait at 1x
-    S = 8
-    sheet = Canvas(2 * 9 * S + 3 * S + 150, 150, wrap_y=False)
+    pics = {k: f() for k, f in PORTRAITS.items()}
+    for k, pic in pics.items(): pic.save(os.path.join(OUT, f"portrait_{k}.png"))
+    # review sheet: portraits at 1x in a row
+    sheet = Canvas(len(pics) * 154 + 6, 156, wrap_y=False)
     for y in range(sheet.h):
         for x in range(sheet.w): sheet.set(x, y, hx("2a2430"))
-    for n, o in enumerate([heal_orb(), mana_orb()]):
-        for y in range(9):
-            for x in range(9):
-                p = o.get(x, y)
-                if p[3] == 0: continue
-                for j in range(S):
-                    for i in range(S): sheet.set(S + n * (9 * S + S) + x * S + i, 40 + y * S + j, p)
-    pt = portrait_dede()
-    for y in range(pt.h):
-        for x in range(pt.w):
-            p = pt.get(x, y)
-            if p[3]: sheet.set(2 * 9 * S + 3 * S + x, 3 + y, p)
-    sheet.save(os.path.join(OUT, "_pickups_sheet.png"))
+    for n, pic in enumerate(pics.values()):
+        for y in range(pic.h):
+            for x in range(pic.w):
+                p = pic.get(x, y)
+                if p[3]: sheet.set(6 + n * 154 + x, 6 + y, p)
+    sheet.save(os.path.join(OUT, "_portraits_sheet.png"))
     print("ok")

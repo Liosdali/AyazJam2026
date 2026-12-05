@@ -26,7 +26,7 @@ MonoBehaviour:
       \xE7orba f\u0131rlatt\u0131!"
     stageDirection: 
     skippableUnseen: 0
-    portraitSprite: {fileID: 0}
+    portraitSprite: {fileID: 21300000, guid: c7015fb66c31dc34c845ee9eafa897c8, type: 3}
     panelArt: {fileID: 0}
   - speaker: 0
     text: "Aman abartma, biraz sal\xE7as\u0131 fazla ka\xE7m\u0131\u015Ft\u0131r.

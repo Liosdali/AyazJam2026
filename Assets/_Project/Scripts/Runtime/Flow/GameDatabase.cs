@@ -26,6 +26,8 @@ namespace IstenmeyenMiras
         public Sprite uiWoodButton;
         /// <summary>Wood frame panel for menus; null = parchment panel.</summary>
         public Sprite uiWoodPanel;
+        /// <summary>Round badge left of the title board, captioned with <see cref="UI.UIStrings.JamName"/>; null = no badge.</summary>
+        public Sprite titleBadgeSprite;
         /// <summary>Optional UI font; null uses the built-in one.</summary>
         public Font uiFont;
     }

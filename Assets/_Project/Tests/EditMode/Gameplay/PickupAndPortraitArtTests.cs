@@ -19,21 +19,29 @@ namespace IstenmeyenMiras.Tests
         }
 
         [Test]
-        public void EveryDedeLine_HasAPortrait()
+        public void Database_HasTitleBadge()
         {
-            int dedeLines = 0;
+            var db = AssetDatabase.LoadAssetAtPath<GameDatabase>("Assets/_Project/Resources/GameDatabase.asset");
+            Assert.IsNotNull(db);
+            Assert.IsNotNull(db.titleBadgeSprite, "titleBadgeSprite");
+        }
+
+        [Test]
+        public void EverySpeakerLine_HasAPortrait()
+        {
+            int speakerLines = 0;
             foreach (var guid in AssetDatabase.FindAssets("t:DialogueSet", new[] { "Assets/_Project/Data/Dialogue" }))
             {
                 string path = AssetDatabase.GUIDToAssetPath(guid);
                 var set = AssetDatabase.LoadAssetAtPath<DialogueSet>(path);
                 foreach (var line in set.lines)
                 {
-                    if (line == null || line.speaker != Speaker.Dede) continue;
-                    dedeLines++;
+                    if (line == null || line.speaker == Speaker.Anlatici) continue;
+                    speakerLines++;
                     Assert.IsNotNull(line.portraitSprite, $"{path}: \"{line.text}\"");
                 }
             }
-            Assert.Greater(dedeLines, 0, "no Dede lines found");
+            Assert.Greater(speakerLines, 0, "no speaker lines found");
         }
     }
 }

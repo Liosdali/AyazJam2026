@@ -30,7 +30,7 @@ MonoBehaviour:
       \u015Fu laneti art\u0131k!"
     stageDirection: "Soluk solu\u011Fa"
     skippableUnseen: 0
-    portraitSprite: {fileID: 0}
+    portraitSprite: {fileID: 21300000, guid: c7015fb66c31dc34c845ee9eafa897c8, type: 3}
     panelArt: {fileID: 0}
   - speaker: 2
     text: "\u0130yi be, tamam! Sizin s\xFClaleyle u\u011Fra\u015Faca\u011F\u0131ma
@@ -38,7 +38,7 @@ MonoBehaviour:
       b\xFCt\xFCn odam sar\u0131msak ve tur\u015Fu koktu."
     stageDirection: "Muskay\u0131 kap\u0131p inceler, derin bir of \xE7eker"
     skippableUnseen: 0
-    portraitSprite: {fileID: 0}
+    portraitSprite: {fileID: 21300000, guid: d6b7682c9f28c9e4689ddbb285b1d62b, type: 3}
     panelArt: {fileID: 0}
   - speaker: 3
     text: "Cad\u0131 asas\u0131n\u0131 isteksizce sallar. Mor bir \u0131\u015F\u0131k
@@ -55,7 +55,7 @@ MonoBehaviour:
       ikinizi de bah\xE7e c\xFCcesi yapar\u0131m."
     stageDirection: "Yorgan\u0131 kafas\u0131na \xE7ekerken"
     skippableUnseen: 0
-    portraitSprite: {fileID: 0}
+    portraitSprite: {fileID: 21300000, guid: d6b7682c9f28c9e4689ddbb285b1d62b, type: 3}
     panelArt: {fileID: 0}
   - speaker: 3
     text: "Bir anda t\xFCm kule sars\u0131lmaya ba\u015Flar. Torun kendini d\u0131\u015Far\u0131
@@ -72,7 +72,7 @@ MonoBehaviour:
       verdim, lanet kalkt\u0131!"
     stageDirection: "Kendini \xE7imenlere s\u0131rt\xFCst\xFC b\u0131rak\u0131r"
     skippableUnseen: 0
-    portraitSprite: {fileID: 0}
+    portraitSprite: {fileID: 21300000, guid: c7015fb66c31dc34c845ee9eafa897c8, type: 3}
     panelArt: {fileID: 0}
   - speaker: 0
     text: "Aferin aslan\u0131ma, ben sana g\xFCveniyordum zaten. Yaln\u0131z... o
@@ -87,7 +87,7 @@ MonoBehaviour:
     text: "Dede, can\u0131m\u0131 zor kurtard\u0131m diyorum!"
     stageDirection: 
     skippableUnseen: 0
-    portraitSprite: {fileID: 0}
+    portraitSprite: {fileID: 21300000, guid: c7015fb66c31dc34c845ee9eafa897c8, type: 3}
     panelArt: {fileID: 0}
   - speaker: 0
     text: "Aman iyi, nazlanma hemen. Gel bir bardak taze \xE7ay i\xE7, nefesin yerine
@@ -118,7 +118,7 @@ MonoBehaviour:
     text: "DEDE, SAKIN O KAZMAYI \u0130ND\u0130RME! DEDE!"
     stageDirection: "Deh\u015Fetle yerinden f\u0131rlar"
     skippableUnseen: 0
-    portraitSprite: {fileID: 0}
+    portraitSprite: {fileID: 21300000, guid: c7015fb66c31dc34c845ee9eafa897c8, type: 3}
     panelArt: {fileID: 0}
   - speaker: 3
     text: "K\xDCT! Tahta bir \u015Feye \xE7arpma sesi duyulur ve ekran karar\u0131r."
