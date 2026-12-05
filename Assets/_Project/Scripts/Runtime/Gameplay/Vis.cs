@@ -46,14 +46,14 @@ namespace IstenmeyenMiras.Gameplay
             return sr;
         }
 
-        /// <summary>World-space text; <paramref name="pxHeight"/> is the rough cap height in pixels.</summary>
+        /// <summary>World-space text; <paramref name="pxHeight"/> is its line height in game px (WorldTextTests).</summary>
         public static TextMesh Text(Transform parent, string text, Vector2 px, float pxHeight, Color color)
         {
             var go = new GameObject("Text");
             go.transform.SetParent(parent, false);
             go.transform.position = ToWorld(px);
             var tm = go.AddComponent<TextMesh>();
-            tm.font = DefaultFont; tm.fontSize = 48; tm.characterSize = pxHeight / TileWorld.Tile / 48f * 1.4f;
+            tm.font = DefaultFont; tm.fontSize = 48; tm.characterSize = pxHeight / TileWorld.Tile / 48f * 8.95f;   // measured: 8.95 makes a line pxHeight tall (1.4 drew ~1/6 of it)
             tm.anchor = TextAnchor.LowerCenter; tm.alignment = TextAlignment.Center; tm.color = color; tm.text = text;
             var mr = go.GetComponent<MeshRenderer>();
             if (tm.font != null) mr.sharedMaterial = tm.font.material;

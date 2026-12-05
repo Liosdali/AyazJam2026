@@ -144,8 +144,7 @@ namespace IstenmeyenMiras.Gameplay
             var sr = Vis.Sprite(Root, "WallPortrait", art, Order.Prop, centre);
             Vis.FitHeight(sr, size);
             sr.transform.position = Vis.ToWorld(centre + Vis.CentreOffset(sr, size));
-            // Vis.Text draws far smaller than its pxHeight (9 gave ~1.5 px on screen), so the caption asks for 40.
-            Vis.Text(Root, UI.UIStrings.JamName, centre + new Vector2(0f, size * 0.5f + 2f), 40f, new Color(1f, 0.93f, 0.75f));
+            Vis.Text(Root, UI.UIStrings.JamName, centre + new Vector2(0f, size * 0.5f + 1f), 6f, new Color(1f, 0.93f, 0.75f));
         }
 
         Tile ArtTile(int x, int row)
